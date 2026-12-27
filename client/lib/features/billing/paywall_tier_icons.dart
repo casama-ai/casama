@@ -72,6 +72,24 @@ class _TierPainter extends CustomPainter {
       ..style = PaintingStyle.stroke;
 
     switch (tier.toLowerCase()) {
+      case 'lite':
+        final bolt = Path()
+          ..moveTo(13.6, 2.5)
+          ..lineTo(5.6, 13.2)
+          ..lineTo(11.3, 13.2)
+          ..lineTo(10.1, 21.5)
+          ..lineTo(18.4, 10.6)
+          ..lineTo(12.6, 10.6)
+          ..close();
+        canvas.drawPath(bolt, glow);
+        canvas.drawPath(bolt, fill);
+        canvas.drawPath(
+          Path()
+            ..moveTo(12.3, 5.4)
+            ..lineTo(8.3, 11.4),
+          highlight,
+        );
+        break;
       case 'plus':
         final mark = Path()
           ..moveTo(12, 2.3)

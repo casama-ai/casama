@@ -172,14 +172,18 @@ class PostPurchaseActivationSheet extends ConsumerWidget {
                   const SizedBox(height: 8),
                   Row(
                     children: [
-                      Text(
-                        '— Oliver, founder of Casama',
-                        style: theme.textTheme.labelSmall?.copyWith(
-                          color: scheme.onSurfaceVariant,
-                          fontWeight: FontWeight.w600,
+                      Expanded(
+                        child: Text(
+                          '— Oliver, founder of Casama',
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                          style: theme.textTheme.labelSmall?.copyWith(
+                            color: scheme.onSurfaceVariant,
+                            fontWeight: FontWeight.w600,
+                          ),
                         ),
                       ),
-                      const Spacer(),
+                      const SizedBox(width: 8),
                       TextButton(
                         key: const Key('postPurchaseReplyFounder'),
                         style: TextButton.styleFrom(

@@ -35,6 +35,14 @@ class AdminGrowthConversion {
 
     required  this.paid,
 
+     this.settledPaidUsers,
+
+     this.settledConversionRate,
+
+     this.trialSurvivalRate,
+
+     this.dailyRefillUsers,
+
     required  this.bySource,
 
     required  this.connectionFailures,
@@ -118,6 +126,54 @@ class AdminGrowthConversion {
 
   @JsonKey(
     
+    name: r'settled_paid_users',
+    required: false,
+    includeIfNull: false,
+  )
+
+
+  final int? settledPaidUsers;
+
+
+
+  @JsonKey(
+    
+    name: r'settled_conversion_rate',
+    required: false,
+    includeIfNull: false,
+  )
+
+
+  final num? settledConversionRate;
+
+
+
+  @JsonKey(
+    
+    name: r'trial_survival_rate',
+    required: false,
+    includeIfNull: false,
+  )
+
+
+  final num? trialSurvivalRate;
+
+
+
+  @JsonKey(
+    
+    name: r'daily_refill_users',
+    required: false,
+    includeIfNull: false,
+  )
+
+
+  final int? dailyRefillUsers;
+
+
+
+  @JsonKey(
+    
     name: r'by_source',
     required: true,
     includeIfNull: false,
@@ -174,6 +230,10 @@ class AdminGrowthConversion {
       other.startedCheckout == startedCheckout &&
       other.startedTrial == startedTrial &&
       other.paid == paid &&
+      other.settledPaidUsers == settledPaidUsers &&
+      other.settledConversionRate == settledConversionRate &&
+      other.trialSurvivalRate == trialSurvivalRate &&
+      other.dailyRefillUsers == dailyRefillUsers &&
       other.bySource == bySource &&
       other.connectionFailures == connectionFailures &&
       other.bySourceOther == bySourceOther &&
@@ -187,6 +247,10 @@ class AdminGrowthConversion {
         startedCheckout.hashCode +
         startedTrial.hashCode +
         paid.hashCode +
+        settledPaidUsers.hashCode +
+        (settledConversionRate == null ? 0 : settledConversionRate.hashCode) +
+        (trialSurvivalRate == null ? 0 : trialSurvivalRate.hashCode) +
+        dailyRefillUsers.hashCode +
         bySource.hashCode +
         connectionFailures.hashCode +
         bySourceOther.hashCode +

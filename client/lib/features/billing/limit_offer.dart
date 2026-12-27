@@ -8,12 +8,16 @@ import 'billing_screen.dart';
 import 'paywall.dart';
 import '../../core/distribution.dart' show upsellsAllowed;
 
-/// Limit codes whose card names the next plan (docs/LIMIT-MOMENT-PLAN.md §2A), and the plan limit
-/// each one is about.
+/// Limit codes whose card names the next plan (docs/LIMIT-MOMENT-PLAN.md §2A, CONVERSION-V2-PLAN
+/// D-702), and the plan limit each one is about.
 const limitOfferKeys = {
   'cloud_daily_cap': 'cloud_daily_usd',
   'max_steps': 'max_steps',
   'max_steps_exceeded': 'max_steps',
+  'out_of_credits': 'monthly_credits_usd',
+  'budget_exceeded': 'monthly_credits_usd',
+  'computer_hours_exceeded': 'computer_hours',
+  'plan_required': 'monthly_credits_usd',
 };
 
 /// What the next plan changes for the limit a run just hit, and what it costs a month.
@@ -76,24 +80,30 @@ LimitOffer? limitOfferFor(WidgetRef ref, String code) {
   final current = tiers.indexWhere(
     (t) => t.code == paywallTierOf(billing.planCode),
   );
-  // From Free (no tier of its own), the tier the paywall opens on; else the one just above.
-  final PaywallTier? next = current < 0
+  // Computer hours require Plus or higher (Lite has 0 computer hours, D-702).
+  final PaywallTier? next = code == 'computer_hours_exceeded'
+      ? tiers.where((t) {
+          final hrs = t.planFor(PaywallPeriod.month)?.limits['computer_hours'] ??
+              t.planFor(PaywallPeriod.year)?.limits['computer_hours'] ??
+              0;
+          final curHrs = billing.limits['computer_hours'] ?? 0;
+          return hrs > curHrs;
+        }).firstOrNull
+      : current < 0
       ? tiers
             .where((t) => t.code == defaultPaywallTier(tiers, billing.planCode))
             .firstOrNull
       : current + 1 < tiers.length
       ? tiers[current + 1]
       : null;
-  final plan = next?.planFor(PaywallPeriod.month);
-  if (next == null ||
-      plan == null ||
-      paywallPeriodOf(plan) != PaywallPeriod.month) {
+  final plan = next?.planFor(PaywallPeriod.month) ?? next?.planFor(PaywallPeriod.year);
+  if (next == null || plan == null) {
     return null;
   }
 
-  final from = billing.limits[key];
+  final from = billing.limits[key] ?? 0;
   final to = plan.limits[key];
-  if (from == null || to == null || to <= from) return null;
+  if (to == null || (code != 'plan_required' && to <= from)) return null;
   final price = _monthlyPrice(ref, plan);
   final channels = purchaseChannels(
     platform: ref.watch(platformProvider),

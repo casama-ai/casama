@@ -143,6 +143,8 @@ describe("openapi", () => {
             "/v1/selfhost/licenses/admit",
             // An invite link's preview picture is fetched by chat apps unfurling the link (SHARE-GROWTH-PLAN, D-663).
             "/v1/share/invite-card",
+            // Mobile deferred-login guest preview turn: App Check & device-claim gated, no bearer JWT (CONVERSION-V2-PLAN, D-702).
+            "/v1/guest/turn",
           ].includes(path)
         )
           expect(Object.keys(op.responses)).toContain("401");

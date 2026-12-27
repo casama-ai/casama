@@ -14,7 +14,10 @@ import 'core/fold/fold.dart';
 import 'core/local_cache.dart';
 import 'core/ads_attribution.dart';
 import 'core/media_cache.dart';
+import 'core/install_tracker.dart';
 import 'core/providers.dart';
+import 'core/supabase_backend.dart';
+import 'features/welcome/guest_preview_sheet.dart' show GuestPreviewState;
 import 'core/shortcuts.dart';
 import 'core/widgets.dart';
 import 'core/analytics.dart';
@@ -23,6 +26,7 @@ import 'core/billing.dart';
 import 'features/referrals/partners.dart' show partnerAutoClaimProvider;
 import 'features/voice/call_glance.dart';
 import 'features/billing/billing_screen.dart';
+import 'features/billing/app_open_paywall.dart';
 import 'features/billing/out_of_credits.dart';
 import 'features/billing/paywall.dart' show PaywallState;
 
@@ -371,12 +375,30 @@ class _FirstRunSteps extends ConsumerWidget {
         WidgetsBinding.instance.addPostFrameCallback((_) {
           if (!context.mounted) return;
           ref.read(trackingPermissionProvider.notifier).firstRunClear(clear);
+          if (orgsReady && GuestPreviewState.completedGuestTurn) {
+            final org = ref.read(currentOrgProvider);
+            final claimId = InstallTracker.deviceClaimId;
+            final backend = ref.read(backendProvider);
+            if (org != null && claimId != null && claimId.length >= 16 && backend is SupabaseBackend) {
+              GuestPreviewState.reset();
+              unawaited(
+                backend.api.api.dio
+                    .post<Object?>(
+                      '/v1/guest/link',
+                      data: {'org_id': org.id, 'device_claim_id': claimId},
+                    )
+                    .then((_) {}, onError: (_) {}),
+              );
+            }
+          }
           if (preChatClear && orgsReady && postValueOffer && !paywallOpen) {
             ref.read(firstRunPaywallLauncherProvider).maybeLaunch(preChatClear: true);
           } else if (clear) {
             // If the visitor clicked a paid plan on casama.ai/pricing (?plan=plus|pro|max), open
             // the paywall on that tier once sign-in and consent are clear (§3.1).
             unawaited(ref.read(pricingHandoffProvider).openPendingPricingPlan());
+            // D-702: Session 2+ frequency-capped app_open paywall for Free workspaces.
+            ref.read(appOpenPaywallLauncherProvider).maybeLaunch(clear: true);
           }
         });
         if (consent) {

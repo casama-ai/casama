@@ -11,6 +11,7 @@ import '../../core/auth_return_error.dart';
 import '../../core/backend.dart';
 import '../../core/distribution.dart' show googleServicesExpected;
 import '../../core/providers.dart';
+import '../../core/remote_config.dart';
 import '../../core/server_address.dart';
 import '../../core/widgets.dart';
 import '../../core/haptics.dart';
@@ -37,6 +38,7 @@ import '../../core/distribution.dart' show isSnapBuild;
 import '../desktop/full_app_row.dart';
 import '../selfhost/guided_setup.dart';
 import '../notifications/newsletter.dart';
+import '../welcome/guest_preview_sheet.dart';
 
 /// Starts the guided setup of a server on this computer (D-309).
 void openGuidedSetup(BuildContext context) {
@@ -900,6 +902,23 @@ class _SignInOptionsState extends ConsumerState<SignInOptions> {
                               ),
                             ),
                             const SizedBox(height: AppSpace.xxs),
+                            // Mobile deferred-login preview (CONVERSION-V2-PLAN Phase 3, D-702).
+                            if (guestPreviewAvailable(
+                              flagEnabled: remoteFlag(
+                                ref,
+                                'guest_first_turn_enabled',
+                                fallback: true,
+                              ),
+                              signUpsOpen: ref.watch(backendProvider).signUpsOpen,
+                            ))
+                              TextButton.icon(
+                                key: const Key('tryWithoutSignIn'),
+                                onPressed: _busy
+                                    ? null
+                                    : () => showGuestPreviewSheet(context),
+                                icon: const Icon(LucideIcons.sparkles, size: 16),
+                                label: const Text('Try Casama first — no sign-in needed'),
+                              ),
                             // A server that takes no new accounts (D-296) offers no sign-up.
                             if (_usePassword && ref.watch(backendProvider).signUpsOpen)
                               TextButton(

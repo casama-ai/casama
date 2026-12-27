@@ -490,6 +490,8 @@ Class | Method | HTTP request | Description
 [*GalleryApi*](doc/GalleryApi.md) | [**updateGalleryInstalled**](doc/GalleryApi.md#updategalleryinstalled) | **POST** /v1/gallery/installed/update | Update an installed item to the gallery&#39;s latest (409 access_changed when it can touch more or is breaking)
 [*GalleryApi*](doc/GalleryApi.md) | [**updateGalleryRequest**](doc/GalleryApi.md#updategalleryrequest) | **PATCH** /v1/gallery/requests/{id} | Set a request&#39;s status (instance owners)
 [*GalleryApi*](doc/GalleryApi.md) | [**voteGalleryRequest**](doc/GalleryApi.md#votegalleryrequest) | **POST** /v1/gallery/requests/{id}/vote | Vote for a request
+[*GuestApi*](doc/GuestApi.md) | [**guestTurn**](doc/GuestApi.md#guestturn) | **POST** /v1/guest/turn | Hardened zero-leak deferred-login preview turn (D-702)
+[*GuestApi*](doc/GuestApi.md) | [**linkGuestClaim**](doc/GuestApi.md#linkguestclaim) | **POST** /v1/guest/link | Link a mobile guest preview device claim to the signed-in account (D-702)
 [*ImportApi*](doc/ImportApi.md) | [**getMemoryImportPrompt**](doc/ImportApi.md#getmemoryimportprompt) | **GET** /v1/memory-import/prompt | The prompt to paste into ChatGPT or Claude to get your saved memories
 [*ImportApi*](doc/ImportApi.md) | [**getPasteImportPrompt**](doc/ImportApi.md#getpasteimportprompt) | **GET** /v1/bot-imports/paste/prompt | The prompt to send a Grok Bot, Muse, Dots, Duet, Hark or Instinct so it describes its own setup
 [*ImportApi*](doc/ImportApi.md) | [**parseMemoryImport**](doc/ImportApi.md#parsememoryimport) | **POST** /v1/memory-import/parse | 
@@ -1528,6 +1530,9 @@ Class | Method | HTTP request | Description
  - [GrantCompRequest](doc/GrantCompRequest.md)
  - [GrantOrgFreeCredits200Response](doc/GrantOrgFreeCredits200Response.md)
  - [GroupChatList](doc/GroupChatList.md)
+ - [GuestHistoryItem](doc/GuestHistoryItem.md)
+ - [GuestTurnRequest](doc/GuestTurnRequest.md)
+ - [GuestTurnResponse](doc/GuestTurnResponse.md)
  - [Health](doc/Health.md)
  - [HealthPool](doc/HealthPool.md)
  - [HeardFrom](doc/HeardFrom.md)
@@ -1597,6 +1602,8 @@ Class | Method | HTTP request | Description
  - [LimitResetSettings](doc/LimitResetSettings.md)
  - [LinkExchange](doc/LinkExchange.md)
  - [LinkExchangeList](doc/LinkExchangeList.md)
+ - [LinkGuestClaimRequest](doc/LinkGuestClaimRequest.md)
+ - [LinkGuestClaimResponse](doc/LinkGuestClaimResponse.md)
  - [LinkKey](doc/LinkKey.md)
  - [LinkKeyList](doc/LinkKeyList.md)
  - [LinkServer](doc/LinkServer.md)

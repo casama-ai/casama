@@ -33,6 +33,7 @@ import 'plan_change_sheet.dart';
 import 'post_purchase_activation.dart';
 import 'purchase_terms.dart' show casamaPrivacyUrl, casamaTermsUrl;
 import 'setapp_membership.dart' show showSetappLimitNotice;
+import 'win_back_offer_sheet.dart' show maybeShowWinBackOffer;
 
 export 'legacy_paywall.dart' show LegacyPaywallScreen;
 
@@ -118,8 +119,14 @@ Future<bool> openPaywall(
       .value
       ?.planCode;
   bool finish(bool? upgraded) {
-    if (upgraded != true) return false;
     final ctx = nav.context;
+    if (upgraded != true) {
+      // D-702: offer the calm 1-year non-subscription pass / sale after a Free user dismisses.
+      if (ctx.mounted && startPlan == 'free' && source != 'win_back') {
+        unawaited(maybeShowWinBackOffer(ctx, source: source));
+      }
+      return false;
+    }
     if (ctx.mounted) {
       final container = ProviderScope.containerOf(ctx, listen: false);
       final billing = container.read(billingProvider).value;
@@ -266,12 +273,34 @@ class PaywallTier {
   Plan? get serverDefault => plans.where((p) => p.paywallDefault == true).firstOrNull;
 }
 
+/// Offer kind for a plan code (`regular`, `sale`, `prepaid_1time`; D-702).
+String paywallOfferKindOf(String planCode) {
+  final c = planCode.toLowerCase();
+  if (c.contains('_1time')) return 'prepaid_1time';
+  if (c.contains('_sale')) return 'sale';
+  return 'regular';
+}
+
+/// Picks the best dismiss win-back offer plan (prefers 1-time prepaid annual, falls back to sale).
+Plan? winBackOfferPlan(Iterable<Plan> plans, {String tier = 'lite'}) {
+  Plan? prepaid;
+  Plan? sale;
+  for (final p in plans) {
+    if (paywallTierOf(p.code) != tier) continue;
+    final kind = paywallOfferKindOf(p.code);
+    if (kind == 'prepaid_1time') prepaid ??= p;
+    if (kind == 'sale') sale ??= p;
+  }
+  return prepaid ?? sale;
+}
+
 /// The paid plans grouped into tiers by base code (`x`, `x_weekly` and `x_yearly` share one), in
-/// catalog order.
+/// catalog order. Special win-back/prepaid offers (`_1time`, `_sale`) stay out of regular tiers.
 List<PaywallTier> paywallTiers(Iterable<Plan> plans) {
   final order = <String>[];
   final by = {for (final p in PaywallPeriod.values) p: <String, Plan>{}};
   for (final p in plans) {
+    if (paywallOfferKindOf(p.code) != 'regular') continue;
     final period = paywallPeriodOf(p);
     if (period == null) continue;
     final code = paywallTierOf(p.code);
@@ -290,7 +319,16 @@ List<PaywallTier> paywallTiers(Iterable<Plan> plans) {
 }
 
 String paywallTierOf(String planCode) {
-  for (final suffix in const ['_yearly', '_weekly']) {
+  for (final suffix in const [
+    '_1time_yearly',
+    '_yearly_sale',
+    '_1time_monthly',
+    '_monthly_sale',
+    '_1time_weekly',
+    '_weekly_sale',
+    '_yearly',
+    '_weekly',
+  ]) {
     if (planCode.endsWith(suffix)) return planCode.substring(0, planCode.length - suffix.length);
   }
   return planCode;
@@ -585,7 +623,17 @@ class _PaywallScreenState extends ConsumerState<PaywallScreen>
   );
   var _entranceStarted = false;
 
-  late String? _tier = widget.tier;
+  /// Sources that require Plus or higher (cloud computer, voice call, AI video; D-702).
+  static const _plusOnlySources = {
+    'computer',
+    'computer_hours',
+    'feature_computers',
+    'voice_call',
+    'media_video',
+  };
+
+  late String? _tier =
+      widget.tier ?? (_plusOnlySources.contains(widget.source) ? 'plus' : null);
   PaywallPeriod? _pickedPeriod;
   var _showAllPlans = false;
   var _busy = false;
@@ -681,11 +729,21 @@ class _PaywallScreenState extends ConsumerState<PaywallScreen>
         planName: p.name,
       );
       if (outcome == PlanChangeOutcome.cancelled) return;
-      _trackPurchaseStarted(store: 'dodo', productId: p.code, currency: p.priceCurrency ?? 'USD');
+      _trackPurchaseStarted(
+        store: 'dodo',
+        productId: p.code,
+        currency: p.priceCurrency ?? 'USD',
+        planCode: p.code,
+      );
       if (outcome == PlanChangeOutcome.changed) ref.invalidate(billingProvider);
       return;
     }
-    _trackPurchaseStarted(store: 'dodo', productId: p.code, currency: p.priceCurrency ?? 'USD');
+    _trackPurchaseStarted(
+      store: 'dodo',
+      productId: p.code,
+      currency: p.priceCurrency ?? 'USD',
+      planCode: p.code,
+    );
     final url = await ref.read(backendProvider).checkoutUrl(_orgId, planCode: p.code);
     if (url != null) {
       await ref.read(openUrlProvider)(url);
@@ -698,6 +756,7 @@ class _PaywallScreenState extends ConsumerState<PaywallScreen>
     required String store,
     required String productId,
     String currency = 'USD',
+    String? planCode,
   }) {
     final warmthOn = remoteFlag(ref, 'user_warmth_enabled', fallback: true);
     final countryCode = CountryWarmthCatalog.resolveCountry(
@@ -705,6 +764,8 @@ class _PaywallScreenState extends ConsumerState<PaywallScreen>
       serverCountry: ref.read(planCatalogProvider).value?.country,
     );
     final countryPersonalized = warmthOn && CountryWarmthCatalog.lookup(countryCode) != null;
+    final resolvedTier = planCode != null ? paywallTierOf(planCode) : _tier;
+    final offerKind = planCode != null ? paywallOfferKindOf(planCode) : 'regular';
     unawaited(
       Analytics.capture(
         'purchase_started',
@@ -712,6 +773,8 @@ class _PaywallScreenState extends ConsumerState<PaywallScreen>
           'store': store,
           'kind': 'subscription',
           'product_id': productId,
+          'tier': ?resolvedTier,
+          'offer_kind': offerKind,
           'source': widget.source,
           'price_currency': currency,
           'localized': currency != 'USD',
@@ -729,10 +792,12 @@ class _PaywallScreenState extends ConsumerState<PaywallScreen>
     );
   }
 
-  Future<void> _store(StoreProduct product) => _run(() {
+  Future<void> _store(StoreProduct product, {String? planCode}) => _run(() {
     _trackPurchaseStarted(
       store: ref.read(storeProvider).source ?? 'store',
       productId: product.id,
+      currency: product.currencyCode ?? 'USD',
+      planCode: planCode,
     );
     return ref.read(storeProvider).buy(product, orgId: _orgId);
   });
@@ -842,8 +907,15 @@ class _PaywallScreenState extends ConsumerState<PaywallScreen>
         storeChannel &&
         !channels.contains(PurchaseChannel.web) &&
         (source != null || channels.contains(PurchaseChannel.amazon));
+    // Remote switch `lite_tier_enabled` (D-702): hides Lite until store/Dodo SKUs are verified live,
+    // unless the workspace is already on Lite.
+    final liteEnabled =
+        remoteFlag(ref, 'lite_tier_enabled', fallback: false) ||
+        paywallTierOf(billing?.planCode ?? '') == 'lite';
     final sellable = (catalog?.plans ?? const <Plan>[]).where(
-      (p) => !storeOnly || products.isEmpty || products[p.storeProductIds[source]] != null,
+      (p) =>
+          (liteEnabled || paywallTierOf(p.code) != 'lite') &&
+          (!storeOnly || products.isEmpty || products[p.storeProductIds[source]] != null),
     );
     final tiers = paywallTiers(sellable);
 
@@ -870,22 +942,29 @@ class _PaywallScreenState extends ConsumerState<PaywallScreen>
         tiers.where((item) => item.code == _tier).firstOrNull ??
         tiers.where((item) => item.code == defaultPaywallTier(tiers, billing?.planCode)).firstOrNull;
 
-    // Weekly, Yearly, Monthly (Oliver, 2026-12-09, D-673); Monthly sits behind "More plans".
+    // Remote switch `paywall_weekly_first` (off by default per D-702: Annual first, matching
+    // Stackwares winners where 75-85% of revenue is Annual).
+    final weeklyFirst = remoteFlag(ref, 'paywall_weekly_first', fallback: false);
     final tierPlans = <(PaywallPeriod, Plan)>[
-      if (tier?.weekly case final w?) (PaywallPeriod.week, w),
-      if (tier?.yearly case final y?) (PaywallPeriod.year, y),
-      if (tier?.monthly case final m?) (PaywallPeriod.month, m),
+      if (weeklyFirst) ...[
+        if (tier?.weekly case final w?) (PaywallPeriod.week, w),
+        if (tier?.yearly case final y?) (PaywallPeriod.year, y),
+        if (tier?.monthly case final m?) (PaywallPeriod.month, m),
+      ] else ...[
+        if (tier?.yearly case final y?) (PaywallPeriod.year, y),
+        if (tier?.weekly case final w?) (PaywallPeriod.week, w),
+        if (tier?.monthly case final m?) (PaywallPeriod.month, m),
+      ],
     ];
     final availablePeriods = [for (final entry in tierPlans) entry.$1];
-    // Opens on the person's own plan in this tier, else the first plan in that order with a free
-    // trial for them, else Weekly.
-    // Remote switch `paywall_weekly_first` (on unless the server turns it off) goes back to the
-    // server's default plan (D-332).
-    final weeklyFirst = remoteFlag(ref, 'paywall_weekly_first', fallback: true);
     final paying = billing != null && billing.planCode != 'free' && billing.comp == null;
     // Someone who already has a plan in this tier (paid or free from Casama) opens on it.
     final ownCodes = {?billing?.planCode, ?billing?.comp?.planCode};
     final ownPeriod = tierPlans.where((e) => ownCodes.contains(e.$2.code)).firstOrNull?.$1;
+    final catalogDefaultPeriod = (catalog?.plans ?? const <Plan>[])
+        .where((p) => p.paywallDefault == true)
+        .firstOrNull
+        ?.let(paywallPeriodOf);
     final defaultPeriod = weeklyFirst
         ? ownPeriod ?? paywallOpeningPeriod(
             tierPlans,
@@ -900,7 +979,10 @@ class _PaywallScreenState extends ConsumerState<PaywallScreen>
                     storeTrials: storeTrials,
                   ),
           )
-        : defaultPaywallPeriod(tiers);
+        : ownPeriod ??
+            (tiers.any((t) => t.serverDefault != null)
+                ? defaultPaywallPeriod(tiers)
+                : (catalogDefaultPeriod ?? defaultPaywallPeriod(tiers)));
     final pickedPeriod = _pickedPeriod ?? defaultPeriod;
     final period = availablePeriods.contains(pickedPeriod) || availablePeriods.isEmpty
         ? pickedPeriod
@@ -931,6 +1013,7 @@ class _PaywallScreenState extends ConsumerState<PaywallScreen>
       Analytics.log('paywall_view', {
         'source': widget.source,
         'paywall_kind': 'regular',
+        if (tier != null) 'default_tier': tier.code,
         'default_plan': selected.code,
         'default_period': (selectedPeriod ?? period).name,
         'price_currency': viewCurrency,
@@ -1120,7 +1203,7 @@ class _PaywallScreenState extends ConsumerState<PaywallScreen>
       if (elsewhere) {
         note = l10n.subscribedThroughStoreNote(paidVia ?? '');
       } else if (product != null) {
-        buy = () => _store(product);
+        buy = () => _store(product, planCode: selected.code);
         buyLabel = keepComp
             ? l10n.compKeepPlan(tier?.name ?? selected.name)
             : switchLabel ?? coreStartLabel;

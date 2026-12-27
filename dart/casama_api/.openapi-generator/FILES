@@ -32,6 +32,7 @@ lib/src/api/domains_api.dart
 lib/src/api/encryption_api.dart
 lib/src/api/files_api.dart
 lib/src/api/gallery_api.dart
+lib/src/api/guest_api.dart
 lib/src/api/import_api.dart
 lib/src/api/integrations_api.dart
 lib/src/api/knowledge_api.dart
@@ -752,6 +753,9 @@ lib/src/model/glance_tasks_counts.dart
 lib/src/model/grant_comp_request.dart
 lib/src/model/grant_org_free_credits200_response.dart
 lib/src/model/group_chat_list.dart
+lib/src/model/guest_history_item.dart
+lib/src/model/guest_turn_request.dart
+lib/src/model/guest_turn_response.dart
 lib/src/model/health.dart
 lib/src/model/health_pool.dart
 lib/src/model/heard_from.dart
@@ -821,6 +825,8 @@ lib/src/model/limit_reset_preview.dart
 lib/src/model/limit_reset_settings.dart
 lib/src/model/link_exchange.dart
 lib/src/model/link_exchange_list.dart
+lib/src/model/link_guest_claim_request.dart
+lib/src/model/link_guest_claim_response.dart
 lib/src/model/link_key.dart
 lib/src/model/link_key_list.dart
 lib/src/model/link_server.dart

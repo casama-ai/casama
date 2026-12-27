@@ -19,6 +19,14 @@ abstract class _$AdminGrowthConversionCWProxy {
 
   AdminGrowthConversion paid(int paid);
 
+  AdminGrowthConversion settledPaidUsers(int? settledPaidUsers);
+
+  AdminGrowthConversion settledConversionRate(num? settledConversionRate);
+
+  AdminGrowthConversion trialSurvivalRate(num? trialSurvivalRate);
+
+  AdminGrowthConversion dailyRefillUsers(int? dailyRefillUsers);
+
   AdminGrowthConversion bySource(List<AdminGrowthPaywallSource> bySource);
 
   AdminGrowthConversion connectionFailures(
@@ -44,6 +52,10 @@ abstract class _$AdminGrowthConversionCWProxy {
     int startedCheckout,
     int startedTrial,
     int paid,
+    int? settledPaidUsers,
+    num? settledConversionRate,
+    num? trialSurvivalRate,
+    int? dailyRefillUsers,
     List<AdminGrowthPaywallSource> bySource,
     List<AdminGrowthConnectionFailure> connectionFailures,
     AdminGrowthPaywallOther? bySourceOther,
@@ -82,6 +94,22 @@ class _$AdminGrowthConversionCWProxyImpl
   AdminGrowthConversion paid(int paid) => call(paid: paid);
 
   @override
+  AdminGrowthConversion settledPaidUsers(int? settledPaidUsers) =>
+      call(settledPaidUsers: settledPaidUsers);
+
+  @override
+  AdminGrowthConversion settledConversionRate(num? settledConversionRate) =>
+      call(settledConversionRate: settledConversionRate);
+
+  @override
+  AdminGrowthConversion trialSurvivalRate(num? trialSurvivalRate) =>
+      call(trialSurvivalRate: trialSurvivalRate);
+
+  @override
+  AdminGrowthConversion dailyRefillUsers(int? dailyRefillUsers) =>
+      call(dailyRefillUsers: dailyRefillUsers);
+
+  @override
   AdminGrowthConversion bySource(List<AdminGrowthPaywallSource> bySource) =>
       call(bySource: bySource);
 
@@ -114,6 +142,10 @@ class _$AdminGrowthConversionCWProxyImpl
     Object? startedCheckout = const $CopyWithPlaceholder(),
     Object? startedTrial = const $CopyWithPlaceholder(),
     Object? paid = const $CopyWithPlaceholder(),
+    Object? settledPaidUsers = const $CopyWithPlaceholder(),
+    Object? settledConversionRate = const $CopyWithPlaceholder(),
+    Object? trialSurvivalRate = const $CopyWithPlaceholder(),
+    Object? dailyRefillUsers = const $CopyWithPlaceholder(),
     Object? bySource = const $CopyWithPlaceholder(),
     Object? connectionFailures = const $CopyWithPlaceholder(),
     Object? bySourceOther = const $CopyWithPlaceholder(),
@@ -149,6 +181,23 @@ class _$AdminGrowthConversionCWProxyImpl
           ? _value.paid
           // ignore: cast_nullable_to_non_nullable
           : paid as int,
+      settledPaidUsers: settledPaidUsers == const $CopyWithPlaceholder()
+          ? _value.settledPaidUsers
+          // ignore: cast_nullable_to_non_nullable
+          : settledPaidUsers as int?,
+      settledConversionRate:
+          settledConversionRate == const $CopyWithPlaceholder()
+          ? _value.settledConversionRate
+          // ignore: cast_nullable_to_non_nullable
+          : settledConversionRate as num?,
+      trialSurvivalRate: trialSurvivalRate == const $CopyWithPlaceholder()
+          ? _value.trialSurvivalRate
+          // ignore: cast_nullable_to_non_nullable
+          : trialSurvivalRate as num?,
+      dailyRefillUsers: dailyRefillUsers == const $CopyWithPlaceholder()
+          ? _value.dailyRefillUsers
+          // ignore: cast_nullable_to_non_nullable
+          : dailyRefillUsers as int?,
       bySource: bySource == const $CopyWithPlaceholder() || bySource == null
           ? _value.bySource
           // ignore: cast_nullable_to_non_nullable
@@ -213,6 +262,22 @@ AdminGrowthConversion _$AdminGrowthConversionFromJson(
       ),
       startedTrial: $checkedConvert('started_trial', (v) => (v as num).toInt()),
       paid: $checkedConvert('paid', (v) => (v as num).toInt()),
+      settledPaidUsers: $checkedConvert(
+        'settled_paid_users',
+        (v) => (v as num?)?.toInt(),
+      ),
+      settledConversionRate: $checkedConvert(
+        'settled_conversion_rate',
+        (v) => v as num?,
+      ),
+      trialSurvivalRate: $checkedConvert(
+        'trial_survival_rate',
+        (v) => v as num?,
+      ),
+      dailyRefillUsers: $checkedConvert(
+        'daily_refill_users',
+        (v) => (v as num?)?.toInt(),
+      ),
       bySource: $checkedConvert(
         'by_source',
         (v) => (v as List<dynamic>)
@@ -251,6 +316,10 @@ AdminGrowthConversion _$AdminGrowthConversionFromJson(
     'selectedPlan': 'selected_plan',
     'startedCheckout': 'started_checkout',
     'startedTrial': 'started_trial',
+    'settledPaidUsers': 'settled_paid_users',
+    'settledConversionRate': 'settled_conversion_rate',
+    'trialSurvivalRate': 'trial_survival_rate',
+    'dailyRefillUsers': 'daily_refill_users',
     'bySource': 'by_source',
     'connectionFailures': 'connection_failures',
     'bySourceOther': 'by_source_other',
@@ -267,6 +336,10 @@ Map<String, dynamic> _$AdminGrowthConversionToJson(
   'started_checkout': instance.startedCheckout,
   'started_trial': instance.startedTrial,
   'paid': instance.paid,
+  'settled_paid_users': ?instance.settledPaidUsers,
+  'settled_conversion_rate': ?instance.settledConversionRate,
+  'trial_survival_rate': ?instance.trialSurvivalRate,
+  'daily_refill_users': ?instance.dailyRefillUsers,
   'by_source': instance.bySource.map((e) => e.toJson()).toList(),
   'connection_failures': instance.connectionFailures
       .map((e) => e.toJson())

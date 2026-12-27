@@ -113,6 +113,9 @@
             "desktop_browser",
             "unknown"
           ]
+        },
+        "from_guest": {
+          "type": "boolean"
         }
       },
       "funnels": ["F1"],
@@ -596,6 +599,9 @@
             "other",
             "unknown"
           ]
+        },
+        "from_guest": {
+          "type": "boolean"
         }
       },
       "funnels": ["F7"]
@@ -2675,12 +2681,19 @@
             "feature_email",
             "onboarding_offer",
             "post_value_offer",
-            "usage_pill"
+            "usage_pill",
+            "app_open",
+            "studio_gate",
+            "guest_limit",
+            "win_back"
           ]
         },
         "paywall_kind": {
           "type": "string",
           "values": ["regular", "credits"]
+        },
+        "default_tier": {
+          "type": "string"
         },
         "default_plan": {
           "type": "string"
@@ -2819,6 +2832,13 @@
         "product_id": {
           "type": "string"
         },
+        "tier": {
+          "type": "string"
+        },
+        "offer_kind": {
+          "type": "string",
+          "values": ["regular", "sale", "prepaid_1time"]
+        },
         "source": {
           "type": "string"
         }
@@ -2912,8 +2932,14 @@
         "product_id": {
           "type": "string"
         },
+        "reason": {
+          "type": "string"
+        },
         "error_code": {
           "type": "string"
+        },
+        "fallback_shown": {
+          "type": "boolean"
         },
         "source": {
           "type": "string"
@@ -3021,9 +3047,12 @@
     {
       "name": "purchase",
       "by": ["server"],
-      "description": "Money arrived (revenue truth, with numeric USD value when known).",
+      "description": "Real settled money arrived (D-702: emitted only from non-sandbox billing_charges rows with gross_usd > 0).",
       "properties": {
         "store": {
+          "type": "string"
+        },
+        "tier": {
           "type": "string"
         },
         "plan": {
@@ -3031,6 +3060,10 @@
         },
         "interval": {
           "type": "string"
+        },
+        "offer_kind": {
+          "type": "string",
+          "values": ["regular", "sale", "prepaid_1time"]
         },
         "product_id": {
           "type": "string"
@@ -5291,6 +5324,9 @@
           "type": "string"
         },
         "offer": {
+          "type": "string"
+        },
+        "tier": {
           "type": "string"
         }
       },
@@ -8108,6 +8144,93 @@
         }
       },
       "funnels": []
+    },
+    {
+      "name": "guest_turn_completed",
+      "by": ["server"],
+      "description": "Mobile deferred-login guest turn outcome (CONVERSION-V2-PLAN D-702).",
+      "properties": {
+        "kind": {
+          "type": "string",
+          "values": ["quick_ask", "studio_image", "studio_doc", "other"]
+        },
+        "turn_number": {
+          "type": "integer"
+        },
+        "outcome": {
+          "type": "string",
+          "values": ["completed", "limit_reached", "rejected", "failed"]
+        },
+        "reason": {
+          "type": "string"
+        }
+      },
+      "funnels": ["F1", "F2"]
+    },
+    {
+      "name": "home_action_tapped",
+      "by": ["client"],
+      "description": "Person tapped one of the three high-intent first-screen action tiles on empty chat (CONVERSION-V2-PLAN D-702).",
+      "properties": {
+        "action": {
+          "type": "string",
+          "values": ["create_edit", "quick_ask", "connect_app"]
+        },
+        "sub_action": {
+          "type": "string"
+        }
+      },
+      "funnels": ["F2"]
+    },
+    {
+      "name": "free_daily_refill_granted",
+      "by": ["server"],
+      "description": "Lazy daily free credit lot granted on a real human chat turn (CONVERSION-V2-PLAN D-702).",
+      "properties": {
+        "day_number": {
+          "type": "integer"
+        },
+        "lifetime_used_bucket": {
+          "type": "string",
+          "values": ["under_10c", "10c_20c", "20c_30c", "capped"]
+        }
+      },
+      "funnels": ["F4", "F6"]
+    },
+    {
+      "name": "win_back_offer_shown",
+      "by": ["client"],
+      "description": "Dismiss win-back offer sheet shown after closing the paywall (CONVERSION-V2-PLAN D-702).",
+      "properties": {
+        "offer_plan": {
+          "type": "string"
+        },
+        "source": {
+          "type": "string"
+        },
+        "price_currency": {
+          "type": "string"
+        }
+      },
+      "funnels": ["F6"]
+    },
+    {
+      "name": "win_back_offer_action",
+      "by": ["client"],
+      "description": "Person acted on the dismiss win-back offer sheet (CONVERSION-V2-PLAN D-702).",
+      "properties": {
+        "action": {
+          "type": "string",
+          "values": ["buy", "dismiss"]
+        },
+        "offer_plan": {
+          "type": "string"
+        },
+        "reason": {
+          "type": "string"
+        }
+      },
+      "funnels": ["F6"]
     }
   ]
 }

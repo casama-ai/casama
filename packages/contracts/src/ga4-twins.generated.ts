@@ -50,7 +50,8 @@ export const ANALYTICS_CLIENT_EVENTS: Record<string, string[]> = {
     "surface"
   ],
   "sign_in_completed": [
-    "method"
+    "method",
+    "from_guest"
   ],
   "two_step_completed": [],
   "signed_out": [],
@@ -79,7 +80,8 @@ export const ANALYTICS_CLIENT_EVENTS: Record<string, string[]> = {
     "kind",
     "place",
     "status",
-    "target"
+    "target",
+    "from_guest"
   ],
   "invite_sheet_opened": [
     "place"
@@ -315,6 +317,7 @@ export const ANALYTICS_CLIENT_EVENTS: Record<string, string[]> = {
     "trial_days",
     "source",
     "paywall_kind",
+    "default_tier",
     "default_plan",
     "default_period"
   ],
@@ -343,6 +346,8 @@ export const ANALYTICS_CLIENT_EVENTS: Record<string, string[]> = {
     "store",
     "kind",
     "product_id",
+    "tier",
+    "offer_kind",
     "source"
   ],
   "review_prompt_shown": [
@@ -365,7 +370,9 @@ export const ANALYTICS_CLIENT_EVENTS: Record<string, string[]> = {
     "outcome",
     "store",
     "product_id",
+    "reason",
     "error_code",
+    "fallback_shown",
     "source"
   ],
   "restore_purchases": [
@@ -668,7 +675,8 @@ export const ANALYTICS_CLIENT_EVENTS: Record<string, string[]> = {
     "test_purchase",
     "code",
     "surface",
-    "offer"
+    "offer",
+    "tier"
   ],
   "limit_card_action": [
     "trial_days",
@@ -1027,6 +1035,20 @@ export const ANALYTICS_CLIENT_EVENTS: Record<string, string[]> = {
   ],
   "value_milestone_shown": [
     "milestone_id"
+  ],
+  "home_action_tapped": [
+    "action",
+    "sub_action"
+  ],
+  "win_back_offer_shown": [
+    "offer_plan",
+    "source",
+    "price_currency"
+  ],
+  "win_back_offer_action": [
+    "action",
+    "offer_plan",
+    "reason"
   ]
 };
 

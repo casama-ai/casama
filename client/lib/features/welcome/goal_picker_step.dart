@@ -345,7 +345,7 @@ List<GoalStarter> _zeroSetupStartersFor(String? goalId) => switch (goalId) {
       emoji: '🚀',
       id: 'portfolioSite',
       prompt:
-          'Build and publish a clean one-page portfolio website for me on your cloud computer.',
+          'Build and publish a clean one-page portfolio website for me as a live Casama Page.',
       capabilityKey: 'live_website',
     ),
     GoalStarter(

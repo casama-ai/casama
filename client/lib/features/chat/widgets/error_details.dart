@@ -34,7 +34,14 @@ const _keyErrors = {
 };
 
 /// Failures that mean the workspace is out of credits or over its plan: the fix is the plans page.
-const limitErrors = {'out_of_credits', 'quota_exceeded', 'cloud_daily_cap', 'computer_hours_exceeded', 'plan_limit'};
+const limitErrors = {
+  'out_of_credits',
+  'quota_exceeded',
+  'cloud_daily_cap',
+  'computer_hours_exceeded',
+  'plan_limit',
+  'plan_required',
+};
 
 /// The failed runs whose "own provider required" card was already counted this session.
 final _shownOwnProviderRequired = <String>{};

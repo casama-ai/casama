@@ -17916,6 +17916,24 @@
           "paid": {
             "type": "integer"
           },
+          "settled_paid_users": {
+            "type": "integer"
+          },
+          "settled_conversion_rate": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "trial_survival_rate": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "daily_refill_users": {
+            "type": "integer"
+          },
           "by_source": {
             "type": "array",
             "items": {
@@ -44807,6 +44825,134 @@
           }
         }
       },
+      "GuestTurnResponse": {
+        "type": "object",
+        "properties": {
+          "reply": {
+            "type": "string"
+          },
+          "turn_number": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "turns_remaining": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "requires_sign_in": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "reply",
+          "turn_number",
+          "turns_remaining",
+          "requires_sign_in"
+        ]
+      },
+      "GuestTurnRequest": {
+        "type": "object",
+        "properties": {
+          "text": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 1200
+          },
+          "kind": {
+            "type": "string",
+            "enum": [
+              "quick_ask",
+              "studio_image",
+              "studio_doc",
+              "other"
+            ]
+          },
+          "device_claim_id": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9_-]{16,128}$"
+          },
+          "app_check_token": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 4096
+          },
+          "history": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/GuestHistoryItem"
+            },
+            "maxItems": 4
+          }
+        },
+        "required": [
+          "text",
+          "device_claim_id"
+        ]
+      },
+      "GuestHistoryItem": {
+        "type": "object",
+        "properties": {
+          "role": {
+            "type": "string",
+            "enum": [
+              "user",
+              "assistant"
+            ]
+          },
+          "text": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 2000
+          }
+        },
+        "required": [
+          "role",
+          "text"
+        ]
+      },
+      "LinkGuestClaimResponse": {
+        "type": "object",
+        "properties": {
+          "linked": {
+            "type": "boolean"
+          },
+          "deducted_usd": {
+            "type": "number"
+          },
+          "imported_messages": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "linked",
+          "deducted_usd",
+          "imported_messages"
+        ]
+      },
+      "LinkGuestClaimRequest": {
+        "type": "object",
+        "properties": {
+          "org_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "device_claim_id": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9_-]{16,128}$"
+          },
+          "preview_messages": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/GuestHistoryItem"
+            },
+            "maxItems": 4
+          }
+        },
+        "required": [
+          "org_id",
+          "device_claim_id"
+        ]
+      },
       "WatchKey": {
         "type": "object",
         "properties": {
@@ -70691,6 +70837,17 @@
             },
             "required": false,
             "name": "prices",
+            "in": "query"
+          },
+          {
+            "schema": {
+              "type": "string",
+              "enum": [
+                "1"
+              ]
+            },
+            "required": false,
+            "name": "offers",
             "in": "query"
           }
         ],
@@ -101258,6 +101415,155 @@
           },
           "429": {
             "description": "Rate limited",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/guest/turn": {
+      "post": {
+        "operationId": "guestTurn",
+        "tags": [
+          "guest"
+        ],
+        "summary": "Hardened zero-leak deferred-login preview turn (D-702)",
+        "description": "Stateless fast-model preview turn for mobile visitors before sign-in. Requires Firebase App Check in production, X-Casama-Device-Claim-Id, and passes atomic per-device/IP/subnet/global spend caps.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/GuestTurnRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "GuestTurnResponse",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GuestTurnResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Validation failed",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "402": {
+            "description": "Guest turn or spend limit reached",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Rate limited",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Preview model temporarily unavailable",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/guest/link": {
+      "post": {
+        "operationId": "linkGuestClaim",
+        "tags": [
+          "guest"
+        ],
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "summary": "Link a mobile guest preview device claim to the signed-in account (D-702)",
+        "description": "Binds the guest claim hash to the new workspace so guest spend is deducted from the post-signup free cap (zero double-dipping).",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/LinkGuestClaimRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "LinkGuestClaimResponse",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/LinkGuestClaimResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Validation failed",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Not authenticated",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
             "content": {
               "application/problem+json": {
                 "schema": {

@@ -10760,6 +10760,46 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/v1/guest/turn": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Hardened zero-leak deferred-login preview turn (D-702)
+         * @description Stateless fast-model preview turn for mobile visitors before sign-in. Requires Firebase App Check in production, X-Casama-Device-Claim-Id, and passes atomic per-device/IP/subnet/global spend caps.
+         */
+        post: operations["guestTurn"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/guest/link": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Link a mobile guest preview device claim to the signed-in account (D-702)
+         * @description Binds the guest claim hash to the new workspace so guest spend is deducted from the post-signup free cap (zero double-dipping).
+         */
+        post: operations["linkGuestClaim"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/v1/watch-codes/{code}/claim": {
         parameters: {
             query?: never;
@@ -16074,6 +16114,10 @@ export interface components {
             started_checkout: number;
             started_trial: number;
             paid: number;
+            settled_paid_users?: number;
+            settled_conversion_rate?: number | null;
+            trial_survival_rate?: number | null;
+            daily_refill_users?: number;
             by_source: components["schemas"]["AdminGrowthPaywallSource"][];
             connection_failures: components["schemas"]["AdminGrowthConnectionFailure"][];
             by_source_other?: components["schemas"]["AdminGrowthPaywallOther"];
@@ -23056,6 +23100,36 @@ export interface components {
         };
         WidgetKeyUpdate: {
             private?: boolean;
+        };
+        GuestTurnResponse: {
+            reply: string;
+            turn_number: number;
+            turns_remaining: number;
+            requires_sign_in: boolean;
+        };
+        GuestTurnRequest: {
+            text: string;
+            /** @enum {string} */
+            kind?: "quick_ask" | "studio_image" | "studio_doc" | "other";
+            device_claim_id: string;
+            app_check_token?: string;
+            history?: components["schemas"]["GuestHistoryItem"][];
+        };
+        GuestHistoryItem: {
+            /** @enum {string} */
+            role: "user" | "assistant";
+            text: string;
+        };
+        LinkGuestClaimResponse: {
+            linked: boolean;
+            deducted_usd: number;
+            imported_messages: number;
+        };
+        LinkGuestClaimRequest: {
+            /** Format: uuid */
+            org_id: string;
+            device_claim_id: string;
+            preview_messages?: components["schemas"]["GuestHistoryItem"][];
         };
         WatchKey: {
             /** Format: uuid */
@@ -40234,6 +40308,7 @@ export interface operations {
                 periods?: string;
                 country?: string;
                 prices?: "local";
+                offers?: "1";
             };
             header?: never;
             path?: never;
@@ -62519,6 +62594,126 @@ export interface operations {
             };
             /** @description Rate limited */
             429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    guestTurn: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["GuestTurnRequest"];
+            };
+        };
+        responses: {
+            /** @description GuestTurnResponse */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["GuestTurnResponse"];
+                };
+            };
+            /** @description Validation failed */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Guest turn or spend limit reached */
+            402: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Forbidden */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Rate limited */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Preview model temporarily unavailable */
+            503: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    linkGuestClaim: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["LinkGuestClaimRequest"];
+            };
+        };
+        responses: {
+            /** @description LinkGuestClaimResponse */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["LinkGuestClaimResponse"];
+                };
+            };
+            /** @description Validation failed */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Not authenticated */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Forbidden */
+            403: {
                 headers: {
                     [name: string]: unknown;
                 };

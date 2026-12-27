@@ -33,6 +33,7 @@ import * as encryption from "./encryption.ts";
 import * as gallery from "./gallery.ts";
 import * as galleryContent from "./gallery-content.ts";
 import * as glance from "./glance.ts";
+import * as guest from "./guest.ts";
 import * as knowledge from "./knowledge.ts";
 import * as limitResets from "./limit-resets.ts";
 import * as connect from "./link.ts";
@@ -159,6 +160,7 @@ export const routes = {
   ...canvas,
   ...liveCards,
   ...glance,
+  ...guest,
   ...watch,
 };
 export {
@@ -192,6 +194,7 @@ export {
   encryption,
   gallery,
   glance,
+  guest,
   knowledge,
   links,
   liveCards,

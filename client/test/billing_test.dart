@@ -249,6 +249,14 @@ void main() {
     final backend = FakeBackend()
       ..billingEnabled = true
       ..catalogPlans = pricingPlans();
+    final cfg = backend.remoteConfig;
+    backend.remoteConfig = RemoteAppConfig(
+      minVersions: cfg.minVersions,
+      updateUrls: cfg.updateUrls,
+      maintenance: cfg.maintenance,
+      announcements: cfg.announcements,
+      flags: {...cfg.flags, 'paywall_weekly_first': true},
+    );
     await tester.pumpWidget(app(backend, opened: <String>[]));
     await tester.pumpAndSettle();
     await tester.tap(find.byKey(const Key('openPaywall')));
@@ -946,10 +954,12 @@ void main() {
           'props': {
             'source': 'limit',
             'paywall_kind': 'regular',
+            'default_tier': 'pro',
             'default_plan': 'pro',
             'default_period': 'month',
             'price_currency': 'USD',
             'localized': false,
+            'country_personalized': true,
             'trial_days': 0,
           },
         },

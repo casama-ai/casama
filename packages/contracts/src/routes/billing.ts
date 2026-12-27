@@ -45,6 +45,12 @@ export const listPlans = createRoute({
        * `price_label`). Older apps read the label's number as dollars, so they get USD.
        */
       prices: z.enum(["local"]).optional(),
+      /**
+       * `1`: include special win-back and 1-time prepaid offer plans (`lite_yearly_sale`,
+       * `lite_1time_yearly`; D-702). Left out by default so older apps never render them in the
+       * regular paywall.
+       */
+      offers: z.enum(["1"]).optional(),
     }),
   },
   responses: { 200: jsonResponse("Catalog", PlanCatalog), 401: e401 },

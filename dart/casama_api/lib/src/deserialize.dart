@@ -642,6 +642,9 @@ import 'package:casama_api/src/model/glance_tasks_counts.dart';
 import 'package:casama_api/src/model/grant_comp_request.dart';
 import 'package:casama_api/src/model/grant_org_free_credits200_response.dart';
 import 'package:casama_api/src/model/group_chat_list.dart';
+import 'package:casama_api/src/model/guest_history_item.dart';
+import 'package:casama_api/src/model/guest_turn_request.dart';
+import 'package:casama_api/src/model/guest_turn_response.dart';
 import 'package:casama_api/src/model/health.dart';
 import 'package:casama_api/src/model/health_pool.dart';
 import 'package:casama_api/src/model/highlight.dart';
@@ -705,6 +708,8 @@ import 'package:casama_api/src/model/limit_reset_preview.dart';
 import 'package:casama_api/src/model/limit_reset_settings.dart';
 import 'package:casama_api/src/model/link_exchange.dart';
 import 'package:casama_api/src/model/link_exchange_list.dart';
+import 'package:casama_api/src/model/link_guest_claim_request.dart';
+import 'package:casama_api/src/model/link_guest_claim_response.dart';
 import 'package:casama_api/src/model/link_key.dart';
 import 'package:casama_api/src/model/link_key_list.dart';
 import 'package:casama_api/src/model/link_server.dart';
@@ -2756,6 +2761,12 @@ final _regMap = RegExp(r'^Map<String,(.*)>$');
           return GrantOrgFreeCredits200Response.fromJson(value as Map<String, dynamic>) as ReturnType;
         case 'GroupChatList':
           return GroupChatList.fromJson(value as Map<String, dynamic>) as ReturnType;
+        case 'GuestHistoryItem':
+          return GuestHistoryItem.fromJson(value as Map<String, dynamic>) as ReturnType;
+        case 'GuestTurnRequest':
+          return GuestTurnRequest.fromJson(value as Map<String, dynamic>) as ReturnType;
+        case 'GuestTurnResponse':
+          return GuestTurnResponse.fromJson(value as Map<String, dynamic>) as ReturnType;
         case 'Health':
           return Health.fromJson(value as Map<String, dynamic>) as ReturnType;
         case 'HealthPool':
@@ -2900,6 +2911,10 @@ final _regMap = RegExp(r'^Map<String,(.*)>$');
           return LinkExchange.fromJson(value as Map<String, dynamic>) as ReturnType;
         case 'LinkExchangeList':
           return LinkExchangeList.fromJson(value as Map<String, dynamic>) as ReturnType;
+        case 'LinkGuestClaimRequest':
+          return LinkGuestClaimRequest.fromJson(value as Map<String, dynamic>) as ReturnType;
+        case 'LinkGuestClaimResponse':
+          return LinkGuestClaimResponse.fromJson(value as Map<String, dynamic>) as ReturnType;
         case 'LinkKey':
           return LinkKey.fromJson(value as Map<String, dynamic>) as ReturnType;
         case 'LinkKeyList':

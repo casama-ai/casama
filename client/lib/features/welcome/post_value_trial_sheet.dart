@@ -141,17 +141,20 @@ final postValueOfferNeededProvider = Provider<bool>((ref) {
   return true;
 });
 
-/// Returns the confirmed Plus monthly trial length in days (web `trialAvailable` or store-confirmed
-/// `storeTrials`), or null when no trial is offered on this storefront/account.
+/// Returns the confirmed default tier trial length in days (Lite yearly/monthly when
+/// `lite_tier_enabled`, else Plus monthly), or null when no trial is offered.
 int? plusOfferTrialDays(Ref ref) {
   final billing = ref.read(billingProvider).value;
   final catalog = ref.read(planCatalogProvider).value;
+  final liteEnabled =
+      ref.read(remoteConfigProvider).value?.flags['lite_tier_enabled'] == true;
+  final targetTier = liteEnabled ? 'lite' : 'plus';
   final tiers = paywallTiers(catalog?.plans ?? const <Plan>[]);
-  final plusPlan = tiers
-      .where((t) => t.code == 'plus')
-      .firstOrNull
-      ?.planFor(PaywallPeriod.month);
-  if (plusPlan == null) return null;
+  final tierObj = tiers.where((t) => t.code == targetTier).firstOrNull;
+  final targetPlan = liteEnabled
+      ? (tierObj?.planFor(PaywallPeriod.year) ?? tierObj?.planFor(PaywallPeriod.month))
+      : tierObj?.planFor(PaywallPeriod.month);
+  if (targetPlan == null) return null;
   final channels = purchaseChannels(
     platform: ref.read(platformProvider),
     isWeb: kIsWeb,
@@ -159,7 +162,7 @@ int? plusOfferTrialDays(Ref ref) {
   );
   return offeredTrialDays(
     billing: billing,
-    plan: plusPlan,
+    plan: targetPlan,
     storeChannel: channels.any((c) => c != PurchaseChannel.web),
     source: ref.read(storeProvider).source,
     products:
@@ -232,10 +235,12 @@ class FirstRunPaywallLauncher {
         'trial_days': trialDays ?? 0,
         'platform': kIsWeb ? 'web' : defaultTargetPlatform.name,
       });
+      final liteEnabled =
+          _ref.read(remoteConfigProvider).value?.flags['lite_tier_enabled'] == true;
       final upgraded = await openPaywall(
         navCtx,
         source: source,
-        tier: 'plus',
+        tier: liteEnabled ? 'lite' : 'plus',
         goalId: goalId,
       );
       Analytics.log('post_value_trial_offer_action', {

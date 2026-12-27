@@ -728,7 +728,7 @@ class SupabaseBackend implements Backend {
       RegExp(r'/rest/v1/?$'),
       '/auth/v1',
     );
-    final dio = Dio(BaseOptions(connectTimeout: const Duration(seconds: 10), receiveTimeout: const Duration(seconds: 15)))..interceptors.add(const AcceptLanguageInterceptor());
+    final dio = Dio(BaseOptions(connectTimeout: const Duration(seconds: 20), receiveTimeout: const Duration(seconds: 30)))..interceptors.add(const AcceptLanguageInterceptor());
     final r = await dio.get<Map<String, dynamic>>(
       '$authUrl/settings',
       options: Options(headers: _directAuthHeaders),
@@ -840,7 +840,7 @@ class SupabaseBackend implements Backend {
   Future<Map<String, dynamic>?> _passkeyCeremony() async {
     final authUrl = supabase.rest.url.replaceFirst(RegExp(r'/rest/v1/?$'), '/auth/v1');
     final headers = _directAuthHeaders;
-    final dio = Dio(BaseOptions(connectTimeout: const Duration(seconds: 10), receiveTimeout: const Duration(seconds: 20)))..interceptors.add(const AcceptLanguageInterceptor());
+    final dio = Dio(BaseOptions(connectTimeout: const Duration(seconds: 20), receiveTimeout: const Duration(seconds: 30)))..interceptors.add(const AcceptLanguageInterceptor());
     final start = (await dio.post<Map<String, dynamic>>(
       '$authUrl/passkeys/authentication/options',
       data: const <String, Object?>{},
@@ -7086,7 +7086,7 @@ class SupabaseBackend implements Backend {
   // Weekly plans (D-432) are only sent to apps that can show them.
   @override
   Future<PlanCatalog> plans() async =>
-      (await api.billing.listPlans(periods: 'week', prices: 'local')).data!;
+      (await api.billing.listPlans(periods: 'week', prices: 'local', offers: '1')).data!;
   @override
   Future<PlanChangePreview> previewPlanChange(
     String orgId, {

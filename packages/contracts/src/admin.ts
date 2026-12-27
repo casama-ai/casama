@@ -362,6 +362,14 @@ export const AdminGrowth = z
         started_checkout: z.number().int(),
         started_trial: z.number().int(),
         paid: z.number().int(),
+        /** Unique non-team people with at least one real settled charge (gross_usd > 0, non-sandbox) in range (D-702). */
+        settled_paid_users: z.number().int().optional(),
+        /** Settled payers / new sign-ups in range (0..1; null when 0 sign-ups). */
+        settled_conversion_rate: z.number().nullable().optional(),
+        /** Matured trials (>= 8 days old) in range that produced a settled charge (0..1; null when 0 matured). */
+        trial_survival_rate: z.number().nullable().optional(),
+        /** Unique Free workspaces that received a lazy daily refill in range (D-702). */
+        daily_refill_users: z.number().int().optional(),
         by_source: z.array(
           z
             .object({

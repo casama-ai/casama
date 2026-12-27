@@ -255,6 +255,9 @@ const analyticsClientEvents = <String>{
   'cultural_greeting_shown',
   'memory_chip_action',
   'value_milestone_shown',
+  'home_action_tapped',
+  'win_back_offer_shown',
+  'win_back_offer_action',
 };
 
 /// The closed list of `feature_used` features.

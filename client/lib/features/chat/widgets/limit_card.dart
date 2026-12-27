@@ -26,6 +26,7 @@ const limitCardCodes = {
   'computer_hours_exceeded',
   'quota_exceeded',
   'plan_limit',
+  'plan_required',
 };
 
 final _shownLimitCards = <String>{};
@@ -48,16 +49,18 @@ class LimitCard extends ConsumerWidget {
   final bool canRetry;
   final VoidCallback? onRetry;
 
-  String _title(String code, {required bool testPurchase}) => switch (code) {
+  String _title(String code, {required bool testPurchase, required bool zeroComputerHours}) => switch (code) {
     'max_steps' || 'max_steps_exceeded' => 'Paused at this run\'s step limit',
     'cloud_daily_cap' when testPurchase => 'Reached today\'s tester limit',
     'cloud_daily_cap' => 'You\'ve been on a roll today — reached today\'s free limit',
     'out_of_credits' || 'budget_exceeded' => 'You\'ve been on a roll — out of credits for now',
+    'computer_hours_exceeded' when zeroComputerHours => 'Cloud computers come with Plus',
     'computer_hours_exceeded' => 'Reached this month\'s computer hours',
+    'plan_required' => 'Included on a paid plan',
     _ => 'Reached your plan limit',
   };
 
-  String? _resetLine(BuildContext context, String code, DateTime? dailyResetsAt) {
+  String? _resetLine(BuildContext context, String code, DateTime? dailyResetsAt, {String? billingPlanCode}) {
     if (dailyResetsAt != null &&
         (code == 'cloud_daily_cap' || code == 'budget_exceeded')) {
       final local = DateFormat.jm(context.l10n.localeName).format(dailyResetsAt.toLocal());
@@ -69,9 +72,20 @@ class LimitCard extends ConsumerWidget {
           : 'Your conversation and progress are saved right where you left off. Tap Keep going to continue.';
     }
     if (code == 'out_of_credits') {
+      if (dailyResetsAt != null && billingPlanCode == 'free') {
+        final local = DateFormat.jm(context.l10n.localeName).format(dailyResetsAt.toLocal());
+        return upsellsAllowed
+            ? 'Your next free daily refill arrives at $local in your time zone, or upgrade now to keep going.'
+            : 'Your next free daily refill arrives at $local in your time zone, or add a model key to keep going.';
+      }
       return upsellsAllowed
-          ? 'Your conversation and draft are saved. Add credits or switch plans to pick right back up.'
+          ? 'Your conversation and draft are saved. Upgrade or add credits to pick right back up.'
           : 'Your conversation and draft are saved. Add a model key or use a local model to pick right back up.';
+    }
+    if (code == 'plan_required') {
+      return upsellsAllowed
+          ? 'Upgrade to unlock this feature on Casama Cloud, or add your own model key in Settings.'
+          : 'Add a model key or use a local model in Settings to use this feature.';
     }
     return null;
   }
@@ -99,17 +113,19 @@ class LimitCard extends ConsumerWidget {
     // purchase with the same cap, so the card offers no upgrade, only what resets and when.
     final testPurchase = billing?.sandbox == true;
     final testerCap = testPurchase && code == 'cloud_daily_cap';
+    final zeroComputerHours = (billing?.limits['computer_hours'] ?? 0) == 0;
     if (!limitOfferPending(ref, code) && _shownLimitCards.add(runKey)) {
       Analytics.log('limit_card_shown', {
         'code': code,
         'surface': 'chat',
         'offer': offer?.planCode ?? 'none',
+        if (offer != null) 'tier': offer.tier,
         'trial_days': offer?.trialDays ?? 0,
         'test_purchase': testPurchase,
       });
     }
     final scheme = context.colorScheme;
-    final reset = _resetLine(context, code, billing?.daily?.resetsAt);
+    final reset = _resetLine(context, code, billing?.daily?.resetsAt, billingPlanCode: billing?.planCode);
     final showKeepGoing = canKeepGoing && onKeepGoing != null;
     final showRetry = canRetry && onRetry != null;
 
@@ -157,7 +173,7 @@ class LimitCard extends ConsumerWidget {
               const SizedBox(width: AppSpace.xs),
               Expanded(
                 child: Text(
-                  _title(code, testPurchase: testPurchase),
+                  _title(code, testPurchase: testPurchase, zeroComputerHours: zeroComputerHours),
                   style: context.textTheme.titleSmall?.copyWith(fontWeight: FontWeight.w700),
                 ),
               ),
@@ -186,7 +202,13 @@ class LimitCard extends ConsumerWidget {
             _OfferLine(
               text: offer.daily
                   ? context.l10n.limitOfferDaily(offer.planName, _usd(context, offer.to), _usd(context, offer.from))
-                  : context.l10n.limitOfferSteps(offer.planName, offer.to.toInt(), offer.from.toInt()),
+                  : offer.limitKey == 'max_steps'
+                  ? context.l10n.limitOfferSteps(offer.planName, offer.to.toInt(), offer.from.toInt())
+                  : offer.limitKey == 'computer_hours'
+                  ? '${offer.planName} includes ${offer.to.toInt()} cloud computer hours a month'
+                  : offer.limitKey == 'monthly_credits_usd'
+                  ? '${offer.planName} includes ${_usd(context, offer.to)} in monthly credits to keep going'
+                  : 'Unlock with ${offer.planName}',
               price: offer.price == null
                   ? null
                   : offer.priceHasPeriod

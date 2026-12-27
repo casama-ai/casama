@@ -28,6 +28,7 @@ import '../../core/cultural_calendar.dart';
 import '../../core/rhythm_greeting.dart';
 import '../../core/user_warmth.dart';
 import '../billing/billing_screen.dart' show planCatalogProvider, storefrontProvider;
+import 'widgets/home_action_tiles.dart';
 import 'widgets/user_warmth_widgets.dart';
 import '../../core/license_errors.dart';
 import '../../core/chat_focus.dart';
@@ -3986,6 +3987,11 @@ class _EmptyThreadState extends ConsumerState<_EmptyThread> {
                 IntroVideoTile(botId: botId),
                 // One offer of an email address for a bot without one (BOT-EMAIL-PLAN §4.5).
                 if (remoteFlag(ref, 'bot_email', fallback: false)) EmailOfferTile(botId: botId, botName: name),
+                // Three proven pre-conversion first-screen jobs (CONVERSION-V2-PLAN Phase 4, D-702).
+                HomeActionTiles(
+                  onAsk: widget.onAsk,
+                  enabled: !waiting && !_sendingStarter,
+                ),
                 AnimatedOpacity(
                   opacity: waiting ? 0 : 1,
                   duration: AppMotion.duration,

@@ -44,7 +44,7 @@ class HttpSelfhostApi implements SelfhostApi {
   /// [dio] talks to the server the app is using (its base URL set); [headers] is the current
   /// sign-in there. [cloud] talks to Casama Cloud for personal keys.
   HttpSelfhostApi({required this.dio, required this.headers, Dio? cloud})
-    : cloud = cloud ?? (Dio(BaseOptions(baseUrl: casamaCloudApi, connectTimeout: const Duration(seconds: 10), receiveTimeout: const Duration(seconds: 30)))..interceptors.add(const AcceptLanguageInterceptor()));
+    : cloud = cloud ?? (Dio(BaseOptions(baseUrl: casamaCloudApi, connectTimeout: const Duration(seconds: 20), receiveTimeout: const Duration(seconds: 30)))..interceptors.add(const AcceptLanguageInterceptor()));
 
   final Dio dio;
   final Dio cloud;

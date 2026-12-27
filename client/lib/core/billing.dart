@@ -325,7 +325,7 @@ class RevenueCatStore implements StorePurchases, StoreCustomerRelease {
       // subscription they have instead of starting a second one (D-248). Apple does this by itself,
       // because every plan is in one subscription group. Credit packs never replace anything.
       rc.StoreProductChangeInfo? change;
-      if (_android && !consumable) {
+      if (_android && !consumable && !product.id.contains('1time')) {
         final old = playSubscriptionToReplace(await rc.Purchases.getCustomerInfo(), product.id);
         if (old != null) change = rc.StoreProductChangeInfo(old, replacementMode: rc.StoreReplacementMode.withTimeProration);
       }
@@ -619,12 +619,14 @@ class PurchaseVerifier {
 
     if (p.status == PurchaseStatus.error) {
       await ref.read(storeProvider).complete(p).catchError((_) {});
-      _tell(PurchaseOutcome.failed);
       final code = storeErrorCode(p.error);
+      final notAllowed = code == 'purchaseNotAllowedError';
+      _tell(notAllowed ? PurchaseOutcome.notAllowed : PurchaseOutcome.failed);
       await Analytics.capture('purchase_completed', properties: {
         'outcome': 'failed',
-        'reason': 'store_error',
+        'reason': notAllowed ? 'purchase_not_allowed' : 'store_error',
         'error_code': ?code,
+        'fallback_shown': notAllowed,
         'store': p.source,
         'product_id': p.productId,
         'kind': _kind(p),
@@ -706,8 +708,8 @@ class PurchaseVerifier {
   }
 }
 
-/// What became of a store purchase or restore (D-248).
-enum PurchaseOutcome { purchased, restored, pending, failed, verifyFailed }
+/// What became of a store purchase or restore (D-248, D-702).
+enum PurchaseOutcome { purchased, restored, pending, failed, notAllowed, verifyFailed }
 
 /// Each purchase outcome as it happens; screens that sell listen and say what happened.
 final purchaseOutcomeProvider = StreamProvider<PurchaseOutcome>(
@@ -721,6 +723,8 @@ String? purchaseOutcomeText(AppLocalizations l10n, PurchaseOutcome o) => switch 
   PurchaseOutcome.restored => l10n.purchasesRestored,
   PurchaseOutcome.pending => l10n.purchasePending,
   PurchaseOutcome.failed => l10n.purchaseFailed,
+  PurchaseOutcome.notAllowed =>
+      'Purchases are restricted on this store account or region. Check your store billing settings, or connect your own model key in Settings → Model keys.',
   PurchaseOutcome.verifyFailed => l10n.purchaseVerifyFailed,
 };
 

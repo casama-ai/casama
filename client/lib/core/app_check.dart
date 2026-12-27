@@ -8,7 +8,7 @@ import 'analytics.dart' show Analytics;
 import 'push.dart' show PushConfig;
 
 /// What a proof is for, as the `app_check_fallback` event names it.
-enum AppCheckUse { signup, emailTicket }
+enum AppCheckUse { signup, emailTicket, guestTurn }
 
 /// A Firebase App Check proof for sign-up and sign-in emails (AUTH-EMAIL-PROOF-PLAN Phase 4,
 /// D-692): Play Integrity on Android, DeviceCheck on iPhone and Mac. Release builds with Firebase
@@ -74,7 +74,11 @@ class AppCheckProof {
     }
     Analytics.log('app_check_fallback', {
       'reason': reason,
-      'use': use == AppCheckUse.signup ? 'signup' : 'email_ticket',
+      'use': switch (use) {
+        AppCheckUse.signup => 'signup',
+        AppCheckUse.emailTicket => 'email_ticket',
+        AppCheckUse.guestTurn => 'guest_turn',
+      },
     });
     return null;
   }
