@@ -33835,7 +33835,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get goalStarterPortfolioSiteSubtitle =>
-      'Create & publish a one-page site on its computer';
+      'Create & publish a live Casama Page';
 
   @override
   String get goalStarterLaunchDeckTitle => 'Draft a 5-slide launch deck';

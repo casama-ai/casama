@@ -118,12 +118,33 @@ Future<bool> openPaywall(
       .read(billingProvider)
       .value
       ?.planCode;
-  bool finish(bool? upgraded) {
+  bool finish(bool? upgraded, {Future<bool?>? routeCompleted}) {
     final ctx = nav.context;
     if (upgraded != true) {
       // D-702: offer the calm 1-year non-subscription pass / sale after a Free user dismisses.
-      if (ctx.mounted && startPlan == 'free' && source != 'win_back') {
-        unawaited(maybeShowWinBackOffer(ctx, source: source));
+      // Wait for the route exit transition + one frame so PaywallScreen.dispose() has called
+      // PaywallState.exit() before the win-back sheet checks PaywallState.active.
+      if (ctx.mounted && source != 'win_back') {
+        final effectivePlan =
+            startPlan ??
+            ProviderScope.containerOf(ctx, listen: false)
+                .read(billingProvider)
+                .value
+                ?.planCode;
+        if (effectivePlan == 'free') {
+          unawaited(() async {
+            if (routeCompleted != null) await routeCompleted;
+            if (!ctx.mounted) return;
+            final frame = Completer<void>();
+            WidgetsBinding.instance.addPostFrameCallback((_) {
+              if (!frame.isCompleted) frame.complete();
+            });
+            WidgetsBinding.instance.ensureVisualUpdate();
+            await frame.future;
+            if (!ctx.mounted) return;
+            await maybeShowWinBackOffer(ctx, source: source);
+          }());
+        }
       }
       return false;
     }
@@ -149,94 +170,92 @@ Future<bool> openPaywall(
     return true;
   }
   if (showDialog) {
-    final upgraded = await nav.push<bool>(
-      RawDialogRoute<bool>(
-        barrierDismissible: true,
-        barrierColor: Colors.black.withValues(alpha: 0.72),
-        barrierLabel: MaterialLocalizations.of(nav.context).modalBarrierDismissLabel,
-        transitionDuration: MediaQuery.disableAnimationsOf(nav.context)
-            ? Duration.zero
-            : const Duration(milliseconds: 220),
-        transitionBuilder: (ctx, animation, _, child) {
-          final curved = CurvedAnimation(
-            parent: animation,
-            curve: Curves.easeOutCubic,
-          );
-          return FadeTransition(
-            opacity: curved,
-            child: ScaleTransition(
-              scale: Tween<double>(begin: 0.96, end: 1.0).animate(curved),
-              child: child,
-            ),
-          );
-        },
-        pageBuilder: (dialogContext, _, _) {
-          final viewport = MediaQuery.sizeOf(dialogContext);
-          final maxHeight = math.min(860.0, viewport.height * 0.92);
-          final theme = _CasamaPaywallTheme.of(dialogContext);
-          return Center(
-            child: Padding(
-              padding: const EdgeInsets.all(24),
-              child: ConstrainedBox(
-                key: const Key('paywallDialog'),
-                constraints: BoxConstraints(
-                  maxWidth: 560,
-                  maxHeight: math.max(420, maxHeight),
-                ),
-                child: DecoratedBox(
-                  decoration: BoxDecoration(
-                    color: theme.background,
-                    borderRadius: BorderRadius.circular(24),
-                    border: Border.all(color: theme.border, width: 1.2),
-                    boxShadow: [
-                      BoxShadow(
-                        color: Colors.black.withValues(alpha: theme.isDark ? 0.58 : 0.22),
-                        blurRadius: 42,
-                        offset: const Offset(0, 18),
-                      ),
-                    ],
-                  ),
-                  child: ClipRRect(
-                    borderRadius: BorderRadius.circular(23),
-                    child: PaywallScreen(
-                      reason: reason,
-                      source: source,
-                      tier: tier,
-                      goalId: goalId,
-                      inDialog: true,
+    final route = RawDialogRoute<bool>(
+      barrierDismissible: true,
+      barrierColor: Colors.black.withValues(alpha: 0.72),
+      barrierLabel: MaterialLocalizations.of(nav.context).modalBarrierDismissLabel,
+      transitionDuration: MediaQuery.disableAnimationsOf(nav.context)
+          ? Duration.zero
+          : const Duration(milliseconds: 220),
+      transitionBuilder: (ctx, animation, _, child) {
+        final curved = CurvedAnimation(
+          parent: animation,
+          curve: Curves.easeOutCubic,
+        );
+        return FadeTransition(
+          opacity: curved,
+          child: ScaleTransition(
+            scale: Tween<double>(begin: 0.96, end: 1.0).animate(curved),
+            child: child,
+          ),
+        );
+      },
+      pageBuilder: (dialogContext, _, _) {
+        final viewport = MediaQuery.sizeOf(dialogContext);
+        final maxHeight = math.min(860.0, viewport.height * 0.92);
+        final theme = _CasamaPaywallTheme.of(dialogContext);
+        return Center(
+          child: Padding(
+            padding: const EdgeInsets.all(24),
+            child: ConstrainedBox(
+              key: const Key('paywallDialog'),
+              constraints: BoxConstraints(
+                maxWidth: 560,
+                maxHeight: math.max(420, maxHeight),
+              ),
+              child: DecoratedBox(
+                decoration: BoxDecoration(
+                  color: theme.background,
+                  borderRadius: BorderRadius.circular(24),
+                  border: Border.all(color: theme.border, width: 1.2),
+                  boxShadow: [
+                    BoxShadow(
+                      color: Colors.black.withValues(alpha: theme.isDark ? 0.58 : 0.22),
+                      blurRadius: 42,
+                      offset: const Offset(0, 18),
                     ),
+                  ],
+                ),
+                child: ClipRRect(
+                  borderRadius: BorderRadius.circular(23),
+                  child: PaywallScreen(
+                    reason: reason,
+                    source: source,
+                    tier: tier,
+                    goalId: goalId,
+                    inDialog: true,
                   ),
                 ),
               ),
             ),
-          );
-        },
-      ),
+          ),
+        );
+      },
     );
-    return finish(upgraded);
+    final upgraded = await nav.push<bool>(route);
+    return finish(upgraded, routeCompleted: route.completed);
   }
-  final upgraded = await nav.push<bool>(
-    MaterialPageRoute(
-      fullscreenDialog: true,
-      // Over the whole app, so it keeps clear of a folding phone's strip and fold itself (D-411).
-      builder: (_) => OutsideShell(
-        child: legacy
-            ? LegacyPaywallScreen(
-                reason: reason,
-                source: source,
-                tier: tier,
-                goalId: goalId,
-              )
-            : PaywallScreen(
-                reason: reason,
-                source: source,
-                tier: tier,
-                goalId: goalId,
-              ),
-      ),
+  final route = MaterialPageRoute<bool>(
+    fullscreenDialog: true,
+    // Over the whole app, so it keeps clear of a folding phone's strip and fold itself (D-411).
+    builder: (_) => OutsideShell(
+      child: legacy
+          ? LegacyPaywallScreen(
+              reason: reason,
+              source: source,
+              tier: tier,
+              goalId: goalId,
+            )
+          : PaywallScreen(
+              reason: reason,
+              source: source,
+              tier: tier,
+              goalId: goalId,
+            ),
     ),
   );
-  return finish(upgraded);
+  final upgraded = await nav.push<bool>(route);
+  return finish(upgraded, routeCompleted: route.completed);
 }
 
 /// How often a plan bills. Weekly (D-432) is priced high on purpose: it anchors monthly and yearly.
@@ -389,6 +408,34 @@ Set<String> popularPaywallTiers(List<PaywallTier> tiers) {
   return {for (final t in tiers) if (t.plans.any((p) => p.paywallPopular == true)) t.code};
 }
 
+/// ISO 4217 currencies conventionally formatted without fractional digits.
+const _zeroDecimalCurrencies = {
+  'BIF',
+  'CLP',
+  'DJF',
+  'GNF',
+  'HUF',
+  'IDR',
+  'ISK',
+  'JPY',
+  'KMF',
+  'KRW',
+  'MGA',
+  'PYG',
+  'RWF',
+  'TWD',
+  'UGX',
+  'VND',
+  'VUV',
+  'XAF',
+  'XOF',
+  'XPF',
+};
+
+/// True when [currencyCode] is normally displayed with 0 decimal places (e.g. JPY, KRW, VND).
+bool isZeroDecimalCurrency(String currencyCode) =>
+    _zeroDecimalCurrencies.contains(currencyCode.toUpperCase());
+
 /// Outcome-first headline facts for a plan (MONETIZATION-AND-ONBOARDING-PLAN §2.2):
 /// lead with daily capacity, monthly task volume, cloud computer hours, and bots/proactive count
 /// rather than raw API credit dollar pass-through.
@@ -397,6 +444,7 @@ List<String> paywallFacts(
   Map<String, num> limits, {
   Map<String, num>? freeLimits,
   bool email = false,
+  String? tierCode,
 }) {
   String fmtUsd(num v) => v.humanizedCurrency(
     l10n.localeName,
@@ -412,6 +460,11 @@ List<String> paywallFacts(
       ? l10n.limitBots(limits['max_bots']!.toInt())
       : l10n.limitBotsUnlimited;
   final proactive = limits['max_proactive_bots']?.toInt();
+  final computerHours = limits['computer_hours']?.toInt() ?? 0;
+  final isZeroComputerPaid =
+      computerHours <= 0 &&
+      (tierCode == 'lite' ||
+          (limits['monthly_credits_usd'] != null && limits['monthly_credits_usd']! >= 0.8));
 
   return [
     if (daily != null && daily > 0)
@@ -421,7 +474,11 @@ List<String> paywallFacts(
         l10n.paywallFactDailyLimit(fmtUsd(daily)),
     if (limits['monthly_credits_usd'] case final v? when v > 0)
       l10n.paywallFactTasks(((v / 0.009) / 50).round() * 50),
-    if (limits['computer_hours'] case final v?) l10n.paywallFactHours(v.toInt()),
+    if (computerHours > 0) l10n.paywallFactHours(computerHours),
+    if (isZeroComputerPaid) ...[
+      'AI image creation & editing',
+      'Casama Pages, slides & file tools',
+    ],
     if (proactive != null && proactive > 1)
       '$botsLabel · ${l10n.paywallFactProactive(proactive)}'
     else
@@ -1080,7 +1137,9 @@ class _PaywallScreenState extends ConsumerState<PaywallScreen>
     String money(double v, String code, {int? decimalDigits}) => v.humanizedCurrency(
       l10n.localeName,
       code,
-      decimalDigits: decimalDigits ?? (v == v.roundToDouble() ? 0 : 2),
+      decimalDigits:
+          decimalDigits ??
+          (isZeroDecimalCurrency(code) || v == v.roundToDouble() ? 0 : 2),
     );
 
     String zeroMoney(Plan p) => money(0, currencyOf(p), decimalDigits: 0);
@@ -1111,8 +1170,9 @@ class _PaywallScreenState extends ConsumerState<PaywallScreen>
       if (amount == null || amount <= 0) return null;
       final days = pPeriod == PaywallPeriod.year ? 365.0 : 365.0 / 12.0;
       final perWeek = (amount / days) * 7.0;
+      final code = currencyOf(p);
       return l10n.paywallCorePricePerWeek(
-        money(perWeek, currencyOf(p), decimalDigits: 2),
+        money(perWeek, code, decimalDigits: isZeroDecimalCurrency(code) ? 0 : 2),
       );
     }
 
@@ -1237,12 +1297,15 @@ class _PaywallScreenState extends ConsumerState<PaywallScreen>
         ? l10n.paywallCoreCtaTrialTerms(zeroMoney(selected), selectedBillingPrice)
         : l10n.paywallCoreCtaRenewingTerms(selectedBillingPrice);
 
+    final includesComputer =
+        selected == null || (selected.limits['computer_hours'] ?? 0) > 0;
     final (heroTitle, heroSubtitle) = _heroCopy(
       l10n,
       source: widget.source,
       planName: tier?.name ?? 'Plus',
       trialDays: activeTrialDays,
       goalId: widget.goalId,
+      includesComputer: includesComputer,
     );
 
     final benefits = selected == null
@@ -1252,6 +1315,7 @@ class _PaywallScreenState extends ConsumerState<PaywallScreen>
             selected.limits,
             freeLimits: free?.limits,
             email: remoteFlag(ref, 'bot_email'),
+            tierCode: tier?.code,
           );
 
     final isOnboardingOffer =
@@ -1762,6 +1826,7 @@ class _PaywallScreenState extends ConsumerState<PaywallScreen>
   required String planName,
   required int? trialDays,
   String? goalId,
+  bool includesComputer = true,
 }) {
   if (source == 'limit' ||
       source == 'limit_offer' ||
@@ -1773,6 +1838,14 @@ class _PaywallScreenState extends ConsumerState<PaywallScreen>
           ? l10n.paywallHeroLimitSubtitleTrial(planName, trialDays)
           : l10n.paywallHeroLimitSubtitle(planName),
     );
+  }
+  if (!includesComputer) {
+    const liteSubtitle =
+        'Create and edit AI images, build live Casama Pages and slides, and run 5 bots with 6× more daily room.';
+    if (source.startsWith('feature_')) {
+      return (l10n.paywallHeroFeatureTitle(planName), liteSubtitle);
+    }
+    return ('Everyday AI, images & apps', liteSubtitle);
   }
   if (source == 'onboarding_offer' || source == 'post_value_offer') {
     return switch (goalId) {

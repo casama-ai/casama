@@ -10,6 +10,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import '../../core/analytics.dart';
 import '../../core/billing.dart';
 import '../../core/distribution.dart' show upsellsAllowed;
+import '../../core/number_format.dart';
 import '../../core/providers.dart';
 import '../../core/remote_config.dart';
 import '../../core/widgets.dart';
@@ -73,8 +74,21 @@ Future<bool> maybeShowWinBackOffer(
   await prefs.setInt(_winBackCountKey(org.id), count + 1);
   if (!context.mounted) return false;
 
-  final priceText = storeProduct?.price ?? offer.priceLabel ?? '\$19.99';
   final currency = storeProduct?.currencyCode ?? offer.priceCurrency ?? 'USD';
+  final priceText =
+      storeProduct?.price ??
+      (offer.priceAmount != null
+          ? offer.priceAmount!.toDouble().humanizedCurrency(
+              context.l10n.localeName,
+              currency,
+              decimalDigits:
+                  isZeroDecimalCurrency(currency) ||
+                      offer.priceAmount!.toDouble() ==
+                          offer.priceAmount!.toDouble().roundToDouble()
+                  ? 0
+                  : 2,
+            )
+          : (offer.priceLabel?.split(' / ').first.trim() ?? '\$19.99'));
   final isPrepaid = paywallOfferKindOf(offer.code) == 'prepaid_1time';
 
   Analytics.log('win_back_offer_shown', {

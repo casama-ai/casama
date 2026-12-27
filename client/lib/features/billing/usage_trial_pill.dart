@@ -11,6 +11,7 @@ import '../../core/billing.dart';
 import '../../core/distribution.dart' show upsellsAllowed;
 import '../../core/haptics.dart';
 import '../../core/providers.dart';
+import '../../core/remote_config.dart';
 import '../../core/widgets.dart';
 import '../../theme/app_colors.dart';
 import '../../theme/app_tokens.dart';
@@ -50,20 +51,23 @@ class UsageTrialPill extends ConsumerWidget {
     final catalog = ref.watch(planCatalogProvider).value;
     if (catalog == null || !catalog.enabled) return const SizedBox.shrink();
     final tiers = paywallTiers(catalog.plans);
-    final plusPlan = tiers
-        .where((t) => t.code == 'plus')
-        .firstOrNull
-        ?.planFor(PaywallPeriod.month);
+    final liteEnabled = remoteFlag(ref, 'lite_tier_enabled', fallback: false);
+    final targetTierCode =
+        liteEnabled && tiers.any((t) => t.code == 'lite') ? 'lite' : 'plus';
+    final targetTier = tiers.where((t) => t.code == targetTierCode).firstOrNull;
+    final targetPlan =
+        targetTier?.planFor(PaywallPeriod.year) ??
+        targetTier?.planFor(PaywallPeriod.month);
     final channels = purchaseChannels(
       platform: ref.watch(platformProvider),
       isWeb: kIsWeb,
       storefront: ref.watch(storefrontProvider).value,
     );
-    final trialDays = plusPlan == null
+    final trialDays = targetPlan == null
         ? null
         : offeredTrialDays(
             billing: billing,
-            plan: plusPlan,
+            plan: targetPlan,
             storeChannel: channels.any((c) => c != PurchaseChannel.web),
             source: ref.watch(storeProvider).source,
             products:
@@ -83,11 +87,13 @@ class UsageTrialPill extends ConsumerWidget {
     final l10n = context.l10n;
     final scheme = context.colorScheme;
     final accent = nearCap ? context.appColors.warning : scheme.primary;
+    final tryLabel = targetTierCode == 'lite' ? 'Try Lite' : l10n.usagePillTryPlus;
+    final nearCapTrialLabel = targetTierCode == 'lite'
+        ? '$pct% today · Try Lite'
+        : l10n.usagePillNearCap(pct);
     final label = nearCap && !compact
-        ? (hasTrial
-              ? l10n.usagePillNearCap(pct)
-              : l10n.usagePillNearCapNoTrial(pct))
-        : (hasTrial ? l10n.usagePillTryPlus : l10n.usagePillUpgrade);
+        ? (hasTrial ? nearCapTrialLabel : l10n.usagePillNearCapNoTrial(pct))
+        : (hasTrial ? tryLabel : l10n.usagePillUpgrade);
 
     return Padding(
       padding: const EdgeInsetsDirectional.only(end: 4),
@@ -107,7 +113,9 @@ class UsageTrialPill extends ConsumerWidget {
               'daily_pct': pct,
               'trial_days': trialDays ?? 0,
             });
-            unawaited(openPaywall(context, source: 'usage_pill', tier: 'plus'));
+            unawaited(
+              openPaywall(context, source: 'usage_pill', tier: targetTierCode),
+            );
           },
           child: Padding(
             padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),

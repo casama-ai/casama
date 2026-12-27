@@ -61,7 +61,7 @@ class HomeActionTiles extends ConsumerWidget {
               key: const Key('homeActionCreateEdit'),
               icon: LucideIcons.wandSparkles,
               label: 'Create & Edit',
-              subtitle: 'Photo, page, slides',
+              subtitle: 'Photo, page, deck',
               tint: scheme.primary,
               onTap: enabled ? () => _openCreateStudio(context) : null,
             ),
@@ -97,7 +97,7 @@ class HomeActionTiles extends ConsumerWidget {
               key: const Key('homeActionConnectApp'),
               icon: LucideIcons.plug,
               label: 'Connect App',
-              subtitle: 'Gmail, Drive, Slack',
+              subtitle: 'Gmail, Calendar',
               tint: scheme.secondary,
               onTap: enabled
                   ? () {

@@ -53358,7 +53358,7 @@ abstract class AppLocalizations {
   /// One-line subtitle under the starter card title.
   ///
   /// In en, this message translates to:
-  /// **'Create & publish a one-page site on its computer'**
+  /// **'Create & publish a live Casama Page'**
   String get goalStarterPortfolioSiteSubtitle;
 
   /// Empty-chat starter card title (goal picker / connected app).

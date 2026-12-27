@@ -16,6 +16,7 @@ import '../../core/display_text.dart';
 import '../../core/number_format.dart';
 import '../../core/date_format.dart';
 import '../../core/providers.dart';
+import '../../core/remote_config.dart';
 import '../../core/widgets.dart';
 import '../../theme/app_colors.dart';
 import '../../theme/app_tokens.dart';
@@ -469,17 +470,26 @@ class _BillingScreenState extends ConsumerState<BillingScreen> {
 
 String _limitsText(BuildContext context, Map<String, num> limits) {
   final l10n = context.l10n;
+  final hours = limits['computer_hours']?.toInt() ?? 0;
+  final credits = limits['monthly_credits_usd'];
   return [
     // A paid plan with no bot limit has unlimited bots (D-249).
-    if (limits['max_bots'] != null) l10n.limitBots(limits['max_bots']!.toInt()) else if (limits['monthly_credits_usd'] != null) l10n.limitBotsUnlimited,
-    if (limits['computer_hours'] != null) l10n.limitComputerHours(limits['computer_hours']!.toInt()),
-    if (limits['monthly_credits_usd'] != null) l10n.limitCredits(limits['monthly_credits_usd']!.humanizedCurrency(context.l10n.localeName, 'USD', decimalDigits: 0)),
+    if (limits['max_bots'] != null) l10n.limitBots(limits['max_bots']!.toInt()) else if (credits != null) l10n.limitBotsUnlimited,
+    if (hours > 0) l10n.limitComputerHours(hours),
+    if (credits != null && credits > 0)
+      l10n.limitCredits(
+        credits.humanizedCurrency(
+          context.l10n.localeName,
+          'USD',
+          decimalDigits: credits == credits.roundToDouble() ? 0 : 2,
+        ),
+      ),
   ].join(' · ');
 }
 
 /// On the free plan, the way to the paywall: the bots asking to come along.
-/// Opens on the server's default tier (Plus, $15/mo) rather than hardcoding Pro ($49/mo)
-/// (MONETIZATION-AND-ONBOARDING-PLAN §1.1).
+/// Opens on the server's default tier (Lite when enabled, else Plus) rather than hardcoding Pro
+/// (MONETIZATION-AND-ONBOARDING-PLAN §1.1, D-702).
 class _UpgradeBanner extends ConsumerWidget {
   const _UpgradeBanner();
 
@@ -489,7 +499,14 @@ class _UpgradeBanner extends ConsumerWidget {
     final scheme = context.colorScheme;
     final billing = ref.watch(billingProvider).value;
     final catalog = ref.watch(planCatalogProvider).value;
-    final tiers = paywallTiers(catalog?.plans ?? const <Plan>[]);
+    final liteEnabled =
+        remoteFlag(ref, 'lite_tier_enabled', fallback: false) ||
+        paywallTierOf(billing?.planCode ?? '') == 'lite';
+    final tiers = paywallTiers(
+      (catalog?.plans ?? const <Plan>[]).where(
+        (p) => liteEnabled || paywallTierOf(p.code) != 'lite',
+      ),
+    );
     final defaultTierCode = defaultPaywallTier(tiers, billing?.planCode);
     final defaultPlan = tiers
         .where((t) => t.code == defaultTierCode)
@@ -510,12 +527,19 @@ class _UpgradeBanner extends ConsumerWidget {
             products: ref.watch(storeProductsProvider).value ?? const <String, StoreProduct>{},
             storeTrials: ref.watch(storeTrialsProvider).value ?? const <String, int>{},
           );
-    final title = trialDays != null && trialDays > 0
-        ? l10n.upgradeBannerTryPlus(trialDays)
-        : l10n.upgradeBannerPlus;
-    final subtitle = trialDays != null && trialDays > 0
-        ? l10n.upgradeBannerTryPlusBody
-        : l10n.upgradeBannerPlusBody;
+    final isLite = defaultTierCode == 'lite';
+    final title = isLite
+        ? (trialDays != null && trialDays > 0
+              ? 'Try Lite free for $trialDays days'
+              : 'Upgrade to Lite')
+        : (trialDays != null && trialDays > 0
+              ? l10n.upgradeBannerTryPlus(trialDays)
+              : l10n.upgradeBannerPlus);
+    final subtitle = isLite
+        ? 'AI images, Casama Pages, slides & 6× more daily room'
+        : (trialDays != null && trialDays > 0
+              ? l10n.upgradeBannerTryPlusBody
+              : l10n.upgradeBannerPlusBody);
 
     return Padding(
       padding: const EdgeInsets.only(top: AppSpace.sm),

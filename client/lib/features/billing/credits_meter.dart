@@ -302,9 +302,12 @@ class _ComputerHours extends StatelessWidget {
     final scheme = context.colorScheme;
     final used = hours.usedHours.toDouble();
     final limit = hours.limitHours.toDouble();
-    final share = limit <= 0 ? 1.0 : (used / limit).clamp(0.0, 1.0);
-    final reached = used >= limit;
-    final color = reached
+    final noCloudComputers = limit <= 0;
+    final share = noCloudComputers ? 0.0 : (used / limit).clamp(0.0, 1.0);
+    final reached = !noCloudComputers && used >= limit;
+    final color = noCloudComputers
+        ? scheme.onSurfaceVariant
+        : reached
         ? scheme.error
         : share >= 0.8
         ? context.appColors.warning
@@ -317,7 +320,9 @@ class _ComputerHours extends StatelessWidget {
     final date = DateFormat.MMMMd(
       l10n.localeName,
     ).format(hours.resetsAt.toUtc());
-    final amount = l10n.creditsHoursOf(h(used), h(limit));
+    final amount = noCloudComputers
+        ? 'Plus & up'
+        : l10n.creditsHoursOf(h(used), h(limit));
 
     return Column(
       key: const Key('computerHours'),
@@ -361,7 +366,9 @@ class _ComputerHours extends StatelessWidget {
         ),
         const SizedBox(height: AppSpace.xs),
         Text(
-          reached
+          noCloudComputers
+              ? 'Cloud computers come with Plus (30 h/month), or connect your own computer for free.'
+              : reached
               ? l10n.creditsHoursReached(date)
               : l10n.creditsHoursExplainer(date),
           key: reached ? const Key('computerHoursReached') : null,

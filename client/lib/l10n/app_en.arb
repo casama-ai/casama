@@ -24007,7 +24007,7 @@
   "@goalStarterPortfolioSiteTitle": {
     "description": "Empty-chat starter card title (goal picker / connected app)."
   },
-  "goalStarterPortfolioSiteSubtitle": "Create & publish a one-page site on its computer",
+  "goalStarterPortfolioSiteSubtitle": "Create & publish a live Casama Page",
   "@goalStarterPortfolioSiteSubtitle": {
     "description": "One-line subtitle under the starter card title."
   },

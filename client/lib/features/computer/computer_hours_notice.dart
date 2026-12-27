@@ -24,9 +24,15 @@ class ComputerHoursCard extends ConsumerWidget {
     }
     final l10n = context.l10n;
     final colors = context.appColors;
+    final noCloudComputers = hours.limitHours <= 0;
     final date = DateFormat.MMMMd(l10n.localeName)
         .format(hours.resetsAt.toUtc());
-    final reason = l10n.creditsHoursReached(date);
+    final title = noCloudComputers
+        ? 'Cloud computers come with Plus'
+        : l10n.computerHoursUsedTitle;
+    final reason = noCloudComputers
+        ? 'Your plan includes chat, pages, and files. Upgrade to Plus for 30 cloud computer hours a month, or connect your own computer for free.'
+        : l10n.creditsHoursReached(date);
     return Padding(
       padding: const EdgeInsets.fromLTRB(
         AppSpace.md,
@@ -43,14 +49,18 @@ class ComputerHoursCard extends ConsumerWidget {
             Row(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Icon(LucideIcons.hourglass, size: 18, color: colors.warning),
+                Icon(
+                  noCloudComputers ? LucideIcons.monitor : LucideIcons.hourglass,
+                  size: 18,
+                  color: noCloudComputers ? context.colorScheme.primary : colors.warning,
+                ),
                 const SizedBox(width: AppSpace.xs),
                 Expanded(
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Text(
-                        l10n.computerHoursUsedTitle,
+                        title,
                         style: context.textTheme.titleSmall,
                       ),
                       const SizedBox(height: 2),
@@ -74,6 +84,7 @@ class ComputerHoursCard extends ConsumerWidget {
                   context,
                   reason: reason,
                   source: 'computer_hours',
+                  tier: noCloudComputers ? 'plus' : null,
                 ),
                 child: Text(l10n.seePlans),
               ),
