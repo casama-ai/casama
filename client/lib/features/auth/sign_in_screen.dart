@@ -902,23 +902,6 @@ class _SignInOptionsState extends ConsumerState<SignInOptions> {
                               ),
                             ),
                             const SizedBox(height: AppSpace.xxs),
-                            // Mobile deferred-login preview (CONVERSION-V2-PLAN Phase 3, D-702).
-                            if (guestPreviewAvailable(
-                              flagEnabled: remoteFlag(
-                                ref,
-                                'guest_first_turn_enabled',
-                                fallback: true,
-                              ),
-                              signUpsOpen: ref.watch(backendProvider).signUpsOpen,
-                            ))
-                              TextButton.icon(
-                                key: const Key('tryWithoutSignIn'),
-                                onPressed: _busy
-                                    ? null
-                                    : () => showGuestPreviewSheet(context),
-                                icon: const Icon(LucideIcons.sparkles, size: 16),
-                                label: const Text('Try Casama first — no sign-in needed'),
-                              ),
                             // A server that takes no new accounts (D-296) offers no sign-up.
                             if (_usePassword && ref.watch(backendProvider).signUpsOpen)
                               TextButton(
@@ -958,6 +941,27 @@ class _SignInOptionsState extends ConsumerState<SignInOptions> {
                         ),
                 ),
                 const SizedBox(height: AppSpace.sm),
+                // Mobile deferred-login preview (CONVERSION-V2-PLAN Phase 3, D-702): placed at
+                // top-level below Continue with Email so iOS/Android users see it immediately.
+                if (guestPreviewAvailable(
+                  flagEnabled: remoteFlag(
+                    ref,
+                    'guest_first_turn_enabled',
+                    fallback: true,
+                  ),
+                  signUpsOpen: ref.watch(backendProvider).signUpsOpen,
+                ))
+                  Padding(
+                    padding: const EdgeInsets.only(bottom: AppSpace.xs),
+                    child: TextButton.icon(
+                      key: const Key('tryWithoutSignIn'),
+                      onPressed: _busy
+                          ? null
+                          : () => showGuestPreviewSheet(context),
+                      icon: const Icon(LucideIcons.sparkles, size: 16),
+                      label: const Text('Try Casama first — no sign-in needed'),
+                    ),
+                  ),
                 if (!ref.watch(backendProvider).signUpsOpen)
                   Padding(
                     padding: const EdgeInsets.only(bottom: AppSpace.sm),

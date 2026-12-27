@@ -536,7 +536,7 @@ class _UpgradeBanner extends ConsumerWidget {
               ? l10n.upgradeBannerTryPlus(trialDays)
               : l10n.upgradeBannerPlus);
     final subtitle = isLite
-        ? 'AI images, Casama Pages, slides & 6× more daily room'
+        ? 'AI images, Casama Pages, slides & more daily room'
         : (trialDays != null && trialDays > 0
               ? l10n.upgradeBannerTryPlusBody
               : l10n.upgradeBannerPlusBody);

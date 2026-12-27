@@ -1841,7 +1841,7 @@ class _PaywallScreenState extends ConsumerState<PaywallScreen>
   }
   if (!includesComputer) {
     const liteSubtitle =
-        'Create and edit AI images, build live Casama Pages and slides, and run 5 bots with 6× more daily room.';
+        'Create and edit AI images, build live Casama Pages and slides, and run 5 bots with more daily room.';
     if (source.startsWith('feature_')) {
       return (l10n.paywallHeroFeatureTitle(planName), liteSubtitle);
     }
