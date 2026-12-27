@@ -48,6 +48,60 @@ final saveExportProvider = Provider<Future<void> Function(Uint8List bytes, Strin
       ),
 );
 
+/// Bought domains in the workspaces this account owns, which the delete can take with it
+/// (SITES-AND-DOMAINS-PLAN §7.10). Best effort: a workspace that can't be read lists none.
+Future<List<String>> _boughtDomainsFor(WidgetRef ref) async {
+  final backend = ref.read(backendProvider);
+  if (backend.sitesConfig?.buyDomains != true) return const [];
+  final orgs = ref.read(organizationsProvider).value ?? const <OrganizationWithRole>[];
+  final names = <String>[];
+  for (final o in orgs.where((o) => o.role == OrgRole.owner)) {
+    try {
+      names.addAll([for (final d in await backend.domains(o.id)) if (d.kind == 'registered') d.name]);
+    } catch (_) {}
+  }
+  return names;
+}
+
+/// Runs the full in-app account deletion flow (domain warning, email confirmation, identity check,
+/// backend deletion request, and confirmation dialog). Shared by Privacy and Account settings so
+/// people can find account deletion from either screen.
+Future<void> confirmAndDeleteAccount(
+  BuildContext context,
+  WidgetRef ref, {
+  ValueChanged<bool>? onBusyChanged,
+}) async {
+  final l10n = context.l10n;
+  final email = ref.read(backendProvider).userEmail ?? '';
+  onBusyChanged?.call(true);
+  final domains = await _boughtDomainsFor(ref);
+  if (!context.mounted) return;
+  onBusyChanged?.call(false);
+  final ok = await showAdaptiveSheet<bool>(
+    context: context,
+    builder: (_) => _ConfirmDelete(email: email, domains: domains),
+  );
+  if (ok != true || !context.mounted) return;
+  if (!await confirmIdentity(context, ref) || !context.mounted) return;
+  final r = await runGuarded(context, () => ref.read(backendProvider).deleteAccount(email));
+  if (r != null && context.mounted) {
+    await showAdaptiveSheet<void>(
+      context: context,
+      dialogMaxWidth: 460,
+      builder: (c) => FormSheet(
+        icon: LucideIcons.circleCheck,
+        iconColor: c.appColors.positive,
+        title: l10n.accountDeleted,
+        subtitle: l10n.accountDeletedBody(r.purgeAfter.toLocal().formattedWeekdayDate(c)),
+        submitLabel: l10n.close,
+        showCancel: false,
+        onSubmit: () => Navigator.pop(c),
+        children: const [],
+      ),
+    );
+  }
+}
+
 /// Privacy (Phase 8, D-072): export your data, delete your account, and workspace retention.
 class PrivacyScreen extends ConsumerStatefulWidget {
   const PrivacyScreen({super.key, this.highlight});
@@ -80,52 +134,13 @@ class _PrivacyScreenState extends ConsumerState<PrivacyScreen> {
     if (mounted) setState(() => _busy = false);
   }
 
-  /// Bought domains in the workspaces this account owns, which the delete can take with it
-  /// (SITES-AND-DOMAINS-PLAN §7.10). Best effort: a workspace that can't be read lists none.
-  Future<List<String>> _boughtDomains() async {
-    final backend = ref.read(backendProvider);
-    if (backend.sitesConfig?.buyDomains != true) return const [];
-    final orgs = ref.read(organizationsProvider).value ?? const <OrganizationWithRole>[];
-    final names = <String>[];
-    for (final o in orgs.where((o) => o.role == OrgRole.owner)) {
-      try {
-        names.addAll([for (final d in await backend.domains(o.id)) if (d.kind == 'registered') d.name]);
-      } catch (_) {}
-    }
-    return names;
-  }
-
-  Future<void> _delete() async {
-    final l10n = context.l10n;
-    final email = ref.read(backendProvider).userEmail ?? '';
-    setState(() => _busy = true);
-    final domains = await _boughtDomains();
-    if (!mounted) return;
-    setState(() => _busy = false);
-    final ok = await showAdaptiveSheet<bool>(
-      context: context,
-      builder: (_) => _ConfirmDelete(email: email, domains: domains),
-    );
-    if (ok != true || !mounted) return;
-    if (!await confirmIdentity(context, ref) || !mounted) return;
-    final r = await runGuarded(context, () => ref.read(backendProvider).deleteAccount(email));
-    if (r != null && mounted) {
-      await showAdaptiveSheet<void>(
-        context: context,
-        dialogMaxWidth: 460,
-        builder: (c) => FormSheet(
-          icon: LucideIcons.circleCheck,
-          iconColor: c.appColors.positive,
-          title: l10n.accountDeleted,
-          subtitle: l10n.accountDeletedBody(r.purgeAfter.toLocal().formattedWeekdayDate(c)),
-          submitLabel: l10n.close,
-          showCancel: false,
-          onSubmit: () => Navigator.pop(c),
-          children: const [],
-        ),
-      );
-    }
-  }
+  Future<void> _delete() => confirmAndDeleteAccount(
+    context,
+    ref,
+    onBusyChanged: (busy) {
+      if (mounted) setState(() => _busy = busy);
+    },
+  );
 
   @override
   Widget build(BuildContext context) {

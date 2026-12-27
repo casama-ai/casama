@@ -15,6 +15,7 @@ import '../../core/push.dart';
 import '../../core/telemetry.dart';
 import '../../core/widgets.dart';
 import '../billing/paywall.dart' show PaywallState;
+import '../privacy/privacy_screen.dart' show confirmAndDeleteAccount;
 import '../welcome/first_value_gate.dart'
     show FirstRunOverlayState, passkeyPromptTriggerProvider;
 import '../../theme/app_colors.dart';
@@ -240,6 +241,8 @@ class AccountScreen extends ConsumerStatefulWidget {
 }
 
 class _AccountScreenState extends ConsumerState<AccountScreen> {
+  var _busy = false;
+
   Future<void> _changeEmail() async {
     final l10n = context.l10n;
     final backend = ref.read(backendProvider);
@@ -304,6 +307,14 @@ class _AccountScreenState extends ConsumerState<AccountScreen> {
     await runGuarded(context, ref.read(backendProvider).signOutEverywhere);
   }
 
+  Future<void> _deleteAccount() => confirmAndDeleteAccount(
+    context,
+    ref,
+    onBusyChanged: (busy) {
+      if (mounted) setState(() => _busy = busy);
+    },
+  );
+
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
@@ -349,6 +360,15 @@ class _AccountScreenState extends ConsumerState<AccountScreen> {
               destructive: true,
               showChevron: false,
               onTap: _signOutEverywhere,
+            ),
+            GroupedTile(
+              key: const Key('accountDeleteAccount'),
+              icon: LucideIcons.trash2,
+              title: l10n.deleteAccount,
+              subtitle: l10n.deleteAccountHelp,
+              destructive: true,
+              showChevron: false,
+              onTap: _busy ? null : _deleteAccount,
             ),
           ],
         ),

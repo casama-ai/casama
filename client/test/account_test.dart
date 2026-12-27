@@ -104,6 +104,20 @@ void main() {
     expect(backend.signedIn, isFalse);
   });
 
+  testWidgets('deletes account from AccountScreen after typing email', (tester) async {
+    await setSize(tester, const Size(900, 1400));
+    final backend = FakeBackend();
+    await tester.pumpWidget(harness(backend, const AccountScreen()));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const Key('accountDeleteAccount')));
+    await tester.pumpAndSettle();
+    await tester.enterText(find.byKey(const Key('confirmEmail')), 'tester@example.com');
+    await tester.pump();
+    await tester.tap(find.byKey(const Key('confirmDelete')));
+    await tester.pumpAndSettle();
+    expect(backend.deletedWith, 'tester@example.com');
+  });
+
   testWidgets('suggests a passkey once per device only after earned repeat value (Session 2 + 3 replies)', (tester) async {
     await setSize(tester, const Size(900, 1400));
     FirstRunOverlayState.resetAll();

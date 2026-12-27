@@ -6,15 +6,17 @@ SIGN IN (DEMO ACCOUNT)
 3. Review the AI providers consent screen and tap "Allow and Continue" (or "Decline and Sign Out").
 Sign-up is open (no invite code). Shows Free plan with Pro limits & $50+ credits; nothing needs buying.
 
+ACCOUNT DELETION (5.1.1(v))
+Settings > Privacy > Danger zone > "Delete My Account" (also Settings > Security & sign-in > Account > "Delete My Account" in newer builds). Type email to confirm to permanently delete the account (please use a test account rather than deleting review@casama.ai).
+
 THIRD-PARTY AI CONSENT & PRIVACY (5.1.1(i) & 5.1.2(i))
 Nothing is sent to any third-party AI provider until explicit permission on this device:
 1. Full-screen consent after fresh install/sign-in ("Allow sharing data with AI providers?"): lists data sent (messages, files/photos, voice, memories, web pages, connected apps, device connections; never passwords/keys/cards), names every provider—OpenRouter (DeepSeek, Google, OpenAI, TypeSafe, Perplexity), Google Gemini Live (calls), Parallel/Serper/DeepSeek (search)—states zero AI training and equal protection, links Privacy Policy, offers "Allow and Continue" / "Decline and Sign Out". Siri, in-app browser, device sync, and Apple Watch stay gated until accepted.
-2. Voice calls ask before first call ("Your voice goes to Google" — Gemini Live, OpenRouter/DeepSeek, TypeSafe, Perplexity, OpenAI): "Agree and Call" / "Not Now".
-3. Dictation asks before first recording ("Send dictation audio to OpenAI?"): "Agree and Dictate" / "Not Now".
-4. Device connections (Apple Health, Calendar, Contacts, Places, Alarms, Home) ask AI consent before OS prompts.
-5. Watch & Safari extension show AI consent before sending data.
-6. Withdraw anytime in Settings > Privacy > AI providers (resets call/dictation consent, stops Watch/device sync).
-7. Privacy Policy (https://casama.ai/privacy, Sections 4 & 6) lists data, uses, providers, and equal protection.
+2. Voice calls ("Your voice goes to Google") & dictation ("Send dictation audio to OpenAI?") ask before first use.
+3. Device connections (Settings > Advanced > Device connections: Apple Health, Calendar, Contacts, Places, Alarms, Home) ask AI consent before OS prompts.
+4. Watch & Safari extension show AI consent before sending data.
+5. Withdraw anytime in Settings > Privacy > AI providers (resets call/dictation consent, stops Watch/device sync).
+6. Privacy Policy (https://casama.ai/privacy, Sections 4 & 6) lists data, uses, providers, and equal protection.
 
 WHAT TO TRY & BUILD 167
 - Chat: open "Casama", ask "Compare three Italian restaurants in Lisbon in a table."
@@ -22,11 +24,11 @@ WHAT TO TRY & BUILD 167
 - In-app browser (WKWebView): chat header browser icon, or ask "Open example.com on my phone and tell me the heading." Stop/Take Over on live card; banking/health/password/ID sites off; cookies stay on-device; password/card fields never read. Backgrounded awaiting input: 3s local reminder, time-sensitive browser_wait push, Live Activity countdown.
 - Approvals: sending, booking, paying, or deleting asks Allow / Not Now.
 - Calls/Dictation/Routines: phone icon; mic icon; Bot profile > Routines.
-- Apple Health: Settings > Device connections > Apple Health (read-only daily summaries; raw samples stay on-device; never written or used for ads; not a medical device).
-- Build 167: redesigned paywall (video hero, StoreKit pricing) & post-purchase setup sheet, 2-step New Bot sheet, WhatsApp Personal Agents, DeviceCheck App Check proof (puzzle fallback), App Store update lookup, Casama Cloud models (self-hosted servers only), 19 languages, multi-account apps, native file previews, Declared Age Range (iOS 26), AlarmKit, HomeKit, Siri/Shortcuts, Focus, Handoff, Apple Watch, Other devices (Apple + web only).
+- Apple Health: Settings > Advanced > Device connections > Apple Health (read-only daily summaries; raw samples stay on-device; never written or used for ads; not a medical device).
+- Build 167: redesigned StoreKit paywall, 2-step New Bot sheet, WhatsApp Personal Agents, DeviceCheck App Check proof (puzzle fallback), App Store update lookup, Casama Cloud models (self-hosted only), 19 languages, multi-account apps, native file previews, AlarmKit, HomeKit, Siri, Focus, Handoff, Watch, Other devices (Apple + web).
 
 EXTERNAL SERVICES
 OpenRouter, DeepSeek, Google (Gemini Live, Firebase), OpenAI, TypeSafe, Perplexity, Parallel, Serper, Meta (ad measurement only after ATT Allow), RevenueCat, Sign in with Apple, Google Sign-In, Composio, Pipedream, PostHog, Sentry, Cloudflare, Dodo Payments, ZeptoMail, Resend.
 
 PURCHASES, REGIONS & SAFETY
-Plus/Pro/Max auto-renewing subscriptions + credit packs (Settings > Billing); prices intended. US storefront only: web checkout & domains next to IAP; elsewhere IAP only. Excluded in China mainland. Server flags only hide features. Delete account: Settings > Privacy > Delete My Account (don't delete demo account). Report/block (abuse@casama.ai). Recording attached. Contact: support@casama.ai
+Plus/Pro/Max auto-renewing subscriptions + credit packs (Settings > Billing); prices intended. US storefront only: web checkout & domains next to IAP; elsewhere IAP only. Excluded in China mainland. Server flags only hide features. Report/block (abuse@casama.ai). Recording attached. Contact: support@casama.ai
