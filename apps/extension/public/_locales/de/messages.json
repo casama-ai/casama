@@ -1594,7 +1594,7 @@
     "message": "App-Erwähnung entfernen"
   },
   "chatTenFilesAtMost": {
-    "message": "Höchstens zehn Dateien."
+    "message": "Höchstens 25 Dateien."
   },
   "chatFilesAreLimited50": {
     "message": "Dateien sind auf 50 MB begrenzt."

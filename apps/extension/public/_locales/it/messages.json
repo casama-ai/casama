@@ -1594,7 +1594,7 @@
     "message": "Rimuovi la menzione dell'app"
   },
   "chatTenFilesAtMost": {
-    "message": "Al massimo dieci file."
+    "message": "Al massimo 25 file."
   },
   "chatFilesAreLimited50": {
     "message": "I file hanno un limite di 50 MB."

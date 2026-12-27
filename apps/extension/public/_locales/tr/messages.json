@@ -1594,7 +1594,7 @@
     "message": "Uygulama etiketini kaldır"
   },
   "chatTenFilesAtMost": {
-    "message": "En fazla on dosya."
+    "message": "En fazla 25 dosya."
   },
   "chatFilesAreLimited50": {
     "message": "Dosyalar en fazla 50 MB olabilir."

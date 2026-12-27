@@ -222,6 +222,10 @@ export const ANALYTICS_CLIENT_EVENTS: Record<string, string[]> = {
     "source",
     "size_mb"
   ],
+  "attachment_limit_reached": [
+    "source",
+    "attempted"
+  ],
   "live_view_failed": [
     "fallback"
   ],

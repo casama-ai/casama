@@ -1990,7 +1990,7 @@
     "description": "Casama side panel, Chat tab. Tooltip or screen-reader label."
   },
   "chatTenFilesAtMost": {
-    "message": "Ten files at most.",
+    "message": "25 files at most.",
     "description": "Casama side panel, Chat tab. Short notice."
   },
   "chatFilesAreLimited50": {

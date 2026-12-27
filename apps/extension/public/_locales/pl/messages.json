@@ -1594,7 +1594,7 @@
     "message": "Usuń wzmiankę o aplikacji"
   },
   "chatTenFilesAtMost": {
-    "message": "Maksymalnie dziesięć plików."
+    "message": "Maksymalnie 25 plików."
   },
   "chatFilesAreLimited50": {
     "message": "Limit rozmiaru plików to 50 MB."

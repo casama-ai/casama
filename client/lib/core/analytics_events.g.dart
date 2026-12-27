@@ -50,6 +50,7 @@ const analyticsClientEvents = <String>{
   'connection_started',
   'connection_failed',
   'attachment_too_large',
+  'attachment_limit_reached',
   'live_view_failed',
   'live_view_reattached',
   'live_keyboard_key',

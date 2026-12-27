@@ -5644,6 +5644,11 @@ class AppLocalizationsRu extends AppLocalizations {
   }
 
   @override
+  String tooManyAttachments(int count) {
+    return 'Вы можете прикрепить до $count файлов к одному сообщению.';
+  }
+
+  @override
   String get secretsHelp =>
       'Боты подставляют секрет в запросы по его названию. Он отправляется только на разрешённые хосты, и модель его не видит.';
 

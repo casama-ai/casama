@@ -3357,6 +3357,14 @@
       }
     }
   },
+  "tooManyAttachments": "You can attach up to {count} files per message.",
+  "@tooManyAttachments": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "secretsHelp": "Bots put a secret in requests by its name. It's only sent to the hosts you allow and the model never sees it.",
   "deleteSecretTitle": "Delete {name}?",
   "@deleteSecretTitle": {

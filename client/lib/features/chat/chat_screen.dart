@@ -489,6 +489,7 @@ class _ChatScreenState extends ConsumerState<ChatScreen> {
   var _dragging = false;
 
   static int get _maxFileBytes => ClientTuning.maxFileBytes;
+  static const int _maxAttachments = ClientTuning.maxAttachments;
 
   /// File links found in each reply (by entry: a changed reply is a new entry).
   final _sharedFiles = Expando<List<AttachmentRef>>();
@@ -516,7 +517,16 @@ class _ChatScreenState extends ConsumerState<ChatScreen> {
       showWarning(context, context.l10n.somethingWentWrong);
       return;
     }
+    var limitWarned = false;
     for (final (name, bytes, mime) in files) {
+      if (_pending.length >= _maxAttachments) {
+        if (!limitWarned) {
+          limitWarned = true;
+          Analytics.log('attachment_limit_reached', {'source': 'chat', 'attempted': _pending.length + files.length});
+          showWarning(context, context.l10n.tooManyAttachments(_maxAttachments));
+        }
+        break;
+      }
       if (bytes.length > _maxFileBytes) {
         Analytics.log('attachment_too_large', {'source': 'chat', 'size_mb': (bytes.length / (1024 * 1024)).ceil()});
         showWarning(context, context.l10n.fileTooLarge(name));

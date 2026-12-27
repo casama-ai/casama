@@ -5596,6 +5596,11 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
+  String tooManyAttachments(int count) {
+    return 'Du kannst bis zu $count Dateien pro Nachricht anhängen.';
+  }
+
+  @override
   String get secretsHelp =>
       'Bots fügen Geheimnisse über ihren Namen in Anfragen ein. Sie gehen nur an von dir erlaubte Hosts und das Modell sieht sie nie.';
 

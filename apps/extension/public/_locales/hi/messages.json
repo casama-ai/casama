@@ -1594,7 +1594,7 @@
     "message": "ऐप मेंशन हटाएँ"
   },
   "chatTenFilesAtMost": {
-    "message": "अधिकतम दस फ़ाइलें।"
+    "message": "अधिकतम 25 फ़ाइलें।"
   },
   "chatFilesAreLimited50": {
     "message": "फ़ाइलों की सीमा 50 MB है।"

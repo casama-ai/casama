@@ -1059,6 +1059,7 @@
   "chatSendsWhenDone": "Sendet, wenn diese Antwort fertig ist",
   "noComputerForFiles": "Dieser Bot hat keinen Computer für Dateien.",
   "fileTooLarge": "{name} ist über 25 MB groß – zu groß zum Anhängen. Sende stattdessen einen Link dazu, von Google Drive, Dropbox, iCloud oder einem beliebigen Cloud-Speicher.",
+  "tooManyAttachments": "Du kannst bis zu {count} Dateien pro Nachricht anhängen.",
   "secretsHelp": "Bots fügen Geheimnisse über ihren Namen in Anfragen ein. Sie gehen nur an von dir erlaubte Hosts und das Modell sieht sie nie.",
   "deleteSecretTitle": "{name} löschen?",
   "deleteSecretBody": "Bots, die es nutzen, können diesen Dienst nicht mehr erreichen.",

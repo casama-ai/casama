@@ -5569,6 +5569,11 @@ class AppLocalizationsVi extends AppLocalizations {
   }
 
   @override
+  String tooManyAttachments(int count) {
+    return 'Bạn có thể đính kèm tối đa $count tệp cho mỗi tin nhắn.';
+  }
+
+  @override
   String get secretsHelp =>
       'Bot đưa bí mật vào yêu cầu bằng tên bí mật. Bí mật chỉ được gửi tới máy chủ bạn cho phép và mô hình không bao giờ nhìn thấy.';
 

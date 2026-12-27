@@ -5590,6 +5590,11 @@ class AppLocalizationsTr extends AppLocalizations {
   }
 
   @override
+  String tooManyAttachments(int count) {
+    return 'Mesaj başına en fazla $count dosya ekleyebilirsiniz.';
+  }
+
+  @override
   String get secretsHelp =>
       'Botlar isteklerde bir gizli anahtarı adıyla kullanır. Yalnızca izin verdiğiniz ana bilgisayarlara gönderilir ve model bunu asla görmez.';
 

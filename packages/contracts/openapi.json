@@ -8100,7 +8100,7 @@
             "items": {
               "$ref": "#/components/schemas/MessageAttachment"
             },
-            "maxItems": 10
+            "maxItems": 25
           },
           "ui_action": {
             "$ref": "#/components/schemas/UiActionPart"

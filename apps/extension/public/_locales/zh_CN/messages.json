@@ -1594,7 +1594,7 @@
     "message": "移除应用提及"
   },
   "chatTenFilesAtMost": {
-    "message": "最多 10 个文件。"
+    "message": "最多 25 个文件。"
   },
   "chatFilesAreLimited50": {
     "message": "文件大小上限为 50 MB。"

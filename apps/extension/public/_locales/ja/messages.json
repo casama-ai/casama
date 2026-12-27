@@ -1594,7 +1594,7 @@
     "message": "アプリのメンションを削除"
   },
   "chatTenFilesAtMost": {
-    "message": "ファイルは10個までです。"
+    "message": "ファイルは25個までです。"
   },
   "chatFilesAreLimited50": {
     "message": "ファイルの上限は50MBです。"

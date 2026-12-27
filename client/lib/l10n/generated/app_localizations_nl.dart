@@ -5590,6 +5590,11 @@ class AppLocalizationsNl extends AppLocalizations {
   }
 
   @override
+  String tooManyAttachments(int count) {
+    return 'Je kunt maximaal $count bestanden per bericht bijvoegen.';
+  }
+
+  @override
   String get secretsHelp =>
       'Bots zetten een geheim bij naam in verzoeken. Het wordt alleen naar toegestane hosts gestuurd en het model ziet het nooit.';
 

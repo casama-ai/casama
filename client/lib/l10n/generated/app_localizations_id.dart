@@ -5590,6 +5590,11 @@ class AppLocalizationsId extends AppLocalizations {
   }
 
   @override
+  String tooManyAttachments(int count) {
+    return 'Kamu bisa melampirkan hingga $count file per pesan.';
+  }
+
+  @override
   String get secretsHelp =>
       'Bot memasukkan rahasia ke permintaan lewat namanya. Rahasia hanya dikirim ke host yang kamu izinkan dan model tidak pernah melihatnya.';
 

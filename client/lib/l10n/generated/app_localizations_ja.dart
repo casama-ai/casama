@@ -5474,6 +5474,11 @@ class AppLocalizationsJa extends AppLocalizations {
   }
 
   @override
+  String tooManyAttachments(int count) {
+    return '1つのメッセージに最大$count個のファイルを添付できます。';
+  }
+
+  @override
   String get secretsHelp =>
       'ボットは名前を使ってリクエストにシークレットを含めます。許可したホストにのみ送信され、モデルには一切見えません。';
 

@@ -5605,6 +5605,11 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
+  String tooManyAttachments(int count) {
+    return 'Vous pouvez joindre jusqu\'à $count fichiers par message.';
+  }
+
+  @override
   String get secretsHelp =>
       'Les bots insèrent un secret dans les requêtes par son nom. Il n\'est envoyé qu\'aux hôtes autorisés et le modèle ne le voit jamais.';
 

@@ -5544,6 +5544,11 @@ class AppLocalizationsTh extends AppLocalizations {
   }
 
   @override
+  String tooManyAttachments(int count) {
+    return 'คุณแนบได้สูงสุด $count ไฟล์ต่อข้อความ';
+  }
+
+  @override
   String get secretsHelp =>
       'บอตใส่ข้อมูลลับในคำขอโดยอ้างอิงจากชื่อ ระบบจะส่งไปยังโฮสต์ที่คุณอนุญาตเท่านั้น และโมเดลจะไม่เห็นค่านี้เลย';
 

@@ -2228,6 +2228,21 @@
       "funnels": []
     },
     {
+      "name": "attachment_limit_reached",
+      "by": ["client"],
+      "description": "The app stopped adding files because the message reached the 25-attachment limit. source: chat or quick_ask. attempted: total number of attachments the person tried to include.",
+      "properties": {
+        "source": {
+          "type": "string",
+          "values": ["chat", "quick_ask"]
+        },
+        "attempted": {
+          "type": "number"
+        }
+      },
+      "funnels": []
+    },
+    {
       "name": "live_view_failed",
       "by": ["client"],
       "description": "Live view fell back to screenshots.",

@@ -8671,6 +8671,12 @@ abstract class AppLocalizations {
   /// **'{name} is over 25 MB, too large to attach. Send a link to it instead, from Google Drive, Dropbox, iCloud or any cloud storage.'**
   String fileTooLarge(String name);
 
+  /// No description provided for @tooManyAttachments.
+  ///
+  /// In en, this message translates to:
+  /// **'You can attach up to {count} files per message.'**
+  String tooManyAttachments(int count);
+
   /// No description provided for @secretsHelp.
   ///
   /// In en, this message translates to:

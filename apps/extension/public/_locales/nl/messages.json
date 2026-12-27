@@ -1594,7 +1594,7 @@
     "message": "App-vermelding verwijderen"
   },
   "chatTenFilesAtMost": {
-    "message": "Maximaal tien bestanden."
+    "message": "Maximaal 25 bestanden."
   },
   "chatFilesAreLimited50": {
     "message": "Bestanden mogen maximaal 50 MB zijn."

@@ -1594,7 +1594,7 @@
     "message": "Xóa ứng dụng được nhắc đến"
   },
   "chatTenFilesAtMost": {
-    "message": "Tối đa mười tệp."
+    "message": "Tối đa 25 tệp."
   },
   "chatFilesAreLimited50": {
     "message": "Tệp có dung lượng tối đa 50 MB."

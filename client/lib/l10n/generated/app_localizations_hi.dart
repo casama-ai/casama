@@ -5595,6 +5595,11 @@ class AppLocalizationsHi extends AppLocalizations {
   }
 
   @override
+  String tooManyAttachments(int count) {
+    return 'आप प्रति संदेश $count तक फ़ाइलें संलग्न कर सकते हैं।';
+  }
+
+  @override
   String get secretsHelp =>
       'बॉट अनुरोधों में किसी सीक्रेट को उसके नाम से डालते हैं। यह केवल उन्हीं होस्ट को भेजा जाता है जिन्हें अनुमति दी गई हो और मॉडल इसे कभी नहीं देखता।';
 

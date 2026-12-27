@@ -321,7 +321,7 @@ export const AppMentionRef = z
 export const SendMessageRequest = z
   .object({
     text: z.string().trim().max(100_000).default(""),
-    attachments: z.array(MessageAttachment).max(10).optional(),
+    attachments: z.array(MessageAttachment).max(25).optional(),
     ui_action: UiActionPart.optional(),
     skills: z
       .array(z.string().regex(/^[a-z0-9][a-z0-9_-]{0,62}$/))

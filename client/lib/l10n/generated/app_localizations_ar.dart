@@ -5664,6 +5664,11 @@ class AppLocalizationsAr extends AppLocalizations {
   }
 
   @override
+  String tooManyAttachments(int count) {
+    return 'يمكنك إرفاق ما يصل إلى $count من الملفات في كل رسالة.';
+  }
+
+  @override
   String get secretsHelp =>
       'تضع البوتات السر في الطلبات باسمه. لا يُرسل إلا إلى المضيفين الذين تسمح بهم، ولا يراه النموذج أبدًا.';
 

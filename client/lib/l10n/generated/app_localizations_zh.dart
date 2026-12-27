@@ -5413,6 +5413,11 @@ class AppLocalizationsZh extends AppLocalizations {
   }
 
   @override
+  String tooManyAttachments(int count) {
+    return '每条消息最多可附加 $count 个文件。';
+  }
+
+  @override
   String get secretsHelp => '机器人会在请求中按名称引用密钥。密钥只会发送到你允许的主机，模型永远看不到它。';
 
   @override
@@ -36598,6 +36603,11 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   @override
   String fileTooLarge(String name) {
     return '「$name」超過 25 MB，檔案過大無法附加。請改為傳送 Google Drive、Dropbox、iCloud 或任何雲端儲存空間的連結。';
+  }
+
+  @override
+  String tooManyAttachments(int count) {
+    return '每則訊息最多可附加 $count 個檔案。';
   }
 
   @override

@@ -1594,7 +1594,7 @@
     "message": "Убрать упоминание приложения"
   },
   "chatTenFilesAtMost": {
-    "message": "Не больше десяти файлов."
+    "message": "Не больше 25 файлов."
   },
   "chatFilesAreLimited50": {
     "message": "Максимальный размер файла — 50 МБ."

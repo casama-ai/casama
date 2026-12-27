@@ -1059,6 +1059,7 @@
   "chatSendsWhenDone": "Wordt verzonden zodra dit antwoord klaar is",
   "noComputerForFiles": "Deze bot heeft geen computer om bestanden op te bewaren.",
   "fileTooLarge": "{name} is groter dan 25 MB en te groot om bij te voegen. Stuur in plaats daarvan een link vanuit Google Drive, Dropbox, iCloud of een andere cloudopslag.",
+  "tooManyAttachments": "Je kunt maximaal {count} bestanden per bericht bijvoegen.",
   "secretsHelp": "Bots zetten een geheim bij naam in verzoeken. Het wordt alleen naar toegestane hosts gestuurd en het model ziet het nooit.",
   "deleteSecretTitle": "{name} verwijderen?",
   "deleteSecretBody": "Bots die het gebruiken kunnen die service niet meer bereiken.",

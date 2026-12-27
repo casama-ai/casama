@@ -1594,7 +1594,7 @@
     "message": "앱 멘션 삭제"
   },
   "chatTenFilesAtMost": {
-    "message": "파일은 최대 10개까지예요."
+    "message": "파일은 최대 25개까지예요."
   },
   "chatFilesAreLimited50": {
     "message": "파일 크기는 최대 50MB까지 가능해요."

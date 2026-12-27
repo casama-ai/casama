@@ -1594,7 +1594,7 @@
     "message": "Hapus sebutan aplikasi"
   },
   "chatTenFilesAtMost": {
-    "message": "Maksimal sepuluh file."
+    "message": "Maksimal 25 file."
   },
   "chatFilesAreLimited50": {
     "message": "Ukuran file dibatasi hingga 50 MB."

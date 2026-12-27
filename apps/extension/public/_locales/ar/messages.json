@@ -1594,7 +1594,7 @@
     "message": "إزالة الإشارة إلى التطبيق"
   },
   "chatTenFilesAtMost": {
-    "message": "عشرة ملفات كحد أقصى."
+    "message": "25 ملفًا كحد أقصى."
   },
   "chatFilesAreLimited50": {
     "message": "الحد الأقصى لحجم الملفات 50 MB."

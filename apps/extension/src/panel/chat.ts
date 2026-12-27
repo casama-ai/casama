@@ -1676,7 +1676,7 @@ export class ChatView {
   }
 
   private addAttachment(blob: Blob, name: string) {
-    if (this.attachments.length >= 10) return toast(i18n("chatTenFilesAtMost"));
+    if (this.attachments.length >= 25) return toast(i18n("chatTenFilesAtMost"));
     if (blob.size > 50 * 1024 * 1024) return toast(i18n("chatFilesAreLimited50"));
     this.attachments.push({ name, blob, label: name });
     this.drawChips();

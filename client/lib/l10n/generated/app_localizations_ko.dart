@@ -5480,6 +5480,11 @@ class AppLocalizationsKo extends AppLocalizations {
   }
 
   @override
+  String tooManyAttachments(int count) {
+    return '메시지당 최대 $count개의 파일을 첨부할 수 있어요.';
+  }
+
+  @override
   String get secretsHelp =>
       '봇이 요청을 보낼 때 시크릿 이름으로 참조해요. 허용된 호스트로만 전송되며 모델은 값을 볼 수 없어요.';
 

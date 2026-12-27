@@ -79,11 +79,18 @@ class _QuickAskScreenState extends ConsumerState<QuickAskScreen> {
   }
 
   static int get _maxFileBytes => ClientTuning.maxFileBytes;
+  static const int _maxAttachments = ClientTuning.maxAttachments;
 
   Future<void> _send() async {
     final bot = _botId;
     if (bot == null || (_text.text.trim().isEmpty && _files.isEmpty && !(_ctx?.selection != null && _withSelection))) return;
     final l10n = context.l10n;
+    final totalAttachments = _files.length + (_shot != null ? 1 : 0);
+    if (totalAttachments > _maxAttachments) {
+      Analytics.log('attachment_limit_reached', {'source': 'quick_ask', 'attempted': totalAttachments});
+      showWarning(context, l10n.tooManyAttachments(_maxAttachments));
+      return;
+    }
     // Screenshots and shared files go to `/v1/media` (never wakes a computer, SERVER-TOOLS-PLAN Phase 4).
     final b = ref.read(botsProvider).value?.where((x) => x.id == bot).firstOrNull;
     final orgId = b?.orgId ?? ref.read(currentOrgIdProvider);

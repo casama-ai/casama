@@ -1594,7 +1594,7 @@
     "message": "นำการกล่าวถึงแอปออก"
   },
   "chatTenFilesAtMost": {
-    "message": "สูงสุด 10 ไฟล์"
+    "message": "สูงสุด 25 ไฟล์"
   },
   "chatFilesAreLimited50": {
     "message": "จำกัดขนาดไฟล์ไม่เกิน 50 MB"

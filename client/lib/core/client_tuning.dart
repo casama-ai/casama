@@ -11,6 +11,7 @@ import 'remote_config.dart' show remotePlatform;
 /// offline / older-server fallbacks.
 abstract final class ClientTuning {
   static const _defaultMaxFileBytes = 25 * 1024 * 1024;
+  static const maxAttachments = 25;
   static const _defaultPackMaxBytes = 10 * 1024 * 1024;
   static const _defaultMaxGroupBots = 10;
   static const _defaultGlanceGap = Duration(seconds: 15);

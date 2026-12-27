@@ -1594,7 +1594,7 @@
     "message": "移除應用程式提及"
   },
   "chatTenFilesAtMost": {
-    "message": "最多 10 個檔案。"
+    "message": "最多 25 個檔案。"
   },
   "chatFilesAreLimited50": {
     "message": "檔案大小上限為 50 MB。"
