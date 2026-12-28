@@ -11,7 +11,7 @@ RUN mkdir -p /out && dart pub get && dart compile exe computerd/bin/computerd.da
 
 # --- computer image ---
 FROM ubuntu:24.04
-ARG AGENT_BROWSER_VERSION=0.43.0
+ARG AGENT_BROWSER_VERSION=0.45.1
 ENV DEBIAN_FRONTEND=noninteractive LANG=C.UTF-8 TZ=UTC
 
 RUN apt-get update && apt-get install -y --no-install-recommends \
@@ -27,7 +27,7 @@ RUN curl -fsSL https://deb.nodesource.com/setup_24.x | bash - \
 # agent-browser plus Playwright's chrome-headless-shell (half the memory of full Chromium;
 # full Chromium moves to Dockerfile.desktop for takeovers and live view, COMPUTER-SLIM-PLAN).
 # Playwright runs via npx at build time only so the global package isn't kept in the image.
-ARG PLAYWRIGHT_VERSION=1.65.1
+ARG PLAYWRIGHT_VERSION=1.66.1
 RUN npm install -g agent-browser@${AGENT_BROWSER_VERSION} \
     && PLAYWRIGHT_BROWSERS_PATH=/opt/browser npx --yes playwright@${PLAYWRIGHT_VERSION} install --with-deps --only-shell chromium-headless-shell \
     && apt-get purge -y --auto-remove fonts-wqy-zenhei fonts-unifont fonts-ipafont-gothic fonts-tlwg-loma-otf fonts-freefont-ttf 2>/dev/null || true \

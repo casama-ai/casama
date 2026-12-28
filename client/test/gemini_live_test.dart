@@ -28,7 +28,8 @@ class _FakeSink implements WebSocketSink {
 }
 
 class _FakeChannel implements WebSocketChannel {
-  _FakeChannel(this.url, {Future<void>? ready}) : _ready = ready ?? Future.value();
+  _FakeChannel(this.url, {Future<void>? ready})
+    : _ready = ready ?? Future.value();
   final Uri url;
   final Future<void> _ready;
   final incoming = StreamController<dynamic>();
@@ -295,28 +296,31 @@ void main() {
   });
 
   group('GeminiLiveCall', () {
-    test('no mic: the connection it opened is closed, not left resuming', () async {
-      final channels = <_FakeChannel>[];
-      final audio = _NoMicAudio();
-      await expectLater(
-        GeminiLiveCall.open(
-          _session(),
-          audio: audio,
-          connect: (u) {
-            final c = _FakeChannel(u);
-            channels.add(c);
-            return c;
-          },
-        ),
-        throwsA(isA<StateError>()),
-      );
-      expect(channels.single.sink.closed, isTrue);
-      expect(audio.disposed, isTrue);
-      // The relay closing it afterwards starts no resume try.
-      await channels.single.incoming.close();
-      await Future<void>.delayed(const Duration(milliseconds: 10));
-      expect(channels, hasLength(1));
-    });
+    test(
+      'no mic: the connection it opened is closed, not left resuming',
+      () async {
+        final channels = <_FakeChannel>[];
+        final audio = _NoMicAudio();
+        await expectLater(
+          GeminiLiveCall.open(
+            _session(),
+            audio: audio,
+            connect: (u) {
+              final c = _FakeChannel(u);
+              channels.add(c);
+              return c;
+            },
+          ),
+          throwsA(isA<StateError>()),
+        );
+        expect(channels.single.sink.closed, isTrue);
+        expect(audio.disposed, isTrue);
+        // The relay closing it afterwards starts no resume try.
+        await channels.single.incoming.close();
+        await Future<void>.delayed(const Duration(milliseconds: 10));
+        expect(channels, hasLength(1));
+      },
+    );
 
     test('connects with the token, sends the setup, streams the mic, and resumes on goAway', () async {
       final channels = <_FakeChannel>[];
@@ -466,7 +470,9 @@ void main() {
 
       // A call that is live with a resume handle, whose next connections open as [next] says
       // (true: opens, false: fails, null: never opens).
-      Future<(GeminiLiveCall, List<_FakeChannel>)> liveCall(List<bool?> next) async {
+      Future<(GeminiLiveCall, List<_FakeChannel>)> liveCall(
+        List<bool?> next,
+      ) async {
         final channels = <_FakeChannel>[];
         var i = -1;
         final call = await GeminiLiveCall.open(
@@ -476,7 +482,9 @@ void main() {
           connectTimeout: const Duration(milliseconds: 20),
           connect: (u) {
             i++;
-            final opens = i == 0 ? true : (i - 1 < next.length ? next[i - 1] : true);
+            final opens = i == 0
+                ? true
+                : (i - 1 < next.length ? next[i - 1] : true);
             final c = _FakeChannel(
               u,
               ready: switch (opens) {
@@ -498,27 +506,32 @@ void main() {
         return (call, channels);
       }
 
-      test('keeps trying until a connection opens, then the call is live again', () async {
-        final (call, channels) = await liveCall([false, null]);
-        await channels.first.incoming.close();
-        await Future<void>.delayed(Duration.zero);
-        expect(call.reconnecting.value, isTrue);
-        // Try 1 fails at once, try 2 never opens (times out), try 3 opens.
-        await until(
-          () => channels.length == 4 && channels[3].sink.sent.isNotEmpty,
-          reason: 'the third try to open and send its setup',
-        );
-        expect(channels, hasLength(4));
-        expect(channels[1].sink.closed, isTrue);
-        expect(channels[2].sink.closed, isTrue);
-        expect(channels[3].sink.sent.first['setup']['sessionResumption'], {'handle': 'h1'});
-        expect(call.reconnecting.value, isTrue);
-        channels[3].server({'setupComplete': {}});
-        await Future<void>.delayed(Duration.zero);
-        expect(call.reconnecting.value, isFalse);
-        expect(call.state.value, CallState.live);
-        await call.hangUp();
-      });
+      test(
+        'keeps trying until a connection opens, then the call is live again',
+        () async {
+          final (call, channels) = await liveCall([false, null]);
+          await channels.first.incoming.close();
+          await Future<void>.delayed(Duration.zero);
+          expect(call.reconnecting.value, isTrue);
+          // Try 1 fails at once, try 2 never opens (times out), try 3 opens.
+          await until(
+            () => channels.length == 4 && channels[3].sink.sent.isNotEmpty,
+            reason: 'the third try to open and send its setup',
+          );
+          expect(channels, hasLength(4));
+          expect(channels[1].sink.closed, isTrue);
+          expect(channels[2].sink.closed, isTrue);
+          expect(channels[3].sink.sent.first['setup']['sessionResumption'], {
+            'handle': 'h1',
+          });
+          expect(call.reconnecting.value, isTrue);
+          channels[3].server({'setupComplete': {}});
+          await Future<void>.delayed(Duration.zero);
+          expect(call.reconnecting.value, isFalse);
+          expect(call.state.value, CallState.live);
+          await call.hangUp();
+        },
+      );
 
       test('the relay ending the call at a limit (4410) ends it without resuming (D-426)', () async {
         final (call, channels) = await liveCall([true]);
@@ -526,7 +539,10 @@ void main() {
           ..closeCode = callOverCloseCode
           ..closeReason = 'call over: credits';
         await channels.first.incoming.close();
-        await until(() => call.state.value == CallState.ended, reason: 'the call to end');
+        await until(
+          () => call.state.value == CallState.ended,
+          reason: 'the call to end',
+        );
         // A resume would start at once (the first delay is zero): let it show if it's coming.
         await pumpEventQueue();
         expect(channels, hasLength(1), reason: 'no reconnect');
@@ -538,34 +554,40 @@ void main() {
       test('fails the call once every try has failed', () async {
         final (call, channels) = await liveCall([false, false, false, false]);
         await channels.first.incoming.close();
-        await until(() => call.state.value == CallState.failed, reason: 'the call to fail');
+        await until(
+          () => call.state.value == CallState.failed,
+          reason: 'the call to fail',
+        );
         expect(channels, hasLength(1 + delays.length));
         expect(call.reconnecting.value, isFalse);
         expect(call.state.value, CallState.failed);
         await call.hangUp();
       });
 
-      test('a goAway whose new connection fails keeps trying, one loop at a time', () async {
-        final (call, channels) = await liveCall([false, true]);
-        channels.first.server({
-          'goAway': {'timeLeft': '5s'},
-        });
-        // More messages while the loop runs must not start a second one.
-        channels.first.server({
-          'goAway': {'timeLeft': '4s'},
-        });
-        await until(
-          () => channels.length == 3 && channels.last.sink.sent.isNotEmpty,
-          reason: 'the second try to open and send its setup',
-        );
-        expect(channels, hasLength(3));
-        expect(channels.first.sink.closed, isTrue);
-        expect(call.reconnecting.value, isTrue);
-        channels.last.server({'setupComplete': {}});
-        await Future<void>.delayed(Duration.zero);
-        expect(call.reconnecting.value, isFalse);
-        await call.hangUp();
-      });
+      test(
+        'a goAway whose new connection fails keeps trying, one loop at a time',
+        () async {
+          final (call, channels) = await liveCall([false, true]);
+          channels.first.server({
+            'goAway': {'timeLeft': '5s'},
+          });
+          // More messages while the loop runs must not start a second one.
+          channels.first.server({
+            'goAway': {'timeLeft': '4s'},
+          });
+          await until(
+            () => channels.length == 3 && channels.last.sink.sent.isNotEmpty,
+            reason: 'the second try to open and send its setup',
+          );
+          expect(channels, hasLength(3));
+          expect(channels.first.sink.closed, isTrue);
+          expect(call.reconnecting.value, isTrue);
+          channels.last.server({'setupComplete': {}});
+          await Future<void>.delayed(Duration.zero);
+          expect(call.reconnecting.value, isFalse);
+          await call.hangUp();
+        },
+      );
 
       test('hanging up stops the tries', () async {
         final (call, channels) = await liveCall([false, false, false]);
@@ -643,20 +665,27 @@ class _FailingSoLoud implements SoLoud {
     int? devicePeriodFrames,
     int? renderAheadFrames,
     LinuxAudioBackend linuxAudioBackend = LinuxAudioBackend.auto,
-    AndroidAAudioAttributes androidAAudioAttributes = AndroidAAudioAttributes.mediaMusic,
+    AndroidAAudioAttributes androidAAudioAttributes =
+        AndroidAAudioAttributes.mediaMusic,
   }) async {
     initAttempts++;
     throw const SoLoudBackendNotInitedException();
   }
 
   @override
-  Future<void> disposeSource(AudioSource sound) async {
+  Future<void> disposeSource(
+    AudioSource sound, {
+    Duration fadeOut = Duration.zero,
+  }) async {
     disposedSources++;
     throw const SoLoudBackendNotInitedException();
   }
 
   @override
-  Future<void> stop(SoundHandle handle) async {
+  Future<void> stop(
+    SoundHandle handle, {
+    Duration fadeOut = Duration.zero,
+  }) async {
     stoppedHandles++;
     throw const SoLoudBackendNotInitedException();
   }

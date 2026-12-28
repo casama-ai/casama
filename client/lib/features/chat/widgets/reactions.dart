@@ -5,7 +5,8 @@ import 'package:material_ui/material_ui.dart';
 import '../../../core/backend.dart';
 import '../../../core/haptics.dart';
 import '../../../core/widgets.dart';
-import '../../app_browser/app_browser_overlay_guard.dart' show AppBrowserOverlayGuard;
+import '../../app_browser/app_browser_overlay_guard.dart'
+    show AppBrowserOverlayGuard;
 import '../../../theme/app_colors.dart';
 import '../../../theme/app_tokens.dart';
 import '../../../ui/adaptive_modal.dart';
@@ -198,54 +199,56 @@ Future<String?> pickReactionEmoji(BuildContext context) {
       heightFactor: 0.6,
       contentPadsBottom: true,
       builder: (sheet) {
-      final scheme = sheet.colorScheme;
-      final l10n = sheet.l10n;
-      final background = scheme.surfaceContainerLow;
-      return Padding(
-        padding: EdgeInsets.only(
-          bottom: BottomPadding.of(sheet, minimum: AppSpace.md),
-        ),
-        child: LayoutBuilder(
-          builder: (context, constraints) => ep.EmojiPicker(
-            key: const Key('emojiPicker'),
-            onEmojiSelected: (_, emoji) => Navigator.of(sheet).pop(emoji.emoji),
-            config: ep.Config(
-              height: constraints.maxHeight,
-              locale: Localizations.localeOf(context),
-              emojiViewConfig: ep.EmojiViewConfig(
-                columns: (constraints.maxWidth / 48).floor().clamp(6, 12),
-                emojiSizeMax: 28,
-                backgroundColor: background,
-                noRecents: const SizedBox.shrink(),
-              ),
-              categoryViewConfig: ep.CategoryViewConfig(
-                backgroundColor: background,
-                indicatorColor: scheme.primary,
-                iconColor: scheme.onSurfaceVariant,
-                iconColorSelected: scheme.primary,
-                backspaceColor: scheme.primary,
-                dividerColor: context.appColors.hairline,
-              ),
-              bottomActionBarConfig: ep.BottomActionBarConfig(
-                showBackspaceButton: false,
-                backgroundColor: background,
-                buttonColor: background,
-                buttonIconColor: scheme.onSurfaceVariant,
-              ),
-              searchViewConfig: ep.SearchViewConfig(
-                backgroundColor: background,
-                buttonIconColor: scheme.onSurfaceVariant,
-                hintText: l10n.searchEmoji,
-              ),
-              skinToneConfig: ep.SkinToneConfig(
-                dialogBackgroundColor: scheme.surfaceContainerHighest,
-                indicatorColor: scheme.onSurfaceVariant,
+        final scheme = sheet.colorScheme;
+        final l10n = sheet.l10n;
+        final background = scheme.surfaceContainerLow;
+        return Padding(
+          padding: EdgeInsets.only(
+            bottom: BottomPadding.of(sheet, minimum: AppSpace.md),
+          ),
+          child: LayoutBuilder(
+            builder: (context, constraints) => ep.EmojiPicker(
+              key: const Key('emojiPicker'),
+              onEmojiSelected: (_, emoji) =>
+                  Navigator.of(sheet).pop(emoji.emoji),
+              config: ep.Config(
+                height: constraints.maxHeight,
+                locale: Localizations.localeOf(context),
+                emojiSet: ep.getEmojiSetFromAllLocales,
+                emojiViewConfig: ep.EmojiViewConfig(
+                  columns: (constraints.maxWidth / 48).floor().clamp(6, 12),
+                  emojiSizeMax: 28,
+                  backgroundColor: background,
+                  noRecents: const SizedBox.shrink(),
+                ),
+                categoryViewConfig: ep.CategoryViewConfig(
+                  backgroundColor: background,
+                  indicatorColor: scheme.primary,
+                  iconColor: scheme.onSurfaceVariant,
+                  iconColorSelected: scheme.primary,
+                  backspaceColor: scheme.primary,
+                  dividerColor: context.appColors.hairline,
+                ),
+                bottomActionBarConfig: ep.BottomActionBarConfig(
+                  showBackspaceButton: false,
+                  backgroundColor: background,
+                  buttonColor: background,
+                  buttonIconColor: scheme.onSurfaceVariant,
+                ),
+                searchViewConfig: ep.SearchViewConfig(
+                  backgroundColor: background,
+                  buttonIconColor: scheme.onSurfaceVariant,
+                  hintText: l10n.searchEmoji,
+                ),
+                skinToneConfig: ep.SkinToneConfig(
+                  dialogBackgroundColor: scheme.surfaceContainerHighest,
+                  indicatorColor: scheme.onSurfaceVariant,
+                ),
               ),
             ),
           ),
-        ),
-      );
-    },
+        );
+      },
     ),
   );
 }
@@ -468,9 +471,7 @@ class _ReactionPeopleState extends State<_ReactionPeople> {
                 }
                 final people = snap.data;
                 if (people == null) {
-                  return const Center(
-                    child: CircularProgressIndicator(),
-                  );
+                  return const Center(child: CircularProgressIndicator());
                 }
                 return TabBarView(
                   children: [
