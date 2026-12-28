@@ -67,6 +67,49 @@
             </intent-filter>
         </activity>
 
+        <!-- Wear OS Default Digital Assistant (Settings -> Default apps -> Digital assistant app). -->
+        <service
+            android:name=".assistant.WearVoiceInteractionService"
+            android:exported="true"
+            android:label="@string/watch_comp_casama"
+            android:permission="android.permission.BIND_VOICE_INTERACTION">
+            <intent-filter>
+                <action android:name="android.service.voice.VoiceInteractionService" />
+            </intent-filter>
+            <meta-data
+                android:name="android.voice_interaction"
+                android:resource="@xml/voice_interaction_service" />
+        </service>
+        <service
+            android:name=".assistant.WearVoiceInteractionSessionService"
+            android:exported="true"
+            android:permission="android.permission.BIND_VOICE_INTERACTION" />
+        <service
+            android:name=".assistant.WearRecognitionService"
+            android:exported="true"
+            android:label="@string/watch_comp_casama">
+            <intent-filter>
+                <action android:name="android.speech.RecognitionService" />
+            </intent-filter>
+        </service>
+        <activity
+            android:name=".assistant.WearAssistActivity"
+            android:exported="true"
+            android:label="@string/watch_comp_casama"
+            android:noHistory="true"
+            android:excludeFromRecents="true"
+            android:taskAffinity=""
+            android:theme="@android:style/Theme.Translucent.NoTitleBar">
+            <intent-filter>
+                <action android:name="android.intent.action.ASSIST" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+            <intent-filter>
+                <action android:name="android.intent.action.VOICE_ASSIST" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+        </activity>
+
         <!-- The phone link: sign_in answers, workspace switches, sign out (WATCH-PROTOCOL §2). -->
         <service
             android:name=".link.PhoneLinkService"
