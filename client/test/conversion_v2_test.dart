@@ -4,10 +4,12 @@ import 'package:casama/features/billing/billing_screen.dart';
 import 'package:casama/features/billing/limit_offer.dart';
 import 'package:casama/features/billing/paywall.dart';
 import 'package:casama/features/billing/usage_trial_pill.dart';
+import 'package:casama/features/chat/widgets/chat_markdown.dart';
 import 'package:casama/features/chat/widgets/error_details.dart';
 import 'package:casama/features/chat/widgets/home_action_tiles.dart';
 import 'package:casama/features/chat/widgets/limit_card.dart';
 import 'package:casama/features/computer/computer_hours_notice.dart';
+import 'package:casama/features/welcome/guest_preview_sheet.dart';
 import 'package:casama/l10n/generated/app_localizations.dart';
 import 'package:casama/l10n/generated/app_localizations_en.dart';
 import 'package:casama_sdk/casama_sdk.dart';
@@ -383,5 +385,58 @@ void main() {
     await tester.tap(find.text('Build a Website Page'));
     await tester.pumpAndSettle();
     expect(asked, contains('Casama Page'));
+  });
+
+  testWidgets('GuestPreviewSheet renders assistant replies as Markdown, not raw syntax', (tester) async {
+    await setSize(tester, const Size(390, 844));
+    addTearDown(GuestPreviewState.reset);
+    GuestPreviewState.reset();
+    GuestPreviewState.completedGuestTurn = true;
+    GuestPreviewState.history.addAll(const [
+      (role: 'user', text: 'Plan my *morning*'),
+      (
+        role: 'assistant',
+        text: '### Morning Plan\n\n- **9:00 AM**: Ship `v1` fix\n- Check [Casama](https://casama.ai)',
+      ),
+    ]);
+
+    await tester.pumpWidget(
+      ProviderScope(
+        child: MaterialApp(
+          localizationsDelegates: AppLocalizations.localizationsDelegates,
+          supportedLocales: AppLocalizations.supportedLocales,
+          home: Scaffold(
+            body: Builder(
+              builder: (context) => TextButton(
+                key: const Key('openGuestPreview'),
+                onPressed: () => showGuestPreviewSheet(context),
+                child: const Text('Try'),
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    await tester.tap(find.byKey(const Key('openGuestPreview')));
+    await tester.pumpAndSettle();
+
+    // Assistant reply uses ChatMarkdown instead of plain Text showing literal ** / ### / `.
+    expect(find.byType(ChatMarkdown), findsOneWidget);
+    expect(find.textContaining('### Morning Plan'), findsNothing);
+    expect(find.textContaining('**9:00 AM**'), findsNothing);
+    expect(find.textContaining('`v1`'), findsNothing);
+    // Parsed rich text contains the formatted words, while user prompt stays literal plain text.
+    final richText = find
+        .byType(RichText)
+        .evaluate()
+        .map((e) => (e.widget as RichText).text.toPlainText())
+        .join('\n');
+    expect(richText, contains('Morning Plan'));
+    expect(richText, contains('9:00 AM'));
+    expect(richText, contains('Ship v1 fix'));
+    expect(find.text('Plan my *morning*'), findsOneWidget);
+    expect(tester.takeException(), isNull);
   });
 }

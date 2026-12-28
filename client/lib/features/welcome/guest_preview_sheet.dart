@@ -9,6 +9,7 @@ import '../../core/install_tracker.dart';
 import '../../core/selfhost_api.dart' show casamaCloudApi;
 import '../../theme/app_colors.dart';
 import '../../theme/app_tokens.dart';
+import '../chat/widgets/chat_markdown.dart';
 
 /// Holds any guest preview turns completed before sign-in so `linkGuestClaim` can bind the
 /// device claim right after authentication (zero double-dipping; CONVERSION-V2-PLAN D-702).
@@ -46,6 +47,7 @@ class _GuestPreviewSheet extends ConsumerStatefulWidget {
 
 class _GuestPreviewSheetState extends ConsumerState<_GuestPreviewSheet> {
   final _ctrl = TextEditingController();
+  final _scrollCtrl = ScrollController();
   var _busy = false;
   var _requiresSignIn = false;
   int? _turnsRemaining;
@@ -60,7 +62,19 @@ class _GuestPreviewSheetState extends ConsumerState<_GuestPreviewSheet> {
   @override
   void dispose() {
     _ctrl.dispose();
+    _scrollCtrl.dispose();
     super.dispose();
+  }
+
+  void _scrollToBottom() {
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (!mounted || !_scrollCtrl.hasClients) return;
+      _scrollCtrl.animateTo(
+        _scrollCtrl.position.maxScrollExtent,
+        duration: const Duration(milliseconds: 180),
+        curve: Curves.easeOut,
+      );
+    });
   }
 
   Future<void> _send(String prompt, {String kind = 'quick_ask'}) async {
@@ -121,6 +135,7 @@ class _GuestPreviewSheetState extends ConsumerState<_GuestPreviewSheet> {
         _turnsRemaining = (data['turns_remaining'] as num?)?.toInt();
         _requiresSignIn = data['requires_sign_in'] == true;
       });
+      _scrollToBottom();
     } on DioException catch (e) {
       final body = e.response?.data;
       final code = body is Map ? body['code'] as String? : null;
@@ -145,7 +160,11 @@ class _GuestPreviewSheetState extends ConsumerState<_GuestPreviewSheet> {
   @override
   Widget build(BuildContext context) {
     final scheme = context.colorScheme;
-    final bottomInset = MediaQuery.viewInsetsOf(context).bottom;
+    final mq = MediaQuery.of(context);
+    final bottomInset = mq.viewInsets.bottom;
+    final availableHeight =
+        mq.size.height - mq.padding.top - mq.padding.bottom - bottomInset;
+    final listMaxHeight = (availableHeight - 260).clamp(140.0, 420.0);
     return SafeArea(
       child: Padding(
         padding: EdgeInsets.fromLTRB(AppSpace.md, 0, AppSpace.md, AppSpace.md + bottomInset),
@@ -189,33 +208,52 @@ class _GuestPreviewSheetState extends ConsumerState<_GuestPreviewSheet> {
                 ],
               )
             else
-              ConstrainedBox(
-                constraints: const BoxConstraints(maxHeight: 280),
-                child: ListView.separated(
-                  shrinkWrap: true,
-                  itemCount: GuestPreviewState.history.length,
-                  separatorBuilder: (_, _) => const SizedBox(height: 8),
-                  itemBuilder: (_, i) {
-                    final m = GuestPreviewState.history[i];
-                    final isUser = m.role == 'user';
-                    return Align(
-                      alignment: isUser ? Alignment.centerRight : Alignment.centerLeft,
-                      child: Container(
-                        padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
-                        decoration: BoxDecoration(
-                          color: isUser ? scheme.primaryContainer : scheme.surfaceContainerHigh,
-                          borderRadius: BorderRadius.circular(12),
-                        ),
-                        child: Text(
-                          m.text,
-                          style: context.textTheme.bodyMedium?.copyWith(
-                            color: isUser ? scheme.onPrimaryContainer : scheme.onSurface,
-                            height: 1.4,
+              Flexible(
+                child: ConstrainedBox(
+                  constraints: BoxConstraints(maxHeight: listMaxHeight),
+                  child: SelectionArea(
+                    child: ListView.separated(
+                      controller: _scrollCtrl,
+                      shrinkWrap: true,
+                      itemCount: GuestPreviewState.history.length,
+                      separatorBuilder: (_, _) => const SizedBox(height: 8),
+                      itemBuilder: (_, i) {
+                        final m = GuestPreviewState.history[i];
+                        final isUser = m.role == 'user';
+                        if (isUser) {
+                          return Align(
+                            alignment: Alignment.centerRight,
+                            child: Container(
+                              padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
+                              decoration: BoxDecoration(
+                                color: scheme.primaryContainer,
+                                borderRadius: BorderRadius.circular(12),
+                              ),
+                              child: Text(
+                                m.text,
+                                style: context.textTheme.bodyMedium?.copyWith(
+                                  color: scheme.onPrimaryContainer,
+                                  height: 1.4,
+                                ),
+                              ),
+                            ),
+                          );
+                        }
+                        return Container(
+                          width: double.infinity,
+                          padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
+                          decoration: BoxDecoration(
+                            color: scheme.surfaceContainerHigh,
+                            borderRadius: BorderRadius.circular(12),
                           ),
-                        ),
-                      ),
-                    );
-                  },
+                          child: ChatMarkdown(
+                            data: m.text,
+                            selectable: false,
+                          ),
+                        );
+                      },
+                    ),
+                  ),
                 ),
               ),
             if (_error != null) ...[
