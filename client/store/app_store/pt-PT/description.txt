@@ -1,0 +1,37 @@
+O Casama dá-te colegas de equipa com IA que fazem o trabalho, em vez de apenas falarem sobre ele. Cada bot tem o seu próprio computador, lembra-se de como gostas das coisas feitas, continua a trabalhar enquanto estás ausente e pergunta antes de pagar, enviar ou apagar o que quer que seja.
+
+Pede por palavras simples: marca a viagem, organiza a caixa de entrada, pesquisa o mercado, cria o site. O trabalho regressa concluído.
+
+Um computador próprio
+Cada bot trabalha num computador privado com navegador, ficheiros e aplicações, separado dos teus próprios dispositivos. Vê-o a trabalhar em direto ou assume o controlo sempre que quiseres.
+
+Um navegador na própria aplicação
+Os bots também podem usar um pequeno navegador dentro do Casama no teu iPhone enquanto observas. Escolhe se um site abre aqui ou no computador do bot, aprova passos arriscados, escreve as tuas próprias palavras-passe e assume o controlo a qualquer momento.
+
+Tu ficas no comando
+Enviar, reservar, pagar e apagar aguardam a tua aprovação. O bot guarda primeiro um ponto de restauro, para que Recusar desfaça o trabalho. Define um orçamento para cada bot e vê quanto custou cada resposta.
+
+Trabalha enquanto estás ausente
+Os bots arrancam sozinhos: num horário, quando chega um e-mail, antes de uma reunião ou quando uma página web muda. Acorda com um resumo matinal do que precisa de ti.
+
+Lembra-se de tudo
+Factos, preferências e trabalho anterior transitam entre todas as conversas. Mostra uma tarefa a um bot uma vez e ele guarda-a como competência. Tudo o que cria, de documentos a sites e jogos, fica guardado na tua Biblioteca.
+
+Uma equipa, não um único chatbot
+Atribui a cada bot um papel, ferramentas e um orçamento. Junta-os numa conversa de grupo com família ou colegas, escreve @everyone e o bot principal distribui as tarefas. Começa com mais de 40 bots prontos a usar, de assistente pessoal a investigador, programador e planeador de viagens.
+
+Fala, escreve ou liga
+Dita uma mensagem, ouve as respostas em voz alta ou liga em direto a um bot. Os bots também te podem responder no WhatsApp, Telegram, Slack, Discord e por e-mail.
+
+Funciona com as tuas aplicações
+Liga o Gmail, Google Calendar, Notion, Slack, Drive e muitas mais. Os dados de início de sessão do teu gestor de palavras-passe são preenchidos para o bot e nunca mostrados à IA. Com a tua autorização, um bot pode ler dados do Apple Health, como passos e sono, para ajudar nas tuas rotinas.
+
+Código aberto, e teu
+O Casama é de código aberto: as aplicações, os SDK, a CLI e as regras de segurança que determinam o que um bot pode fazer são públicos, para que possas ler exatamente quando um bot tem de te perguntar primeiro. Os bots correm na Casama Cloud, onde os modelos de IA são escolhidos para ti sem precisares de chaves, ou podes ligar as tuas próprias chaves de fornecedor.
+
+As mesmas conversas no iPhone, iPad, Mac, Apple Watch, Safari e na web.
+
+A Casama Cloud tem um plano Gratuito. Os planos pagos são subscrições com renovação automática: o pagamento é cobrado na tua Conta Apple e o plano renova-se salvo cancelamento pelo menos 24 horas antes do fim do período. Gere ou cancela nas definições da tua conta da App Store.
+
+Termos de Utilização: https://casama.ai/terms
+Política de Privacidade: https://casama.ai/privacy

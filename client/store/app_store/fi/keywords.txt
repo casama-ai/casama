@@ -1,0 +1,1 @@
+chat,botti,automaatio,työnkulku,sähköposti,tutkimus,matka,ääni,selain,tietokone,kalenteri,tekoäly

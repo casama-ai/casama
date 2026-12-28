@@ -1,0 +1,1 @@
+Zadejte botovi úkol a odložte telefon. Pracuje na vlastním počítači, pamatuje si vaše zvyky a zeptá se, než zaplatí, něco odešle nebo smaže.

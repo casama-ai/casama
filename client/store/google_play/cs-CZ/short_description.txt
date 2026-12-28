@@ -1,0 +1,1 @@
+AI agent a chatbot: dělá reálné úkoly na svém PC a zeptá se před akcí.

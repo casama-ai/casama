@@ -1,0 +1,37 @@
+Casama vam donosi AI suradnike koji doista obavljaju posao, a ne samo pričaju o njemu. Svaki bot ima vlastito računalo, pamti kako volite da se stvari rade, nastavlja raditi dok niste tu i pita prije nego što išta plati, pošalje ili izbriše.
+
+Pitajte običnim riječima: rezerviraj putovanje, sredi pristiglu poštu, istraži tržište, izradi web-stranicu. Posao se vraća dovršen.
+
+Vlastito računalo
+Svaki bot radi na privatnom računalu s preglednikom, datotekama i aplikacijama, odvojeno od vaših uređaja. Gledajte ga kako radi uživo ili preuzmite upravljanje kad god želite.
+
+Preglednik izravno u aplikaciji
+Botovi također mogu koristiti mali preglednik unutar aplikacije Casama na vašem Macu dok vi gledate. Odaberite hoće li se stranica otvoriti ovdje ili na računalu bota, odobrite rizične korake, sami upišite lozinke i preuzmite kontrolu u bilo kojem trenutku.
+
+Vi imate kontrolu
+Slanje, rezerviranje, plaćanje i brisanje čekaju vaše odobrenje. Bot najprije sprema kontrolnu točku, pa Odbij poništava učinjeno. Postavite proračun za svakog bota i pogledajte koliko je koštao svaki odgovor.
+
+Radi dok niste tu
+Botovi se pokreću sami: prema rasporedu, kad stigne e-pošta, prije sastanka ili kad se promijeni web-stranica. Probudite se uz jutarnji sažetak onoga što vas čeka.
+
+Pamti
+Činjenice, postavke i prijašnji radovi prenose se kroz sve razgovore. Pokažite botu zadatak jednom i spremit će ga kao vještinu. Sve što stvori – od dokumenata do web-stranica i igara – čuva se u vašoj Biblioteci.
+
+Tim, a ne jedan chatbot
+Dodijelite svakom botu ulogu, alate i proračun. Stavite ih u grupni razgovor s obitelji ili kolegama, upišite @everyone i glavni bot raspoređuje posao. Započnite s više od 40 gotovih botova – od osobnog asistenta do istraživača, programera i planera putovanja.
+
+Govorite, pišite ili nazovite
+Diktirajte poruku, slušajte odgovore naglas ili nazovite bota uživo. Botovi vam mogu odgovarati i putem WhatsAppa, Telegrama, Slacka, Discorda i e-pošte.
+
+Radi s vašim aplikacijama
+Povežite Gmail, Google Kalendar, Notion, Slack, Disk i mnoge druge. Podaci za prijavu iz vašeg upravitelja lozinki unose se umjesto bota i nikada se ne prikazuju AI-ju.
+
+Otvoreni kod i pod vašom kontrolom
+Casama je otvorenog koda: aplikacije, SDK-ovi, CLI i sigurnosna pravila koja određuju što bot smije raditi javna su, pa možete točno pročitati kada vas bot najprije mora pitati. Botovi rade na Casama Cloudu, gdje se AI modeli biraju za vas bez potrebe za ključevima, ili možete povezati vlastite ključeve pružatelja usluga.
+
+Isti razgovori na vašem iPhoneu, iPadu i na webu.
+
+Casama Cloud ima Besplatni plan. Plaćeni planovi su pretplate s automatskim obnavljanjem: plaćanje se tereti na vaš Apple račun, a plan se obnavlja ako se ne otkaže najmanje 24 sata prije kraja razdoblja. Upravljajte njime ili ga otkažite u postavkama App Store računa.
+
+Uvjeti korištenja: https://casama.ai/terms
+Pravila privatnosti: https://casama.ai/privacy

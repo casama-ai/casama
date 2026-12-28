@@ -1,0 +1,1 @@
+Encarrega la feina a un bot i deixa el mòbil. Treballa al seu propi ordinador, recorda com t'agrada treballar i pregunta abans de pagar, enviar o esborrar res.

@@ -1,0 +1,1 @@
+Encarga la tarea a un bot y deja el móvil. Trabaja en su propio ordenador, recuerda cómo te gusta trabajar y te pregunta antes de pagar, enviar o borrar nada.

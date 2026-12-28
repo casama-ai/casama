@@ -1,0 +1,1 @@
+Serahkan tugas kepada bot dan teruskan hari anda. Ia bekerja pada komputernya sendiri, mengingati cara anda dan bertanya sebelum membayar, menghantar atau memadam.

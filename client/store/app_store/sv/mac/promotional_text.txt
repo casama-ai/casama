@@ -1,0 +1,1 @@
+Ge en bot jobbet och fortsätt din dag. Den arbetar på sin egen dator, kommer ihåg hur du vill ha det och frågar innan den betalar, skickar eller raderar något.

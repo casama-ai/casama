@@ -1,0 +1,1 @@
+Entrega a tarefa a um bot e pousa o telemóvel. Trabalha no seu próprio computador, lembra-se das tuas preferências e pergunta antes de pagar, enviar ou apagar.

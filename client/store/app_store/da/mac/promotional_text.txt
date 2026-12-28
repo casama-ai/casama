@@ -1,0 +1,1 @@
+Giv en bot opgaven og kom videre med din dag. Den arbejder på sin egen computer, husker dine præferencer og spørger, før den betaler, sender eller sletter noget.

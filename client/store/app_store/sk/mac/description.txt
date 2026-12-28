@@ -1,0 +1,37 @@
+Casama vám prináša AI kolegov, ktorí prácu skutočne urobia, nielen o nej rozprávajú. Každý bot má vlastný počítač, pamätá si, ako máte veci radi, pracuje ďalej, aj keď ste preč, a opýta sa pred tým, než čokoľvek zaplatí, odošle alebo vymaže.
+
+Napíšte bežnými slovami: rezervuj cestu, roztrieď poštu, sprav prieskum trhu, vytvor web. Práca sa vráti hotová.
+
+Vlastný počítač
+Každý bot pracuje na súkromnom počítači s prehliadačom, súbormi a aplikáciami, oddelene od vašich vlastných zariadení. Sledujte ho pri práci naživo alebo kedykoľvek prevezmite ovládanie.
+
+Prehliadač priamo v aplikácii
+Boty môžu na vašom Macu používať aj malý prehliadač priamo v aplikácii Casama, zatiaľ čo sa pozeráte. Vyberte si, či sa stránka otvorí tu alebo na počítači bota, schvaľujte rizikové kroky, zadávajte vlastné heslá a kedykoľvek prevezmite riadenie.
+
+Vy máte všetko pod kontrolou
+Odosielanie, rezervácie, platby a mazanie čakajú na váš súhlas. Bot si najprv uloží kontrolný bod, takže Odmietnuť vráti vykonanú prácu späť. Nastavte každému botovi rozpočet a sledujte cenu každej odpovede.
+
+Pracuje, keď ste preč
+Boty sa spúšťajú samy: podľa rozvrhu, po prijatí e-mailu, pred stretnutím alebo pri zmene webovej stránky. Zobuďte sa k rannému prehľadu toho, čo vás potrebuje.
+
+Pamätá si
+Fakty, preferencie a predchádzajúca práca sa prenášajú naprieč všetkými četmi. Ukážte botovi úlohu raz a uloží si ju ako zručnosť. Všetko, čo vytvorí – od dokumentov cez weby až po hry – zostáva vo vašej Knižnici.
+
+Tím, nie len jeden chatbot
+Priraďte každému botovi rolu, nástroje a rozpočet. Pridajte ich do skupinového četu s rodinou alebo kolegami, napíšte @everyone a hlavný bot rozdelí prácu. Začnite s viac ako 40 pripravenými botmi – od osobného asistenta po výskumníka, programátora a plánovača ciest.
+
+Hovorte, píšte alebo volajte
+Diktujte správy, nechajte si odpovede čítať nahlas alebo zavolajte botovi naživo. Boty vám môžu odpovedať aj cez WhatsApp, Telegram, Slack, Discord a e-mail.
+
+Spolupracuje s vašimi aplikáciami
+Prepojte Gmail, Kalendár Google, Notion, Slack, Disk a mnohé ďalšie. Prihlasovacie údaje zo správcu hesiel sa vyplnia za bota a AI ich nikdy neuvidí.
+
+Open source a pod vašou kontrolou
+Casama je open source: aplikácie, SDK, CLI aj bezpečnostné pravidlá určujúce, čo smie bot robiť, sú verejné, takže si presne prečítate, kedy sa vás musí najprv opýtať. Boty bežia v Casama Cloud, kde sú modely AI vybrané za vás bez potreby vlastných kľúčov, alebo môžete pripojiť vlastné kľúče poskytovateľov.
+
+Rovnaké čety na vašom iPhone, iPade aj na webe.
+
+Casama Cloud má bezplatný plán. Platené plány sú automaticky obnovované predplatné: platba sa účtuje na váš účet Apple a plán sa obnoví, ak sa nezruší najmenej 24 hodín pred koncom obdobia. Spravujte alebo zrušte ho v nastaveniach účtu v App Store.
+
+Podmienky používania: https://casama.ai/terms
+Zásady ochrany osobných údajov: https://casama.ai/privacy

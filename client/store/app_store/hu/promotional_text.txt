@@ -1,0 +1,1 @@
+Add át a feladatot egy botnak, és tedd le a telefont. Saját számítógépen dolgozik, emlékszik a szokásaidra, és kérdez fizetés, küldés vagy törlés előtt.

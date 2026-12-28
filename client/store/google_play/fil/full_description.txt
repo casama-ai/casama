@@ -1,0 +1,37 @@
+Binibigyan ka ng Casama ng mga AI teammate na talagang gumagawa ng trabaho, hindi lang puro salita. Ang bawat bot ay may sariling computer, natatandaan kung paano mo gustong gawin ang mga bagay, nagpapatuloy kahit wala ka, at nagpapaalam muna bago magbayad, magpadala, o magbura ng kahit ano.
+
+Mag-utos sa simpleng salita: i-book ang biyahe, ayusin ang inbox, mag-research ng market, gawin ang site. Babalik ang trabaho na tapos na.
+
+May sariling computer
+Bawat bot ay gumagawa sa pribadong computer na may browser, mga file, at app, nakahiwalay sa sarili mong mga device. Panoorin itong magtrabaho nang live, o kunin ang kontrol anumang oras.
+
+Ikaw ang may kontrol
+Ang pagpapadala, pagbu-book, pagbabayad, at pagbubura ay naghihintay ng OK mo. Nagse-save muna ang bot ng checkpoint, kaya binabawi ng Deny ang ginawa. Magtakda ng budget para sa bawat bot at tingnan ang gastos ng bawat sagot.
+
+Gumagawa kahit wala ka
+Kusa nang nagsisimula ang mga bot: ayon sa schedule, kapag may dumating na email, bago ang meeting, o kapag nagbago ang isang web page. Gumising nang may morning brief ng mga bagay na kailangan ka.
+
+Natatandaan nito
+Nadadala ang mga detalye, preference, at nakaraang gawa sa lahat ng chat. Ituro ang isang gawain sa bot nang isang beses at ise-save niya ito bilang skill. Lahat ng ginagawa niya—mula dokumento hanggang site at laro—ay nakatabi sa Library mo.
+
+Isang team, hindi iisang chatbot
+Bigyan ang bawat bot ng papel, mga tool, at budget. Ilagay sila sa group chat kasama ang pamilya o katrabaho, i-type ang @everyone, at hahatiin ng lead bot ang trabaho. Magsimula sa mahigit 40 handang bot—mula personal assistant hanggang researcher, coder, at travel planner.
+
+Magsalita, mag-type, o tumawag
+Magdikta ng mensahe, ipabasa nang malakas ang mga sagot, o tawagan nang live ang isang bot. Puwede ring sumagot ang mga bot sa WhatsApp, Telegram, Slack, Discord, at email.
+
+Gumagana kasama ng mga app mo
+Ikonekta ang Gmail, Google Calendar, Notion, Slack, Drive, at marami pang iba. Ang mga login mula sa password manager mo ay inilalagay para sa bot at hindi kailanman ipinapakita sa AI.
+
+Open source, at sa iyo
+Open source ang Casama: publiko ang mga app, SDK, CLI, at ang mga safety rule na nagtatakda ng mga puwedeng gawin ng bot, kaya mababasa mo nang eksakto kung kailan ito dapat magtanong muna sa iyo. Tumatakbo ang mga bot sa Casama Cloud, kung saan pinipili ang mga AI model para sa iyo at hindi mo kailangan ng mga key, o puwede mong ikonekta ang sarili mong provider key.
+
+Sa Wear OS watch mo
+May Wear OS app ang Casama. Mag-utos sa bot gamit ang boses, sumagot sa mga approval, at subaybayan ang mga gawain mula sa pulso mo. Magdagdag ng mga Casama tile sa relo mo: Needs you (aprubahan o tanggihan ang mga request), Ask (isang tap para kausapin ang bot), Up next (susunod mong routine na may Run now), at tile para sa kahit anong bot. Magdagdag ng mga Casama complication sa watch face mo: kung ilang request ang kailangan ka, mga nagamit na credit, at mic button na nagbubukas ng Ask.
+
+Parehong mga chat sa telepono, computer, relo mo, at sa web.
+
+May Free plan ang Casama Cloud. Ang mga bayad na plan ay auto-renewing subscription na nagre-renew maliban kung kakanselahin nang hindi bababa sa 24 na oras bago matapos ang period. Pamahalaan o kanselahin ito sa Google Play sa ilalim ng Payments & subscriptions.
+
+Mga Tuntunin ng Serbisyo: https://casama.ai/terms
+Patakaran sa Privacy: https://casama.ai/privacy

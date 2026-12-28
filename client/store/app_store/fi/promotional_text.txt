@@ -1,0 +1,1 @@
+Anna työ botille ja laske puhelin kädestäsi. Se työskentelee omalla tietokoneellaan, muistaa tapasi ja kysyy ennen kuin maksaa, lähettää tai poistaa mitään.

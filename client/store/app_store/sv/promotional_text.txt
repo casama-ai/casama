@@ -1,0 +1,1 @@
+Ge en bot jobbet och lägg ner mobilen. Den arbetar på sin egen dator, kommer ihåg hur du vill ha det och frågar innan den betalar, skickar eller raderar något.

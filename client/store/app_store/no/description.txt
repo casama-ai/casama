@@ -1,0 +1,37 @@
+Casama gir deg AI-lagkamerater som faktisk gjør jobben, ikke bare snakker om den. Hver bot har sin egen datamaskin, husker hvordan du liker å få ting gjort, fortsetter mens du er borte, og spør før den betaler, sender eller sletter noe.
+
+Spør med vanlige ord: bestill reisen, rydd i innboksen, undersøk markedet, bygg nettsiden. Arbeidet kommer ferdig tilbake.
+
+Sin egen datamaskin
+Hver bot jobber på en privat datamaskin med nettleser, filer og apper, adskilt fra dine egne enheter. Se den jobbe direkte, eller ta over styringen når du vil.
+
+En nettleser rett i appen
+Boter kan også bruke en liten nettleser inne i Casama på iPhonen din mens du ser på. Velg om en side åpnes her eller på botens datamaskin, godkjenn risikable steg, skriv inn dine egne passord og ta over når som helst.
+
+Du har kontrollen
+Sending, bestilling, betaling og sletting venter på ditt OK. Boten lagrer et kontrollpunkt først, så Avvis angrer arbeidet. Sett et budsjett for hver bot og se hva hvert svar kostet.
+
+Den jobber mens du er borte
+Boter starter av seg selv: etter en tidsplan, når en e-post kommer, før et møte eller når en nettside endrer seg. Våkn opp til en morgenoppdatering om det som trenger deg.
+
+Den husker
+Fakta, preferanser og tidligere arbeid følger med på tvers av alle chatter. Vis en bot en oppgave én gang, så lagrer den det som en ferdighet. Alt den lager – fra dokumenter til nettsider og spill – oppbevares i Biblioteket ditt.
+
+Et lag, ikke bare én chatbot
+Gi hver bot en rolle, verktøy og et budsjett. Legg dem inn i en gruppechat med familie eller kolleger, skriv @everyone, så fordeler hovedboten arbeidet. Kom i gang med over 40 ferdige boter, fra personlig assistent til forsker, koder og reiseplanlegger.
+
+Snakk, skriv eller ring
+Dikter en melding, få svar lest opp høyt, eller ring en bot direkte. Boter kan også svare deg i WhatsApp, Telegram, Slack, Discord og e-post.
+
+Fungerer med appene dine
+Koble til Gmail, Google Kalender, Notion, Slack, Drive og mange flere. Innlogginger fra passordbehandleren din fylles ut for boten og vises aldri til AI-en. Med ditt OK kan en bot lese Apple Helse-data som skritt og søvn for å hjelpe med rutinene dine.
+
+Åpen kildekode, og din egen
+Casama er åpen kildekode: appene, SDK-ene, CLI-en og sikkerhetsreglene som bestemmer hva en bot kan gjøre er offentlige, så du kan lese nøyaktig når en bot må spørre deg først. Boter kjører på Casama Cloud, der AI-modellene velges for deg uten at du trenger egne nøkler, eller du kan koble til dine egne leverandørnøkler.
+
+De samme chattene på iPhone, iPad, Mac, Apple Watch, Safari og nettet.
+
+Casama Cloud har en Gratis-plan. Betalte planer er abonnementer som fornyes automatisk: betalingen belastes Apple-kontoen din, og planen fornyes med mindre den sies opp minst 24 timer før perioden utløper. Administrer eller si opp i kontoinnstillingene i App Store.
+
+Vilkår for bruk: https://casama.ai/terms
+Personvernerklæring: https://casama.ai/privacy

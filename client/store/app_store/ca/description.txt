@@ -1,0 +1,37 @@
+Casama et dona companys d'IA que fan la feina, no només en parlen. Cada bot té el seu propi ordinador, recorda com t'agrada fer les coses, continua treballant mentre ets fora i et pregunta abans de pagar, enviar o esborrar res.
+
+Demana-ho amb paraules planes: reserva el viatge, ordena la safata d'entrada, investiga el mercat, crea el lloc web. La feina torna acabada.
+
+Un ordinador propi
+Cada bot treballa en un ordinador privat amb navegador, fitxers i aplicacions, separat dels teus dispositius. Mira'l treballar en directe o pren-ne el control quan vulguis.
+
+Un navegador dins de l'app
+Els bots també poden fer servir un petit navegador dins de Casama al teu iPhone mentre mires. Tria si un lloc s'obre aquí o a l'ordinador del bot, aprova passos arriscats, escriu les teves contrasenyes i pren-ne el control en qualsevol moment.
+
+Tu mantens el control
+Enviar, reservar, pagar i esborrar esperen el teu vistiplau. El bot desa primer un punt de control, així que Denegar desfà la feina. Fixa un pressupost per a cada bot i consulta quant ha costat cada resposta.
+
+Treballa mentre ets fora
+Els bots s'inicien sols: segons un horari, quan arriba un correu, abans d'una reunió o quan canvia una pàgina web. Desperta't amb un resum matinal del que requereix la teva atenció.
+
+Ho recorda tot
+Dades, preferències i feines passades es mantenen entre tots els xats. Ensenya una tasca a un bot un cop i la desa com a habilitat. Tot el que crea, des de documents fins a webs i jocs, es desa a la teva Biblioteca.
+
+Un equip, no un sol xatbot
+Assigna a cada bot un rol, eines i un pressupost. Posa'ls en un xat de grup amb família o companys, escriu @everyone i el bot principal reparteix la feina. Comença amb més de 40 bots preparats: des d'assistent personal fins a investigador, programador i planificador de viatges.
+
+Parla, escriu o truca
+Dicta un missatge, escolta les respostes en veu alta o truca a un bot en directe. Els bots també et poden respondre per WhatsApp, Telegram, Slack, Discord i correu electrònic.
+
+Funciona amb les teves apps
+Connecta Gmail, Google Calendar, Notion, Slack, Drive i moltes més. Els inicis de sessió del teu gestor de contrasenyes s'omplen per al bot sense mostrar-se mai a la IA. Amb el teu permís, un bot pot llegir dades d'Apple Health, com passos i son, per ajudar-te amb les rutines.
+
+Codi obert, i teu
+Casama és de codi obert: les apps, els SDK, la CLI i les regles de seguretat que decideixen què pot fer un bot són públiques, així pots comprovar exactament quan t'ha de preguntar primer. Els bots funcionen a Casama Cloud, on els models d'IA s'escullen per a tu sense necessitat de claus, o pots connectar les teves pròpies claus de proveïdor.
+
+Els mateixos xats a l'iPhone, iPad, Mac, Apple Watch, Safari i al web.
+
+Casama Cloud té un pla Gratuït. Els plans de pagament són subscripcions de renovació automàtica: el pagament es carrega al teu Compte d'Apple i el pla es renova llevat que es cancel·li com a mínim 24 hores abans del final del període. Gestiona-ho o cancel·la-ho als ajustos del teu compte de l'App Store.
+
+Condicions d'ús: https://casama.ai/terms
+Política de privacitat: https://casama.ai/privacy

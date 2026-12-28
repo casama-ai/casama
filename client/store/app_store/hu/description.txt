@@ -1,0 +1,37 @@
+A Casama olyan AI-csapattársakat ad, akik elvégzik a munkát, nem csak beszélnek róla. Minden bot saját számítógéppel rendelkezik, emlékszik arra, hogyan szereted a dolgokat intézni, tovább dolgozik távollétedben, és engedélyt kér, mielőtt fizetne, küldene vagy törölne valamit.
+
+Kérd egyszerű szavakkal: foglald le az utat, rendszerezd a postaládát, végezz piackutatást, készítsd el a weboldalt. A munka készen érkezik vissza.
+
+Saját számítógép
+Minden bot egy különálló, privát számítógépen dolgozik böngészővel, fájlokkal és alkalmazásokkal, elválasztva a saját eszközeidtől. Kövesd élőben a munkáját, vagy vedd át az irányítást bármikor.
+
+Böngésző közvetlenül az appban
+A botok egy kis beépített böngészőt is használhatnak a Casamában az iPhone-odon, miközben figyeled őket. Döntsd el, hogy egy oldal itt vagy a bot gépén nyíljon meg, hagyj jóvá kockázatos lépéseket, írd be saját jelszavaidat, és vedd át az irányítást bármikor.
+
+Te maradsz a főnök
+A küldés, foglalás, fizetés és törlés a jóváhagyásodra vár. A bot előtte mentési pontot rögzít, így az Elutasítás visszavonja a műveletet. Állíts be költségkeretet minden botnak, és nézd meg, mennyibe került az egyes válaszok elkészítése.
+
+Dolgozik, amíg távol vagy
+A botok maguktól indulnak: ütemezés szerint, e-mail érkezésekor, megbeszélés előtt vagy weboldal változásakor. Ébredj reggeli összefoglalóra arról, ami rád vár.
+
+Emlékszik
+A tények, preferenciák és korábbi munkák minden csevegésben megmaradnak. Mutass meg egy feladatot a botnak egyszer, és képességként elmenti. Minden, amit készít – a dokumentumoktól a weboldalakig és játékokig – a Könyvtáradban marad.
+
+Csapat, nem egyetlen chatbot
+Adj minden botnak szerepet, eszközöket és költségkeretet. Tedd őket csoportos csevegésbe családdal vagy kollégákkal, írd be az @everyone parancsot, és a vezető bot szétosztja a munkát. Indulj több mint 40 kész bottal a személyi asszisztenstől a kutatón és programozón át az utazástervezőig.
+
+Beszélj, írj vagy hívj
+Diktálj üzenetet, olvastasd fel a válaszokat hangosan, vagy hívd fel a botot élőben. A botok WhatsAppon, Telegramon, Slacken, Discordon és e-mailben is tudnak válaszolni.
+
+Együttműködik az alkalmazásaiddal
+Kapcsold össze a Gmailt, Google Naptárt, Notiont, Slacket, Google Drive-ot és sok mást. A jelszókezelődből származó belépési adatok automatikusan kitöltődnek a bot számára anélkül, hogy az AI valaha is látná őket. Engedélyeddel a bot az Apple Health adatait – például a lépéseket és az alvást – is kiolvashatja a napi rutinod támogatásához.
+
+Nyílt forráskódú és a tiéd
+A Casama nyílt forráskódú: az alkalmazások, az SDK-k, a CLI és a biztonsági szabályok, amelyek meghatározzák, mit tehet egy bot, nyilvánosak, így pontosan láthatod, mikor kell először téged megkérdeznie. A botok a Casama Cloudon futnak, ahol az AI-modelleket kulcsok nélkül kiválasztjuk neked, vagy csatlakoztathatod saját szolgáltatói kulcsaidat.
+
+Ugyanazok a beszélgetések iPhone-on, iPaden, Macen, Apple Watchon, Safariban és weben.
+
+A Casama Cloud rendelkezik Ingyenes csomaggal. A fizetős csomagok automatikusan megújuló előfizetések: a díj az Apple-fiókodat terheli, és a csomag megújul, hacsak nem mondod le legalább 24 órával az időszak vége előtt. Kezelheted vagy lemondhatod az App Store fiókbeállításaiban.
+
+Felhasználási feltételek: https://casama.ai/terms
+Adatvédelmi irányelvek: https://casama.ai/privacy

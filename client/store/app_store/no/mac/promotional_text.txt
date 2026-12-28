@@ -1,0 +1,1 @@
+Gi en bot jobben og fortsett dagen din. Den jobber på sin egen datamaskin, husker hvordan du vil ha ting, og spør før den betaler, sender eller sletter noe.

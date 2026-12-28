@@ -1,0 +1,1 @@
+Zadajte botu zadatak i nastavite sa svojim danom. Radi na vlastitom računalu, pamti kako volite raditi i pita vas prije nego što plati, pošalje ili izbriše bilo što.

@@ -1,0 +1,37 @@
+Casama îți oferă colegi de echipă AI care chiar fac treaba, nu doar vorbesc despre ea. Fiecare bot are propriul calculator, reține cum îți place să fie făcute lucrurile, continuă când ești plecat și cere acordul înainte de a plăti, trimite sau șterge ceva.
+
+Cere în cuvinte simple: rezervă călătoria, sortează inboxul, cercetează piața, construiește site-ul. Munca vine înapoi terminată.
+
+Propriul său calculator
+Fiecare bot lucrează pe un calculator privat cu browser, fișiere și aplicații, separat de dispozitivele tale. Urmărește-l lucrând în direct sau preia controlul oricând dorești.
+
+Un browser chiar în aplicație
+Boții pot folosi și un mic browser în interiorul Casama pe iPhone-ul tău în timp ce privești. Alege dacă un site se deschide aici sau pe calculatorul botului, aprobă pașii riscanți, tastează-ți propriile parole și preia controlul oricând.
+
+Tu rămâi la comandă
+Trimiterea, rezervările, plățile și ștergerile așteaptă OK-ul tău. Botul salvează mai întâi un punct de restaurare, așa că Respingere anulează modificările. Stabilește un buget pentru fiecare bot și vezi cât a costat fiecare răspuns.
+
+Lucrează când nu ești acolo
+Boții pornesc singuri: după un program, când sosește un e-mail, înainte de o întâlnire sau când se schimbă o pagină web. Trezește-te cu un rezumat de dimineață cu tot ce are nevoie de tine.
+
+Ține minte
+Faptele, preferințele și lucrările anterioare se păstrează în toate conversațiile. Arată-i unui bot o sarcină o dată și o păstrează ca abilitate. Tot ce creează – de la documente la site-uri și jocuri – rămâne în Biblioteca ta.
+
+O echipă, nu un singur chatbot
+Oferă fiecărui bot un rol, instrumente și un buget. Pune-i într-un chat de grup cu familia sau colegii, scrie @everyone și botul principal împarte munca. Începe cu peste 40 de boți gata pregătiți, de la asistent personal la cercetător, programator și planificator de călătorii.
+
+Vorbește, scrie sau sună
+Dictează un mesaj, ascultă răspunsurile cu voce tare sau sună un bot în direct. Boții îți pot răspunde și pe WhatsApp, Telegram, Slack, Discord și e-mail.
+
+Funcționează cu aplicațiile tale
+Conectează Gmail, Google Calendar, Notion, Slack, Drive și multe altele. Datele de autentificare din managerul tău de parole sunt completate pentru bot și nu sunt arătate niciodată AI-ului. Cu acordul tău, un bot poate citi date din Apple Health, precum pașii și somnul, pentru a te ajuta cu rutinele.
+
+Open source și al tău
+Casama este open source: aplicațiile, SDK-urile, CLI-ul și regulile de siguranță care decid ce poate face un bot sunt publice, așa că poți citi exact când trebuie să te întrebe mai întâi. Boții rulează pe Casama Cloud, unde modelele AI sunt alese pentru tine fără chei necesare, sau poți conecta propriile chei de furnizor.
+
+Aceleași conversații pe iPhone, iPad, Mac, Apple Watch, Safari și web.
+
+Casama Cloud are un plan Gratuit. Planurile plătite sunt abonamente cu reînnoire automată: plata este debitată în Contul tău Apple, iar planul se reînnoiește dacă nu este anulat cu cel puțin 24 de ore înainte de sfârșitul perioadei. Gestionează-l sau anulează-l din setările contului tău App Store.
+
+Termeni de utilizare: https://casama.ai/terms
+Politica de confidențialitate: https://casama.ai/privacy

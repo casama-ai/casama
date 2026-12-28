@@ -1,0 +1,37 @@
+Casama giver dig AI-holdkammerater, der faktisk udfører arbejdet i stedet for bare at snakke om det. Hver bot har sin egen computer, husker hvordan du vil have tingene gjort, fortsætter mens du er væk, og spørger før den betaler, sender eller sletter noget.
+
+Bed om det i almindeligt sprog: book rejsen, ryd op i indbakken, undersøg markedet, byg siden. Arbejdet kommer færdigt tilbage.
+
+Sin egen computer
+Hver bot arbejder på en privat computer med browser, filer og apps, adskilt fra dine egne enheder. Se den arbejde live, eller tag styringen når som helst du vil.
+
+Du har kontrollen
+Afsendelse, booking, betaling og sletning venter på dit OK. Botten gemmer først et kontrolpunkt, så Afvis fortryder arbejdet. Sæt et budget for hver bot og se, hvad hvert svar kostede.
+
+Den arbejder mens du er væk
+Bots starter af sig selv: efter en tidsplan, når der kommer en e-mail, før et møde, eller når en webside ændrer sig. Vågn op til et morgenoverblik over det, der har brug for dig.
+
+Den husker
+Fakta, præferencer og tidligere arbejde følger med på tværs af alle chats. Vis en bot en opgave én gang, så gemmer den det som en færdighed. Alt hvad den laver, fra dokumenter til websites og spil, gemmes i dit Bibliotek.
+
+Et hold, ikke kun én chatbot
+Giv hver bot en rolle, værktøjer og et budget. Læg dem i en gruppechat med familie eller kolleger, skriv @everyone, og den ledende bot fordeler opgaverne. Start med over 40 færdiglavede bots – fra personlig assistent til researcher, programmør og rejseplanlægger.
+
+Tal, skriv eller ring
+Dikter en besked, få svar læst højt, eller ring til en bot live. Bots kan også svare dig i WhatsApp, Telegram, Slack, Discord og e-mail.
+
+Virker med dine apps
+Forbind Gmail, Google Kalender, Notion, Slack, Drive og mange flere. Logins fra din adgangskodeadministrator udfyldes for botten og vises aldrig til AI'en.
+
+Open source, og din egen
+Casama er open source: apps, SDK'er, CLI og sikkerhedsreglerne, der afgør hvad en bot må gøre, er offentlige, så du præcis kan læse, hvornår en bot skal spørge dig først. Bots kører på Casama Cloud, hvor AI-modellerne vælges for dig uden behov for nøgler, eller du kan koble dine egne udbydernøgler på.
+
+På dit Wear OS-ur
+Casama har en Wear OS-app. Bed en bot med stemmen, svar på godkendelser og følg igangværende arbejde fra håndleddet. Tilføj Casama-felter til dit ur: Mangler dig (godkend eller afvis anmodninger), Spørg (ét tryk for at tale med en bot), Næste (din næste rutine, med Kør nu) og et felt til en valgfri bot. Tilføj Casama-komplikationer til urskiven: hvor mange anmodninger der mangler dig, dine brugte kreditter og en mikrofonknap, der åbner Spørg.
+
+De samme chats på din telefon, din computer, dit ur og nettet.
+
+Casama Cloud har en Gratis-plan. Betalte planer er abonnementer med automatisk fornyelse, medmindre de opsiges mindst 24 timer før periodens udløb. Administrer eller opsig dem i Google Play under Betalinger og abonnementer.
+
+Servicevilkår: https://casama.ai/terms
+Privatlivspolitik: https://casama.ai/privacy

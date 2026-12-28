@@ -1,0 +1,37 @@
+Casama antaa sinulle AI-tiimikavereita, jotka tekevät työt puolestasi eivätkä vain puhu niistä. Jokaisella botilla on oma tietokone, se muistaa tapasi toimia, jatkaa työtä poissa ollessasi ja kysyy luvan ennen kuin maksaa, lähettää tai poistaa mitään.
+
+Pyydä arkikielellä: varaa matka, järjestä sähköpostit, tutki markkinaa, rakenna sivusto. Työ palautuu valmiina.
+
+Oma tietokone
+Jokainen botti työskentelee yksityisellä tietokoneella, jossa on selain, tiedostot ja sovellukset erillään omista laitteistasi. Seuraa työtä livenä tai ota ohjat milloin tahansa.
+
+Selain suoraan sovelluksessa
+Botit voivat käyttää myös pientä selainta Casaman sisällä iPhonessasi samalla kun katsot. Valitse, avataanko sivu tässä vai botin tietokoneella, hyväksy riskialttiit vaiheet, kirjoita omat salasanasi ja ota ohjat milloin tahansa.
+
+Sinä päätät
+Lähettäminen, varaaminen, maksaminen ja poistaminen odottavat hyväksyntääsi. Botti tallentaa ensin tarkistuspisteen, joten Hylkää peruu tehdyn työn. Aseta jokaiselle botille budjetti ja näe jokaisen vastauksen hinta.
+
+Työskentelee poissa ollessasi
+Botit käynnistyvät itse: aikataulun mukaan, sähköpostin saapuessa, ennen kokousta tai verkkosivun muuttuessa. Herää aamukoosteeseen siitä, mikä vaatii huomiotasi.
+
+Se muistaa
+Faktat, mieltymykset ja aiemmat työt kulkevat mukana kaikissa keskusteluissa. Näytä botille tehtävä kerran, niin se tallentaa sen taitona. Kaikki sen luoma – asiakirjoista sivustoihin ja peleihin – säilyy Kirjastossasi.
+
+Tiimi, ei vain yksi chatbotti
+Anna jokaiselle botille rooli, työkalut ja budjetti. Lisää ne ryhmäkeskusteluun perheen tai työkavereiden kanssa, kirjoita @everyone ja pääbotti jakaa työt. Aloita yli 40 valmiilla botilla – henkilökohtaisesta avustajasta tutkijaan, koodariin ja matkasuunnittelijaan.
+
+Puhu, kirjoita tai soita
+Sanele viesti, kuuntele vastaukset ääneen luettuna tai soita botille livenä. Botit voivat vastata sinulle myös WhatsAppissa, Telegramissa, Slackissa, Discordissa ja sähköpostitse.
+
+Toimii sovellustesi kanssa
+Yhdistä Gmail, Google Calendar, Notion, Slack, Drive ja monia muita. Salasananhallinnan kirjautumistiedot täytetään botin puolesta ilman, että ne näytetään tekoälylle. Luvallasi botti voi lukea Apple Health -tietoja, kuten askeleita ja unta, rutiiniesi tueksi.
+
+Avointa lähdekoodia ja sinun hallinnassasi
+Casama on avointa lähdekoodia: sovellukset, SDK:t, CLI ja turvallisuussäännöt, jotka määräävät mitä botti saa tehdä, ovat julkisia, joten näet tarkalleen milloin botin täytyy kysyä ensin sinulta. Botit toimivat Casama Cloudissa, jossa tekoälymallit valitaan puolestasi ilman omia avaimia, tai voit yhdistää omat palveluntarjoaja-avaimesi.
+
+Samat keskustelut iPhonessa, iPadissa, Macissa, Apple Watchissa, Safarissa ja verkossa.
+
+Casama Cloudissa on Ilmainen-paketti. Maksulliset paketit ovat automaattisesti uusiutuvia tilauksia: maksu veloitetaan Apple-tililtäsi, ja tilaus uusiutuu, ellei sitä peruta vähintään 24 tuntia ennen jakson päättymistä. Hallinnoi tai peru tilaus App Storen tiliasetuksista.
+
+Käyttöehdot: https://casama.ai/terms
+Tietosuojakäytäntö: https://casama.ai/privacy

@@ -1,0 +1,1 @@
+AI-ügynök és chatbot: saját gépen dolgozik, és minden lépés előtt kérdez.

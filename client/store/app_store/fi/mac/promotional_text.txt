@@ -1,0 +1,1 @@
+Anna työ botille ja jatka päivääsi. Se työskentelee omalla tietokoneellaan, muistaa tapasi ja kysyy ennen kuin maksaa, lähettää tai poistaa mitään.

@@ -1,0 +1,37 @@
+Casama memberi anda rakan sepasukan AI yang benar-benar melakukan kerja, bukan sekadar berbual tentangnya. Setiap bot mempunyai komputernya sendiri, mengingati cara anda suka sesuatu dilakukan, terus bekerja semasa anda tiada, dan meminta kebenaran sebelum membayar, menghantar atau memadam apa-apa.
+
+Minta dengan bahasa biasa: tempah perjalanan, susun peti masuk, kaji pasaran, bina laman web. Hasil kerja kembali siap.
+
+Komputer tersendiri
+Setiap bot bekerja pada komputer peribadi dengan pelayar, fail dan aplikasi, terasing daripada peranti anda sendiri. Tonton ia bekerja secara langsung atau ambil alih kawalan bila-bila masa.
+
+Pelayar terus dalam aplikasi
+Bot juga boleh menggunakan pelayar kecil di dalam Casama pada iPhone anda sambil anda menonton. Pilih sama ada laman dibuka di sini atau pada komputer bot, luluskan langkah berisiko, taip kata laluan anda sendiri dan ambil alih pada bila-bila masa.
+
+Anda kekal mengawal
+Menghantar, menempah, membayar dan memadam menunggu persetujuan anda. Bot menyimpan titik semak dahulu supaya Tolak membatalkan kerja tersebut. Tetapkan bajet untuk setiap bot dan lihat kos setiap balasan.
+
+Ia bekerja semasa anda tiada
+Bot bermula sendiri: mengikut jadual, apabila e-mel tiba, sebelum mesyuarat atau apabila halaman web berubah. Bangun tidur dengan ringkasan pagi tentang perkara yang memerlukan anda.
+
+Ia mengingati
+Fakta, keutamaan dan kerja terdahulu dibawa merentas setiap sembang. Tunjukkan tugasan kepada bot sekali dan ia menyimpannya sebagai kemahiran. Segala yang dihasilkannya, daripada dokumen hingga laman web dan permainan, disimpan dalam Pustaka anda.
+
+Satu pasukan, bukan satu chatbot
+Beri setiap bot peranan, alat dan bajet. Masukkan mereka ke dalam sembang kumpulan bersama keluarga atau rakan sekerja, sebut @everyone dan bot utama akan membahagikan kerja. Mulakan dengan lebih daripada 40 bot sedia guna, daripada pembantu peribadi hingga penyelidik, pengatur cara dan perancang perjalanan.
+
+Bercakap, taip atau telefon
+Rencana mesej, dengar balasan dibaca dengan kuat atau hubungi bot secara langsung. Bot juga boleh membalas anda melalui WhatsApp, Telegram, Slack, Discord dan e-mel.
+
+Berfungsi dengan aplikasi anda
+Sambungkan Gmail, Kalendar Google, Notion, Slack, Drive dan banyak lagi. Log masuk daripada pengurus kata laluan anda diisikan untuk bot dan tidak pernah ditunjukkan kepada AI. Dengan persetujuan anda, bot boleh membaca data Apple Health seperti langkah dan tidur untuk membantu rutin anda.
+
+Sumber terbuka, dan milik anda
+Casama ialah sumber terbuka: aplikasi, SDK, CLI dan peraturan keselamatan yang menentukan perkara yang boleh dilakukan oleh bot adalah terbuka kepada umum, jadi anda boleh membaca dengan tepat bila bot mesti bertanya kepada anda dahulu. Bot berjalan di Casama Cloud, di mana model AI dipilih untuk anda tanpa memerlukan kunci, atau anda boleh menyambungkan kunci penyedia anda sendiri.
+
+Sembang yang sama pada iPhone, iPad, Mac, Apple Watch, Safari dan web.
+
+Casama Cloud mempunyai pelan Percuma. Pelan berbayar ialah langganan pembaharuan automatik: bayaran dicaj ke Akaun Apple anda, dan pelan diperbaharui melainkan dibatalkan sekurang-kurangnya 24 jam sebelum tamat tempoh. Urus atau batalkan dalam tetapan akaun App Store anda.
+
+Syarat Penggunaan: https://casama.ai/terms
+Dasar Privasi: https://casama.ai/privacy
