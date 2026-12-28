@@ -7638,5 +7638,8 @@
   "paywallCoreDisclosure": "{charge} A subscrição renova-se automaticamente por {price}, salvo cancelamento antes do fim do período de avaliação ou do período de faturação atual. Cancele quando quiser em {cancellation} para evitar a cobrança seguinte. Os preços diários ou outros preços equivalentes servem apenas para comparação; será cobrado o valor total de faturação indicado acima.",
   "paywallCoreDisclosureTrialCharge": "{days, plural, =1{Teste grátis de 1 dia, depois {price}. Não há qualquer pagamento devido durante o período de avaliação gratuito.} other{Teste grátis de {days} dias, depois {price}. Não há qualquer pagamento devido durante o período de avaliação gratuito.}}",
   "paywallCoreDisclosurePurchaseCharge": "Será cobrado {price} a partir do momento da compra.",
-  "paywallCoreCancelStore": "{store, select, app_store{definições de subscrição da App Store} google_play{definições de subscrição do Google Play} other{definições de subscrição da loja}}"
+  "paywallCoreCancelStore": "{store, select, app_store{definições de subscrição da App Store} google_play{definições de subscrição do Google Play} other{definições de subscrição da loja}}",
+  "defaultAssistant": "Assistente padrão",
+  "defaultAssistantHelp": "Defina o Casama como seu assistente de IA padrão no Android.",
+  "defaultAssistantActive": "O Casama é o seu assistente digital padrão."
 }

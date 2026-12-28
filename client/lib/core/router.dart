@@ -725,6 +725,8 @@ final routerProvider = Provider<GoRouter>((ref) {
                 initialText: s.uri.queryParameters['text'] ?? '',
                 fromShareExtension: s.uri.queryParameters['shared'] == '1',
                 initialBotId: s.uri.queryParameters['bot'],
+                source: s.uri.queryParameters['source'],
+                entry: s.uri.queryParameters['entry'],
               ),
             ),
           ),

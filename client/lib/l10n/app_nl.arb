@@ -7638,5 +7638,8 @@
   "paywallCoreDisclosure": "{charge} Je abonnement wordt automatisch verlengd voor {price}, tenzij je opzegt voordat de proefperiode of huidige factureringsperiode eindigt. Zeg op elk moment op via {cancellation} om de volgende afschrijving te voorkomen. Dagprijzen of andere vergelijkbare prijzen dienen alleen ter vergelijking; het volledige factuurbedrag hierboven wordt in rekening gebracht.",
   "paywallCoreDisclosureTrialCharge": "{days, plural, =1{1 dag gratis proefperiode, daarna {price}. Tijdens de gratis proefperiode hoef je niets te betalen.} other{{days} dagen gratis proefperiode, daarna {price}. Tijdens de gratis proefperiode hoef je niets te betalen.}}",
   "paywallCoreDisclosurePurchaseCharge": "Vanaf het moment van aankoop wordt {price} in rekening gebracht.",
-  "paywallCoreCancelStore": "{store, select, app_store{de abonnementsinstellingen van je App Store} google_play{de abonnementsinstellingen van Google Play} other{de abonnementsinstellingen van je winkel}}"
+  "paywallCoreCancelStore": "{store, select, app_store{de abonnementsinstellingen van je App Store} google_play{de abonnementsinstellingen van Google Play} other{de abonnementsinstellingen van je winkel}}",
+  "defaultAssistant": "Standaardassistent",
+  "defaultAssistantHelp": "Stel Casama in als je standaard AI-assistent op Android.",
+  "defaultAssistantActive": "Casama is je standaard digitale assistent."
 }

@@ -7638,5 +7638,8 @@
   "paywallCoreDisclosure": "{charge} परीक्षण अवधि या मौजूदा बिलिंग अवधि समाप्त होने से पहले रद्द न करने पर आपकी सदस्यता {price} पर अपने आप नवीनीकृत होगी। अगला शुल्क रोकने के लिए कभी भी {cancellation} पर जाकर सदस्यता रद्द करें। दैनिक या अन्य समकक्ष कीमतें केवल तुलना के लिए हैं; ऊपर दी गई पूरी बिलिंग राशि ही ली जाएगी।",
   "paywallCoreDisclosureTrialCharge": "{days, plural, =1{1 दिन का मुफ़्त ट्रायल, फिर {price}। मुफ़्त परीक्षण के दौरान कोई भुगतान देय नहीं है।} other{{days} दिन का मुफ़्त ट्रायल, फिर {price}। मुफ़्त परीक्षण के दौरान कोई भुगतान देय नहीं है।}}",
   "paywallCoreDisclosurePurchaseCharge": "खरीदारी के समय से आपसे {price} लिया जाएगा।",
-  "paywallCoreCancelStore": "{store, select, app_store{App Store सदस्यता सेटिंग} google_play{Google Play की सदस्यता सेटिंग} other{स्टोर सदस्यता सेटिंग}}"
+  "paywallCoreCancelStore": "{store, select, app_store{App Store सदस्यता सेटिंग} google_play{Google Play की सदस्यता सेटिंग} other{स्टोर सदस्यता सेटिंग}}",
+  "defaultAssistant": "डिफ़ॉल्ट असिस्टेंट",
+  "defaultAssistantHelp": "Android पर Casama को अपने डिफ़ॉल्ट AI असिस्टेंट के रूप में सेट करें।",
+  "defaultAssistantActive": "Casama आपका डिफ़ॉल्ट डिजिटल असिस्टेंट है।"
 }

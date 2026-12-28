@@ -33819,4 +33819,15 @@ class AppLocalizationsVi extends AppLocalizations {
     });
     return '$_temp0';
   }
+
+  @override
+  String get defaultAssistant => 'Trợ lý mặc định';
+
+  @override
+  String get defaultAssistantHelp =>
+      'Đặt Casama làm trợ lý AI mặc định trên Android.';
+
+  @override
+  String get defaultAssistantActive =>
+      'Casama là trợ lý kỹ thuật số mặc định của bạn.';
 }

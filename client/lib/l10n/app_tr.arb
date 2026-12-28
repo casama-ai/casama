@@ -7638,5 +7638,8 @@
   "paywallCoreDisclosure": "{charge} Deneme süresi veya mevcut fatura dönemi sona ermeden iptal edilmediği sürece aboneliğiniz {price} karşılığında otomatik olarak yenilenir. Sonraki ücretin alınmasını önlemek için istediğiniz zaman {cancellation} bölümünden iptal edin. Günlük veya diğer eşdeğer fiyatlar yalnızca karşılaştırma amaçlıdır; yukarıda belirtilen tam fatura tutarı tahsil edilir.",
   "paywallCoreDisclosureTrialCharge": "{days, plural, =1{1 gün ücretsiz deneme, ardından {price}. Ücretsiz deneme süresince ödeme alınmaz.} other{{days} gün ücretsiz deneme, ardından {price}. Ücretsiz deneme süresince ödeme alınmaz.}}",
   "paywallCoreDisclosurePurchaseCharge": "Satın alma anından itibaren {price} tahsil edilir.",
-  "paywallCoreCancelStore": "{store, select, app_store{App Store abonelik ayarlarınız} google_play{Google Play abonelik ayarları} other{mağazanızın abonelik ayarları}}"
+  "paywallCoreCancelStore": "{store, select, app_store{App Store abonelik ayarlarınız} google_play{Google Play abonelik ayarları} other{mağazanızın abonelik ayarları}}",
+  "defaultAssistant": "Varsayılan asistan",
+  "defaultAssistantHelp": "Android'de Casama'yı varsayılan yapay zeka asistanınız olarak ayarlayın.",
+  "defaultAssistantActive": "Casama varsayılan dijital asistanınızdır."
 }

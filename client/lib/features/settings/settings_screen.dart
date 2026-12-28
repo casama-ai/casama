@@ -32,6 +32,7 @@ import '../../core/text_fold.dart';
 import '../../core/providers.dart';
 import '../../core/widgets.dart';
 import '../../core/haptics.dart';
+import '../../core/default_assistant.dart';
 import '../../core/link_browser.dart';
 import '../../theme/app_colors.dart';
 import '../../theme/app_tokens.dart';
@@ -1017,6 +1018,13 @@ List<Widget> _buildAdvancedChatRows(BuildContext context, WidgetRef ref) {
           onChanged: hapticOnChanged(ref.read(islandStartElsewhereProvider.notifier).set),
         ),
       ),
+    // Android: set Casama as the system Default Digital Assistant app.
+    if (DefaultAssistant.isSupported)
+      _DefaultAssistantRow(
+        title: l10n.defaultAssistant,
+        activeSubtitle: l10n.defaultAssistantActive,
+        inactiveSubtitle: l10n.defaultAssistantHelp,
+      ),
     // Mac: the notch and how it opens (D-324).
     if (!kIsWeb && defaultTargetPlatform == TargetPlatform.macOS) ...[
       GroupedTile(
@@ -1447,4 +1455,65 @@ class _UpdatesRowsState extends ConsumerState<_UpdatesRows> {
     );
   }
 }
+
+/// Android Settings row to set or review Casama as the system Default Digital Assistant app.
+class _DefaultAssistantRow extends ConsumerStatefulWidget {
+  const _DefaultAssistantRow({
+    required this.title,
+    required this.activeSubtitle,
+    required this.inactiveSubtitle,
+  });
+
+  final String title;
+  final String activeSubtitle;
+  final String inactiveSubtitle;
+
+  @override
+  ConsumerState<_DefaultAssistantRow> createState() => _DefaultAssistantRowState();
+}
+
+class _DefaultAssistantRowState extends ConsumerState<_DefaultAssistantRow> with WidgetsBindingObserver {
+  var _awaitingReturn = false;
+
+  @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addObserver(this);
+  }
+
+  @override
+  void dispose() {
+    WidgetsBinding.instance.removeObserver(this);
+    super.dispose();
+  }
+
+  @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    if (state == AppLifecycleState.resumed && _awaitingReturn) {
+      _awaitingReturn = false;
+      unawaited(ref.read(defaultAssistantProvider.notifier).refresh());
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final isDefault = ref.watch(defaultAssistantProvider).value ?? false;
+    return GroupedTile(
+      key: const Key('settingsDefaultAssistant'),
+      icon: LucideIcons.sparkles,
+      title: widget.title,
+      subtitle: isDefault ? widget.activeSubtitle : widget.inactiveSubtitle,
+      showChevron: !isDefault,
+      trailing: isDefault ? Icon(LucideIcons.check, size: 18, color: Theme.of(context).colorScheme.primary) : null,
+      onTap: () async {
+        _awaitingReturn = true;
+        final res = await ref.read(defaultAssistantProvider.notifier).openSettings();
+        if (res.opened == 'role_dialog') {
+          _awaitingReturn = false;
+        }
+      },
+    );
+  }
+}
+
 

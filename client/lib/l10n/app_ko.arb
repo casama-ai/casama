@@ -7638,5 +7638,8 @@
   "paywallCoreDisclosure": "{charge} 체험 기간 또는 현재 결제 기간이 끝나기 전에 취소하지 않으면 구독이 가격 {price}로 자동 갱신됩니다. 다음 결제를 피하려면 {cancellation}에서 언제든지 취소하세요. 일일 가격 또는 이에 준하는 가격은 비교용일 뿐이며, 위에 표시된 전체 결제 금액이 청구됩니다.",
   "paywallCoreDisclosureTrialCharge": "{days, plural, =1{1일 무료 체험, 이후 {price}. 무료 체험 기간에는 결제 금액이 청구되지 않습니다.} other{{days}일 무료 체험, 이후 {price}. 무료 체험 기간에는 결제 금액이 청구되지 않습니다.}}",
   "paywallCoreDisclosurePurchaseCharge": "구매 시점부터 {price} 금액이 청구됩니다.",
-  "paywallCoreCancelStore": "{store, select, app_store{App Store 구독 설정} google_play{Google Play 구독} other{스토어 구독 설정}}"
+  "paywallCoreCancelStore": "{store, select, app_store{App Store 구독 설정} google_play{Google Play 구독} other{스토어 구독 설정}}",
+  "defaultAssistant": "기본 어시스턴트",
+  "defaultAssistantHelp": "Android에서 Casama를 기본 AI 어시스턴트로 설정하세요.",
+  "defaultAssistantActive": "Casama가 기본 디지털 어시스턴트입니다."
 }

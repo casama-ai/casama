@@ -24186,5 +24186,8 @@
         "type": "String"
       }
     }
-  }
+  },
+  "defaultAssistant": "Default assistant",
+  "defaultAssistantHelp": "Set Casama as your default AI assistant on Android.",
+  "defaultAssistantActive": "Casama is your default digital assistant."
 }

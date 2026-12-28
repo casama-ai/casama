@@ -33977,4 +33977,15 @@ class AppLocalizationsHi extends AppLocalizations {
     });
     return '$_temp0';
   }
+
+  @override
+  String get defaultAssistant => 'डिफ़ॉल्ट असिस्टेंट';
+
+  @override
+  String get defaultAssistantHelp =>
+      'Android पर Casama को अपने डिफ़ॉल्ट AI असिस्टेंट के रूप में सेट करें।';
+
+  @override
+  String get defaultAssistantActive =>
+      'Casama आपका डिफ़ॉल्ट डिजिटल असिस्टेंट है।';
 }

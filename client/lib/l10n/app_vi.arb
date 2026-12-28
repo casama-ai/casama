@@ -7638,5 +7638,8 @@
   "paywallCoreDisclosure": "{charge} Gói đăng ký của bạn tự động gia hạn với giá {price}, trừ khi bạn hủy trước khi thời gian dùng thử hoặc kỳ thanh toán hiện tại kết thúc. Bạn có thể hủy bất cứ lúc nào trong {cancellation} để tránh khoản phí tiếp theo. Giá theo ngày hoặc giá tương đương khác chỉ dùng để so sánh; bạn sẽ bị tính toàn bộ số tiền của kỳ thanh toán nêu trên.",
   "paywallCoreDisclosureTrialCharge": "{days, plural, =1{Dùng thử miễn phí 1 ngày, sau đó là {price}. Bạn không phải thanh toán trong thời gian dùng thử miễn phí.} other{Dùng thử miễn phí {days} ngày, sau đó là {price}. Bạn không phải thanh toán trong thời gian dùng thử miễn phí.}}",
   "paywallCoreDisclosurePurchaseCharge": "Bạn sẽ bị tính phí {price} kể từ thời điểm mua.",
-  "paywallCoreCancelStore": "{store, select, app_store{cài đặt gói đăng ký App Store của bạn} google_play{mục quản lý gói đăng ký trên Google Play} other{cài đặt gói đăng ký trong cửa hàng của bạn}}"
+  "paywallCoreCancelStore": "{store, select, app_store{cài đặt gói đăng ký App Store của bạn} google_play{mục quản lý gói đăng ký trên Google Play} other{cài đặt gói đăng ký trong cửa hàng của bạn}}",
+  "defaultAssistant": "Trợ lý mặc định",
+  "defaultAssistantHelp": "Đặt Casama làm trợ lý AI mặc định trên Android.",
+  "defaultAssistantActive": "Casama là trợ lý kỹ thuật số mặc định của bạn."
 }

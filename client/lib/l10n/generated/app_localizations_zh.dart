@@ -32557,6 +32557,15 @@ class AppLocalizationsZh extends AppLocalizations {
     });
     return '$_temp0';
   }
+
+  @override
+  String get defaultAssistant => '默认助手';
+
+  @override
+  String get defaultAssistantHelp => '在 Android 上将 Casama 设为你的默认 AI 助手。';
+
+  @override
+  String get defaultAssistantActive => 'Casama 是你的默认数字助手。';
 }
 
 /// The translations for Chinese, using the Han script (`zh_Hant`).
@@ -60411,4 +60420,13 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
     });
     return '$_temp0';
   }
+
+  @override
+  String get defaultAssistant => '預設助理';
+
+  @override
+  String get defaultAssistantHelp => '在 Android 上將 Casama 設為你的預設 AI 助理。';
+
+  @override
+  String get defaultAssistantActive => 'Casama 是你的預設數位助理。';
 }

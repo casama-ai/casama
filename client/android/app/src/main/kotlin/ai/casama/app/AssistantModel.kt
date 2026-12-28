@@ -190,6 +190,15 @@ object AssistantModel {
     return "/quick-ask?" + q.joinToString("&")
   }
 
+  /** Deep link opened when Casama is invoked as Android's default digital assistant. */
+  fun defaultAssistantLink(entry: String): String {
+    val safeEntry = when (entry) {
+      "voice_interaction", "assist_intent" -> entry
+      else -> "voice_interaction"
+    }
+    return "casama://app/quick-ask?source=android_assistant&entry=$safeEntry"
+  }
+
   private fun enc(s: String) = URLEncoder.encode(s, "UTF-8").replace("+", "%20")
 
   /** Dart answers that mean the person has to finish in Casama, so the app is brought forward. */

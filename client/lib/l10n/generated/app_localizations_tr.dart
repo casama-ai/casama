@@ -33878,4 +33878,15 @@ class AppLocalizationsTr extends AppLocalizations {
     });
     return '$_temp0';
   }
+
+  @override
+  String get defaultAssistant => 'Varsayılan asistan';
+
+  @override
+  String get defaultAssistantHelp =>
+      'Android\'de Casama\'yı varsayılan yapay zeka asistanınız olarak ayarlayın.';
+
+  @override
+  String get defaultAssistantActive =>
+      'Casama varsayılan dijital asistanınızdır.';
 }

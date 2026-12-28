@@ -7638,5 +7638,8 @@
   "paywallCoreDisclosure": "{charge} 無料トライアルまたは現在の請求期間が終了する前に解約しない限り、サブスクリプションは{price}で自動更新されます。次回の請求を避けるには、{cancellation}からいつでも解約できます。日割り価格やその他の換算価格は比較用です。上記に記載された請求金額の全額が請求されます。",
   "paywallCoreDisclosureTrialCharge": "{days, plural, =1{1日の無料トライアル、その後は{price}です。無料トライアル中にお支払いは発生しません。} other{{days}日間の無料トライアル、その後は{price}です。無料トライアル中にお支払いは発生しません。}}",
   "paywallCoreDisclosurePurchaseCharge": "購入時から{price}が請求されます。",
-  "paywallCoreCancelStore": "{store, select, app_store{App Store のサブスクリプション設定} google_play{Google Play の定期購入} other{ストアのサブスクリプション設定}}"
+  "paywallCoreCancelStore": "{store, select, app_store{App Store のサブスクリプション設定} google_play{Google Play の定期購入} other{ストアのサブスクリプション設定}}",
+  "defaultAssistant": "既定のアシスタント",
+  "defaultAssistantHelp": "Android で Casama を既定の AI アシスタントに設定します。",
+  "defaultAssistantActive": "Casama は既定のデジタルアシスタントです。"
 }

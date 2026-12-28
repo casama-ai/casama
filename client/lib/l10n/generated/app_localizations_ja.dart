@@ -33037,4 +33037,13 @@ class AppLocalizationsJa extends AppLocalizations {
     });
     return '$_temp0';
   }
+
+  @override
+  String get defaultAssistant => '既定のアシスタント';
+
+  @override
+  String get defaultAssistantHelp => 'Android で Casama を既定の AI アシスタントに設定します。';
+
+  @override
+  String get defaultAssistantActive => 'Casama は既定のデジタルアシスタントです。';
 }

@@ -33087,4 +33087,13 @@ class AppLocalizationsKo extends AppLocalizations {
     });
     return '$_temp0';
   }
+
+  @override
+  String get defaultAssistant => '기본 어시스턴트';
+
+  @override
+  String get defaultAssistantHelp => 'Android에서 Casama를 기본 AI 어시스턴트로 설정하세요.';
+
+  @override
+  String get defaultAssistantActive => 'Casama가 기본 디지털 어시스턴트입니다.';
 }

@@ -258,6 +258,9 @@ const analyticsClientEvents = <String>{
   'home_action_tapped',
   'win_back_offer_shown',
   'win_back_offer_action',
+  'android_assistant_invoked',
+  'android_assistant_settings_tapped',
+  'android_assistant_role_result',
 };
 
 /// The closed list of `feature_used` features.
@@ -295,6 +298,7 @@ const analyticsFeatures = <String>{
   'widget_action',
   'siri_action',
   'gemini_action',
+  'android_assistant',
   'extension_panel',
   'extension_chat',
   'extension_capture',

@@ -34007,4 +34007,15 @@ class AppLocalizationsFr extends AppLocalizations {
     });
     return '$_temp0';
   }
+
+  @override
+  String get defaultAssistant => 'Assistant par défaut';
+
+  @override
+  String get defaultAssistantHelp =>
+      'Définissez Casama comme votre assistant IA par défaut sur Android.';
+
+  @override
+  String get defaultAssistantActive =>
+      'Casama est votre assistant numérique par défaut.';
 }

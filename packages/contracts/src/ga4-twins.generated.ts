@@ -1049,6 +1049,16 @@ export const ANALYTICS_CLIENT_EVENTS: Record<string, string[]> = {
     "action",
     "offer_plan",
     "reason"
+  ],
+  "android_assistant_invoked": [
+    "entry"
+  ],
+  "android_assistant_settings_tapped": [
+    "already_default"
+  ],
+  "android_assistant_role_result": [
+    "opened",
+    "is_default"
   ]
 };
 

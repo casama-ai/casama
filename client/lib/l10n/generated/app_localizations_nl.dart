@@ -33885,4 +33885,15 @@ class AppLocalizationsNl extends AppLocalizations {
     });
     return '$_temp0';
   }
+
+  @override
+  String get defaultAssistant => 'Standaardassistent';
+
+  @override
+  String get defaultAssistantHelp =>
+      'Stel Casama in als je standaard AI-assistent op Android.';
+
+  @override
+  String get defaultAssistantActive =>
+      'Casama is je standaard digitale assistent.';
 }

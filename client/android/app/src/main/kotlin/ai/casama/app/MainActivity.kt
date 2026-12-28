@@ -89,6 +89,8 @@ class MainActivity : FlutterFragmentActivity() {
         // Gemini's AppFunctions on Android 16+ (D-567): asks and routine runs reach Dart here while
         // the app is open. A stub unless the build switch is on.
         AppFunctionsBridge.attach(flutterEngine, applicationContext)
+        // Android Default Digital Assistant (Settings -> Default apps -> Digital assistant app).
+        DefaultAssistantBridge.attach(flutterEngine, this)
         // The island on Android (D-324, Phase 5): the app's feed drawn as live notifications.
         val island = MethodChannel(flutterEngine.dartExecutor.binaryMessenger, "casama/island")
         LiveRun.channel = island
@@ -130,6 +132,7 @@ class MainActivity : FlutterFragmentActivity() {
         PushNotifications.detach()
         LiveRun.channel = null
         AppFunctionsBridge.detach(flutterEngine)
+        DefaultAssistantBridge.detach()
         WearBridge.detach()
         PlayUpdateBridge.detach()
         super.cleanUpFlutterEngine(flutterEngine)
@@ -192,6 +195,7 @@ class MainActivity : FlutterFragmentActivity() {
 
     @Deprecated("Deprecated in Java")
     override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
+        if (DefaultAssistantBridge.onActivityResult(requestCode, resultCode, data)) return
         if (AppBrowserBridge.onActivityResult(requestCode, resultCode, data)) return
         @Suppress("DEPRECATION")
         super.onActivityResult(requestCode, resultCode, data)

@@ -34319,4 +34319,15 @@ class AppLocalizationsRu extends AppLocalizations {
     });
     return '$_temp0';
   }
+
+  @override
+  String get defaultAssistant => 'Ассистент по умолчанию';
+
+  @override
+  String get defaultAssistantHelp =>
+      'Назначьте Casama ИИ-ассистентом по умолчанию на Android.';
+
+  @override
+  String get defaultAssistantActive =>
+      'Casama — ваш цифровой ассистент по умолчанию.';
 }

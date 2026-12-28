@@ -7638,5 +7638,8 @@
   "paywallCoreDisclosure": "{charge} Votre abonnement se renouvelle automatiquement au prix de {price}, sauf si vous l'annulez avant la fin de la période d'essai ou de la période de facturation en cours. Résiliez-le à tout moment dans {cancellation} pour éviter le prochain prélèvement. Les prix journaliers ou autres prix équivalents sont donnés à titre comparatif uniquement ; le montant total indiqué ci-dessus sera prélevé.",
   "paywallCoreDisclosureTrialCharge": "{days, plural, =1{Essai gratuit de 1 jour, puis {price}. Aucun paiement n'est dû pendant l'essai gratuit.} other{Essai gratuit de {days} jours, puis {price}. Aucun paiement n'est dû pendant l'essai gratuit.}}",
   "paywallCoreDisclosurePurchaseCharge": "{price} vous sera facturé dès l'achat.",
-  "paywallCoreCancelStore": "{store, select, app_store{les réglages d’abonnement de l’App Store} google_play{les paramètres d'abonnement Google Play} other{les réglages d’abonnement de votre boutique}}"
+  "paywallCoreCancelStore": "{store, select, app_store{les réglages d’abonnement de l’App Store} google_play{les paramètres d'abonnement Google Play} other{les réglages d’abonnement de votre boutique}}",
+  "defaultAssistant": "Assistant par défaut",
+  "defaultAssistantHelp": "Définissez Casama comme votre assistant IA par défaut sur Android.",
+  "defaultAssistantActive": "Casama est votre assistant numérique par défaut."
 }

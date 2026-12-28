@@ -33526,4 +33526,15 @@ class AppLocalizationsTh extends AppLocalizations {
     });
     return '$_temp0';
   }
+
+  @override
+  String get defaultAssistant => 'ผู้ช่วยเริ่มต้น';
+
+  @override
+  String get defaultAssistantHelp =>
+      'ตั้งค่า Casama เป็นผู้ช่วย AI เริ่มต้นบน Android';
+
+  @override
+  String get defaultAssistantActive =>
+      'Casama เป็นผู้ช่วยดิจิทัลเริ่มต้นของคุณ';
 }

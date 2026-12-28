@@ -4104,6 +4104,7 @@
             "widget_action",
             "siri_action",
             "gemini_action",
+            "android_assistant",
             "extension_panel",
             "extension_chat",
             "extension_capture"
@@ -8231,6 +8232,44 @@
         }
       },
       "funnels": ["F6"]
+    },
+    {
+      "name": "android_assistant_invoked",
+      "by": ["client"],
+      "description": "Casama was opened via Android's Default Digital Assistant trigger (long-press power button, corner swipe, or ACTION_ASSIST).",
+      "properties": {
+        "entry": {
+          "type": "string",
+          "values": ["voice_interaction", "assist_intent"]
+        }
+      },
+      "funnels": ["F3"]
+    },
+    {
+      "name": "android_assistant_settings_tapped",
+      "by": ["client"],
+      "description": "Person tapped the Default assistant row in Settings on Android to set or review Casama as their default digital assistant.",
+      "properties": {
+        "already_default": {
+          "type": "boolean"
+        }
+      },
+      "funnels": ["F3"]
+    },
+    {
+      "name": "android_assistant_role_result",
+      "by": ["client"],
+      "description": "Outcome after opening Android's default digital assistant picker or settings from Casama Settings.",
+      "properties": {
+        "opened": {
+          "type": "string",
+          "values": ["role_dialog", "settings", "none", "cancelled", "superseded"]
+        },
+        "is_default": {
+          "type": "boolean"
+        }
+      },
+      "funnels": ["F3"]
     }
   ]
 }

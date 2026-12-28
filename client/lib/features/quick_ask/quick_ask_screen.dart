@@ -27,7 +27,14 @@ import '../siri/siri_index.dart';
 
 /// Quick ask (global shortcut, share-to-bot target): pick a bot, type, send; opens the chat.
 class QuickAskScreen extends ConsumerStatefulWidget {
-  const QuickAskScreen({super.key, this.initialText = '', this.fromShareExtension = false, this.initialBotId});
+  const QuickAskScreen({
+    super.key,
+    this.initialText = '',
+    this.fromShareExtension = false,
+    this.initialBotId,
+    this.source,
+    this.entry,
+  });
   final String initialText;
 
   /// Picked by a shortcut ("Ask a bot", D-111).
@@ -35,6 +42,12 @@ class QuickAskScreen extends ConsumerStatefulWidget {
 
   /// Opened by the iOS share extension: the shared text waits in the App Group.
   final bool fromShareExtension;
+
+  /// Optional invocation source (e.g. `android_assistant` from Android's default assistant trigger).
+  final String? source;
+
+  /// Optional entry path for the source (e.g. `voice_interaction` or `assist_intent`).
+  final String? entry;
 
   @override
   ConsumerState<QuickAskScreen> createState() => _QuickAskScreenState();
@@ -59,6 +72,11 @@ class _QuickAskScreenState extends ConsumerState<QuickAskScreen> {
     if (_files.isNotEmpty) WidgetsBinding.instance.addPostFrameCallback((_) => ref.read(pendingSharedFilesProvider.notifier).take());
     _ctx = ref.read(pendingDesktopContextProvider);
     if (_ctx != null) WidgetsBinding.instance.addPostFrameCallback((_) => ref.read(pendingDesktopContextProvider.notifier).set(null));
+    if (widget.source == 'android_assistant') {
+      final entry = widget.entry == 'assist_intent' ? 'assist_intent' : 'voice_interaction';
+      Analytics.log('android_assistant_invoked', {'entry': entry});
+      Analytics.feature('android_assistant');
+    }
     if (widget.fromShareExtension) {
       Analytics.feature('share_extension');
       takeSharedText().then((t) {

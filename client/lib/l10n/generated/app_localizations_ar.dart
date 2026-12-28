@@ -34425,4 +34425,14 @@ class AppLocalizationsAr extends AppLocalizations {
     });
     return '$_temp0';
   }
+
+  @override
+  String get defaultAssistant => 'المساعد الافتراضي';
+
+  @override
+  String get defaultAssistantHelp =>
+      'عيّن Casama كمساعد الذكاء الاصطناعي الافتراضي على Android.';
+
+  @override
+  String get defaultAssistantActive => 'Casama هو مساعدك الرقمي الافتراضي.';
 }

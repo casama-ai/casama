@@ -7638,5 +7638,8 @@
   "paywallCoreDisclosure": "{charge} 除非在試用期或目前計費週期結束前取消，否則訂閱將按 {price} 自動續訂。可隨時透過 {cancellation} 取消，以避免下一次扣款。每日價格或其他等值價格僅供比較；實際將收取上方所示的完整計費金額。",
   "paywallCoreDisclosureTrialCharge": "{days, plural, =1{免費試用 1 天，之後為 {price}。免費試用期間無需付款。} other{免費試用 {days} 天，之後為 {price}。免費試用期間無需付款。}}",
   "paywallCoreDisclosurePurchaseCharge": "您將從購買時開始支付 {price}。",
-  "paywallCoreCancelStore": "{store, select, app_store{App Store 訂閱設定} google_play{Google Play 訂閱設定} other{商店訂閱設定}}"
+  "paywallCoreCancelStore": "{store, select, app_store{App Store 訂閱設定} google_play{Google Play 訂閱設定} other{商店訂閱設定}}",
+  "defaultAssistant": "預設助理",
+  "defaultAssistantHelp": "在 Android 上將 Casama 設為你的預設 AI 助理。",
+  "defaultAssistantActive": "Casama 是你的預設數位助理。"
 }

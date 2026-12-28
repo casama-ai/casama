@@ -7638,5 +7638,8 @@
   "paywallCoreDisclosure": "{charge} Subskrypcja odnawia się automatycznie za {price}, chyba że zostanie anulowana przed końcem okresu próbnego lub bieżącego okresu rozliczeniowego. Anuluj w dowolnym momencie w {cancellation}, aby uniknąć kolejnej opłaty. Ceny dzienne lub inne równoważne ceny służą wyłącznie do porównania; pobrana zostanie pełna kwota rozliczenia podana powyżej.",
   "paywallCoreDisclosureTrialCharge": "{days, plural, =1{Bezpłatny okres próbny: 1 dzień, następnie {price}. W trakcie bezpłatnego okresu próbnego nie pobierzemy opłaty.} one{Bezpłatny okres próbny: {days} dzień, następnie {price}. W trakcie bezpłatnego okresu próbnego nie pobierzemy opłaty.} few{Bezpłatny okres próbny: {days} dni, następnie {price}. W trakcie bezpłatnego okresu próbnego nie pobierzemy opłaty.} many{Bezpłatny okres próbny: {days} dni, następnie {price}. W trakcie bezpłatnego okresu próbnego nie pobierzemy opłaty.} other{Bezpłatny okres próbny: {days} dnia, następnie {price}. W trakcie bezpłatnego okresu próbnego nie pobierzemy opłaty.}}",
   "paywallCoreDisclosurePurchaseCharge": "Opłata {price} zostanie pobrana od momentu zakupu.",
-  "paywallCoreCancelStore": "{store, select, app_store{ustawieniach subskrypcji w App Store} google_play{ustawieniach subskrypcji Google Play} other{ustawieniach subskrypcji w sklepie}}"
+  "paywallCoreCancelStore": "{store, select, app_store{ustawieniach subskrypcji w App Store} google_play{ustawieniach subskrypcji Google Play} other{ustawieniach subskrypcji w sklepie}}",
+  "defaultAssistant": "Domyślny asystent",
+  "defaultAssistantHelp": "Ustaw Casama jako domyślnego asystenta AI na Androidzie.",
+  "defaultAssistantActive": "Casama to twój domyślny asystent cyfrowy."
 }

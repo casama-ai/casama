@@ -7638,5 +7638,8 @@
   "paywallCoreDisclosure": "{charge} Langganan Anda diperpanjang otomatis dengan harga {price}, kecuali dibatalkan sebelum masa uji coba atau periode penagihan saat ini berakhir. Batalkan kapan saja di {cancellation} agar tidak dikenai tagihan berikutnya. Harga harian atau harga setara lainnya hanya untuk perbandingan; jumlah penagihan penuh di atas yang akan ditagihkan.",
   "paywallCoreDisclosureTrialCharge": "{days, plural, =1{Uji coba gratis 1 hari, lalu {price}. Tidak ada pembayaran yang harus dilakukan selama uji coba gratis.} other{Uji coba gratis {days} hari, lalu {price}. Tidak ada pembayaran yang harus dilakukan selama uji coba gratis.}}",
   "paywallCoreDisclosurePurchaseCharge": "Anda akan dikenai biaya {price} mulai saat pembelian.",
-  "paywallCoreCancelStore": "{store, select, app_store{pengaturan langganan App Store Anda} google_play{pengaturan langganan Google Play} other{pengaturan langganan toko Anda}}"
+  "paywallCoreCancelStore": "{store, select, app_store{pengaturan langganan App Store Anda} google_play{pengaturan langganan Google Play} other{pengaturan langganan toko Anda}}",
+  "defaultAssistant": "Asisten default",
+  "defaultAssistantHelp": "Jadikan Casama sebagai asisten AI default di Android.",
+  "defaultAssistantActive": "Casama adalah asisten digital default kamu."
 }

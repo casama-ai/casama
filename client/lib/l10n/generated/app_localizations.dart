@@ -53580,6 +53580,24 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{store, select, app_store{your App Store subscription settings} google_play{Google Play subscriptions} other{your billing settings}}'**
   String paywallCoreCancelStore(String store);
+
+  /// No description provided for @defaultAssistant.
+  ///
+  /// In en, this message translates to:
+  /// **'Default assistant'**
+  String get defaultAssistant;
+
+  /// No description provided for @defaultAssistantHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Set Casama as your default AI assistant on Android.'**
+  String get defaultAssistantHelp;
+
+  /// No description provided for @defaultAssistantActive.
+  ///
+  /// In en, this message translates to:
+  /// **'Casama is your default digital assistant.'**
+  String get defaultAssistantActive;
 }
 
 class _AppLocalizationsDelegate

@@ -72,6 +72,18 @@ fun main() {
     "quick ask link: " + AssistantModel.linkFor("quick ask", null, bots[1], "hi there & more")
   }
   expect(AssistantModel.linkFor("spaceship", null, null, null) == null) { "unknown place" }
+  expect(
+    AssistantModel.defaultAssistantLink("voice_interaction") ==
+      "casama://app/quick-ask?source=android_assistant&entry=voice_interaction",
+  ) { "default assistant voice link" }
+  expect(
+    AssistantModel.defaultAssistantLink("assist_intent") ==
+      "casama://app/quick-ask?source=android_assistant&entry=assist_intent",
+  ) { "default assistant assist intent link" }
+  expect(
+    AssistantModel.defaultAssistantLink("other") ==
+      "casama://app/quick-ask?source=android_assistant&entry=voice_interaction",
+  ) { "default assistant unknown entry falls back" }
 
   // Dart's answers: which bring Casama forward, and the budgets.
   expect(AssistantModel.opensApp("needs_you", "/bots/b1/chat")) { "needs you opens" }

@@ -7638,5 +7638,8 @@
   "paywallCoreDisclosure": "{charge} การสมัครสมาชิกจะต่ออายุอัตโนมัติในราคา {price} เว้นแต่จะยกเลิกก่อนสิ้นสุดช่วงทดลองใช้ฟรีหรือรอบบิลปัจจุบัน คุณสามารถยกเลิกได้ทุกเมื่อผ่าน {cancellation} เพื่อหลีกเลี่ยงการเรียกเก็บเงินครั้งถัดไป ราคาต่อวันหรือราคาเทียบเท่าอื่น ๆ ใช้เพื่อเปรียบเทียบเท่านั้น โดยจะเรียกเก็บเงินเต็มจำนวนตามรอบบิลที่ระบุไว้ข้างต้น",
   "paywallCoreDisclosureTrialCharge": "{days, plural, =1{ทดลองใช้ฟรี 1 วัน จากนั้น {price} ไม่มีการเรียกเก็บเงินระหว่างช่วงทดลองใช้ฟรี} other{ทดลองใช้ฟรี {days} วัน จากนั้น {price} ไม่มีการเรียกเก็บเงินระหว่างช่วงทดลองใช้ฟรี}}",
   "paywallCoreDisclosurePurchaseCharge": "ระบบจะเรียกเก็บเงิน {price} ตั้งแต่เวลาที่ซื้อ",
-  "paywallCoreCancelStore": "{store, select, app_store{การตั้งค่าการสมัครใช้บริการ App Store ของคุณ} google_play{การจัดการการสมัครใช้บริการใน Google Play} other{การตั้งค่าการสมัครใช้บริการของร้านค้า}}"
+  "paywallCoreCancelStore": "{store, select, app_store{การตั้งค่าการสมัครใช้บริการ App Store ของคุณ} google_play{การจัดการการสมัครใช้บริการใน Google Play} other{การตั้งค่าการสมัครใช้บริการของร้านค้า}}",
+  "defaultAssistant": "ผู้ช่วยเริ่มต้น",
+  "defaultAssistantHelp": "ตั้งค่า Casama เป็นผู้ช่วย AI เริ่มต้นบน Android",
+  "defaultAssistantActive": "Casama เป็นผู้ช่วยดิจิทัลเริ่มต้นของคุณ"
 }
