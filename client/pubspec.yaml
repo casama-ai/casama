@@ -210,6 +210,7 @@ msix_config:
   identity_name: ai.casama.app
   logo_path: assets/branding/casama_icon_1024.png
   protocol_activation: casama
+  os_min_version: 10.0.19041.0
   capabilities: internetClient, microphone, webcam, location
   store: false
   install_certificate: false
