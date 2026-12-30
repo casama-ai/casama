@@ -1,5 +1,5 @@
-import { existsSync, readFileSync, writeFileSync } from "node:fs";
-import { join } from "node:path";
+import { execFileSync } from "node:child_process";
+import { existsSync, readFileSync, statSync } from "node:fs";
 import { type DefaultTheme, defineConfig, type LocaleConfig } from "vitepress";
 import { DOCS_LOCALES, type DocsLocale, splitLocale } from "./i18n/locales.ts";
 import { UI, type UiKey } from "./i18n/ui.ts";
@@ -259,6 +259,43 @@ const searchTitles: Record<string, string> = {
   "self-hosting/troubleshooting.md": "Self-hosting troubleshooting: common fixes",
 };
 
+/** Map of relative path → ISO last-modified timestamp (from git log, falling back to mtime). */
+const lastmodCache = new Map<string, string>();
+const FALLBACK_LASTMOD = new Date().toISOString();
+const fileLastmod = (relFromDocs: string): string => {
+  const cached = lastmodCache.get(relFromDocs);
+  if (cached) return cached;
+  let iso = "";
+  try {
+    const out = execFileSync("git", ["log", "-1", "--format=%cI", "--", relFromDocs], {
+      cwd: new URL("..", import.meta.url),
+      encoding: "utf8",
+      stdio: ["ignore", "pipe", "ignore"],
+    }).trim();
+    if (out) iso = new Date(out).toISOString();
+  } catch {
+    // ignore
+  }
+  if (!iso) {
+    try {
+      iso = statSync(new URL(`../${relFromDocs}`, import.meta.url)).mtime.toISOString();
+    } catch {
+      iso = FALLBACK_LASTMOD;
+    }
+  }
+  lastmodCache.set(relFromDocs, iso);
+  return iso;
+};
+const pageLastmod = (localeFolder: string | null, enPath: string): string => {
+  if (localeFolder) {
+    const l10nRel = `l10n/${localeFolder}/${enPath}`;
+    if (existsSync(new URL(`../${l10nRel}`, import.meta.url))) {
+      return fileLastmod(l10nRel);
+    }
+  }
+  return fileLastmod(enPath);
+};
+
 export default defineConfig({
   title: "Casama",
   // Every page's <title> reads "<what it covers> | Casama docs": the docs' own name in the search result.
@@ -267,20 +304,22 @@ export default defineConfig({
     "Casama docs: guides, the HTTP API, SDKs and self-hosting for open-source AI teammates that have their own computers.",
   sitemap: {
     hostname: "https://docs.casama.ai",
-    // English pages and translated pages, each with its hreflang alternates. A page that is only
-    // shown in English under a language's folder stays out (it points to the English page).
+    // English pages and translated pages, each with its hreflang alternates and lastmod.
+    // A single non-overlapping sitemap.xml is referenced by robots.txt.
     transformItems: (items) =>
       items.flatMap((item) => {
         const rel = `${item.url.replace(/\/$/, "/index").replace(/^\/?$/, "index") || "index"}.md`;
         const { locale, path } = splitLocale(rel.replace(/^\//, ""));
         const known = built.pages.includes(path);
         if (locale && !(known && built.translated[locale.folder]?.includes(path))) return [];
+        const lastmod = item.lastmod ?? pageLastmod(locale?.folder ?? null, path);
         const others = known ? translatedIn(path) : [];
-        if (!others.length) return [item];
+        if (!others.length) return [{ ...item, lastmod }];
         const page = cleanPath(path);
         return [
           {
             ...item,
+            lastmod,
             links: [
               { lang: "en", url: `${site}${page}` },
               ...others.map((l) => ({ lang: l.code, url: `${site}/${l.folder}${page}` })),
@@ -326,6 +365,7 @@ export default defineConfig({
       "script",
       {
         src: "/errors.js",
+        defer: "",
         "data-dsn":
           "https://86edd9eaf9c8b7f88c6a1cf3b71a1e94@o219011.ingest.us.sentry.io/4512413457776640",
         "data-surface": "docs",
@@ -346,37 +386,8 @@ export default defineConfig({
     ["link", { rel: "alternate", type: "text/plain", href: "/llms.txt", title: "llms.txt" }],
     // Share images are per page (transformHead below).
   ],
-  // One sitemap per language (sitemap-de.xml …) next to the full sitemap.xml, each page with its
-  // hreflang alternates, and robots.txt names them all.
-  buildEnd: ({ outDir }) => {
-    const esc = (u: string) => u.replace(/&/g, "&amp;");
-    const files: string[] = [];
-    for (const l of builtLocales) {
-      const urls = (built.translated[l.folder] ?? []).map((path) => {
-        const page = cleanPath(path);
-        const links = [
-          `<xhtml:link rel="alternate" hreflang="en" href="${esc(`${site}${page}`)}"/>`,
-          ...translatedIn(path).map(
-            (o) =>
-              `<xhtml:link rel="alternate" hreflang="${o.code}" href="${esc(`${site}/${o.folder}${page}`)}"/>`,
-          ),
-          `<xhtml:link rel="alternate" hreflang="x-default" href="${esc(`${site}${page}`)}"/>`,
-        ];
-        return `<url><loc>${esc(`${site}/${l.folder}${page}`)}</loc>${links.join("")}</url>`;
-      });
-      const name = `sitemap-${l.folder}.xml`;
-      writeFileSync(
-        join(outDir, name),
-        `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">${urls.join("")}</urlset>\n`,
-      );
-      files.push(name);
-    }
-    if (files.length) {
-      const robots = join(outDir, "robots.txt");
-      const text = readFileSync(robots, "utf8").trimEnd();
-      writeFileSync(robots, `${text}\n${files.map((f) => `Sitemap: ${site}/${f}`).join("\n")}\n`);
-    }
-  },
+  // robots.txt references only the single deduplicated sitemap.xml (which already contains all
+  // English and translated pages with hreflang alternates and lastmod).
   // A page with no description of its own gets its first paragraph, so search results and share
   // cards say what the page is about instead of repeating the site's one line.
   transformPageData: (pageData) => {
@@ -416,7 +427,31 @@ export default defineConfig({
       sectionNames[part] && locale
         ? menuText(locale.folder, sectionNames[part])
         : (sectionNames[part] ?? part);
+    const orgNode = {
+      "@type": "Organization",
+      "@id": "https://casama.ai/#org",
+      name: "Casama",
+      url: "https://casama.ai/",
+      logo: "https://casama.ai/logo.png",
+      parentOrganization: {
+        "@type": "Organization",
+        name: "Stackwares",
+        url: "https://stackwares.com/",
+      },
+    };
     const data: Record<string, unknown>[] = [
+      {
+        "@context": "https://schema.org",
+        ...orgNode,
+      },
+      {
+        "@context": "https://schema.org",
+        "@type": "WebSite",
+        "@id": `${site}/#website`,
+        name: "Casama docs",
+        url: `${site}/`,
+        publisher: { "@id": "https://casama.ai/#org" },
+      },
       {
         "@context": "https://schema.org",
         "@type": "TechArticle",
@@ -427,13 +462,11 @@ export default defineConfig({
         ...(pageData.lastUpdated
           ? { dateModified: new Date(pageData.lastUpdated).toISOString() }
           : {}),
-        author: { "@type": "Organization", name: "Casama", url: "https://casama.ai/" },
-        publisher: { "@type": "Organization", name: "Casama", url: "https://casama.ai/" },
-        isPartOf: { "@type": "WebSite", name: "Casama docs", url: `${site}/` },
+        author: { "@id": "https://casama.ai/#org" },
+        publisher: { "@id": "https://casama.ai/#org" },
+        isPartOf: { "@id": `${site}/#website` },
       },
-    ];
-    if (crumbs.length) {
-      data.push({
+      {
         "@context": "https://schema.org",
         "@type": "BreadcrumbList",
         itemListElement: [
@@ -445,8 +478,8 @@ export default defineConfig({
             item: `${prefix}/${crumbs.slice(0, i + 1).join("/")}${i === crumbs.length - 1 ? "" : "/"}`,
           })),
         ],
-      });
-    }
+      },
+    ];
     if (path === "faq.md") {
       const questions = faqQuestions(pageData.relativePath);
       if (questions.length) {
@@ -606,7 +639,7 @@ export default defineConfig({
     },
     footer: {
       message:
-        'Open source: apps AGPL-3.0, SDKs and docs Apache-2.0; the Casama Engine is closed (<a href="https://github.com/casama-ai/casama/blob/main/LICENSING.md">licensing</a>). <a href="https://casama.ai/features">Features</a> · <a href="https://github.com/casama-ai/casama/blob/main/CONTRIBUTING.md">Contribute</a> · <a href="https://github.com/sponsors/stackwares">Sponsor</a> · <a href="https://status.casama.ai">Status</a> · <a href="https://ideas.casama.ai">Ideas</a> · <a href="https://casama.ai/newsletter">Monthly email</a> · <a href="https://casama.ai/partners">Partners</a>',
+        'Made by <a href="https://stackwares.com" rel="noopener">Stackwares</a> · Open source: apps AGPL-3.0, SDKs and docs Apache-2.0; the Casama Engine is closed (<a href="https://github.com/casama-ai/casama/blob/main/LICENSING.md">licensing</a>). <a href="https://casama.ai/features">Features</a> · <a href="https://github.com/casama-ai/casama/blob/main/CONTRIBUTING.md">Contribute</a> · <a href="https://github.com/sponsors/stackwares">Sponsor</a> · <a href="https://status.casama.ai">Status</a> · <a href="https://ideas.casama.ai">Ideas</a> · <a href="https://casama.ai/newsletter">Monthly email</a> · <a href="https://casama.ai/partners">Partners</a>',
     },
   },
 });

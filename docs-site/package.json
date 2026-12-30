@@ -6,7 +6,7 @@
   "license": "Apache-2.0",
   "scripts": {
     "dev": "node scripts/locales.ts && vitepress dev",
-    "build": "node scripts/sync.ts && node scripts/locales.ts && vitepress build",
+    "build": "node scripts/sync.ts && node scripts/locales.ts && vitepress build && node scripts/optimize-dist.ts",
     "preview": "vitepress preview"
   },
   "devDependencies": {
