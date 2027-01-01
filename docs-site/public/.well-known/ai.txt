@@ -1,0 +1,15 @@
+# AI Discovery Manifest — Casama Docs (docs.casama.ai)
+# Search engines, AI search crawlers, and citation assistants are welcome.
+Site: Casama Docs (docs.casama.ai)
+Provider: Stackwares
+Canonical: https://docs.casama.ai/
+Policy: Allow AI search, retrieval, and citation crawlers
+Content-Signal: search=yes, ai-input=yes, ai-train=yes
+LLMs-Txt: https://docs.casama.ai/llms.txt
+LLMs-Full-Txt: https://docs.casama.ai/llms-full.txt
+Parent-LLMs-Txt: https://casama.ai/llms.txt
+Sitemap: https://docs.casama.ai/sitemap.xml
+AI-Summary: https://docs.casama.ai/ai/summary.json
+OpenAPI: https://docs.casama.ai/api/openapi.json
+MCP-Docs-Server: https://api.casama.ai/mcp/docs
+Contact: hello@casama.ai

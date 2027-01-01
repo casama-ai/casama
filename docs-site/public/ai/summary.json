@@ -1,0 +1,62 @@
+{
+  "name": "Casama Documentation",
+  "description": "Technical documentation for Casama: getting started, bots, routines, approvals, connected apps, browser extensions, self-hosting, HTTP API (OpenAPI 3.1), CLI, Dart/TypeScript SDKs, MCP servers, and plugin development.",
+  "url": "https://docs.casama.ai/",
+  "lastModified": "2027-01-01",
+  "provider": "Stackwares",
+  "parentSite": "https://casama.ai/",
+  "llmsTxt": "https://docs.casama.ai/llms.txt",
+  "llmsFullTxt": "https://docs.casama.ai/llms-full.txt",
+  "openApi": "https://docs.casama.ai/api/openapi.json",
+  "mcpDocsEndpoint": "https://api.casama.ai/mcp/docs",
+  "keyPages": [
+    {
+      "title": "Documentation Home",
+      "url": "https://docs.casama.ai/"
+    },
+    {
+      "title": "Introduction",
+      "url": "https://docs.casama.ai/introduction"
+    },
+    {
+      "title": "Quick Start",
+      "url": "https://docs.casama.ai/quick-start"
+    },
+    {
+      "title": "FAQ",
+      "url": "https://docs.casama.ai/faq"
+    },
+    {
+      "title": "Self-Hosting Guide",
+      "url": "https://docs.casama.ai/self-hosting/"
+    },
+    {
+      "title": "API Reference (OpenAPI 3.1)",
+      "url": "https://docs.casama.ai/api/"
+    },
+    {
+      "title": "Develop Agents & MCP",
+      "url": "https://docs.casama.ai/develop/agents"
+    },
+    {
+      "title": "Plugins",
+      "url": "https://docs.casama.ai/develop/plugins"
+    },
+    {
+      "title": "Architecture",
+      "url": "https://docs.casama.ai/develop/architecture"
+    },
+    {
+      "title": "Connections",
+      "url": "https://docs.casama.ai/guide/connections"
+    },
+    {
+      "title": "Routines",
+      "url": "https://docs.casama.ai/guide/routines"
+    },
+    {
+      "title": "Skills",
+      "url": "https://docs.casama.ai/guide/skills"
+    }
+  ]
+}
